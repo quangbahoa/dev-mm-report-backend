@@ -1,0 +1,30 @@
+<div style="margin:20px 10px;width:400px;">
+    <h3>{:lang('剩余库存明细')}</h3>
+    <div style="margin:10px 0;width:75%;">
+        {foreach name="shop_stock" item="item"}
+        <div style="display:flex;justify-content:space-between;background: #F9F0FF;padding:3px 10px">
+            <div style="margin-right:10%">{$item.title|htmlspecialchars}</div>
+            <div>*{$item.stock|htmlspecialchars}</div>
+        </div>
+        {/foreach}
+
+        <div>
+            <div style="display:flex;justify-content:space-between;margin:5px 0">
+                <div>{:lang('回收数量')}</div>
+                <div>*{$order.stock|htmlspecialchars}</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin:5px 0">
+                <div>{:lang('总囤货价格')}</div>
+                <div>{:display_currency_html($order.total_amount)}</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin:5px 0">
+                <div>{:lang('回收比例')}</div>
+                <div style="color:#E67054;font-weight:700">{$order.recovery_rate|htmlspecialchars}%</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin:5px 0">
+                <div>{:lang('回收价格')}</div>
+                <div style="color:#47AF44;font-weight:700">{:display_currency_html($order.recovery_amount)}</div>
+            </div>
+        </div>
+    </div>
+</div>

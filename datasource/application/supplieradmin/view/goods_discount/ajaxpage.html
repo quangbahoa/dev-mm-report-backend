@@ -1,0 +1,49 @@
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.execute();//进行翻译-->
+<!--</script>-->
+<script>
+    var pnum = '{$page}';
+    const search = 0;
+    var goUrl = "/{$Request.module}/goods_discount/lst.html";
+</script>
+<table class="table table-hover table-bordered">
+    <thead>
+        <tr style="color: #9499A1;">
+            <th>ID</th>
+            <th>{:lang('名称')}</th>
+            <th>{:lang('创建时间')}</th>
+            <th>{:lang('规则')}</th>
+            <th>{:lang('操作')}</th>
+        </tr>
+    </thead>
+    <tbody>
+    {if condition="$list->isEmpty() == false"}
+    {foreach name="list" item="v"}
+        <tr>
+            <td  style="color: #9499A1;">{$v.id|htmlspecialchars}</td>
+            <td>{$v.name|htmlspecialchars}</td>
+            <td>{$v.created_at|htmlspecialchars}</td>
+            <td style="text-align: center">
+                <div>{:lang('囤货件数')}/{:lang('折扣比例')}</div>
+                {foreach name="v.rules" item="item"}
+                <div  style="color: #9499A1;">{$item.number|htmlspecialchars}/{$item.discount|htmlspecialchars}%</div>
+                {/foreach}
+                <div>{:lang('回收比例')}: {$v.recovery_rate|htmlspecialchars}%</div>
+            </td>
+            <td>
+                <button type="button" class="btn btn-primary btn-xs" onclick="update('{$v.id|htmlspecialchars}');"><i class="fa fa-pencil"></i>&nbsp;编辑</button>
+                <button type="button" class="btn btn-danger btn-xs" onclick="destroy('{$v.id|htmlspecialchars}');"><i class="fa fa-close"></i>&nbsp;删除</button>
+            </td>
+        </tr>
+    {/foreach}
+    {else/}
+    <tr><td colspan="9" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+    {/if}
+    </tbody>
+</table>
+<div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>
+

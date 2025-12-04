@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <meta name="keywords" content="">
+  <meta name="description" content="">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+  <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+  <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+  <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/layui/2.9.20/css/layui.css" rel="stylesheet" />
+</head>
+<script>
+  var pnum = '{$page|htmlspecialchars}';
+  const search = 0;
+  var goUrl = "/{$Request.module}/shop_apply/depositLog.html";
+</script>
+
+<script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+
+<body class="gray-bg">
+<style>
+  .qiehuan {
+    width: 120px;
+    height: 40px;
+    line-height: 40px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    background-color: #F5F5F6;
+    float: left;
+    margin-right: 10px;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .table {
+    width: 95%;
+    margin-left: 20px;
+  }
+</style>
+<div class="wrapper wrapper-content" id="server" style="margin: 20px;padding:20px;background-color: #fff;">
+  <div class="row">
+    <div class="col-sm-12">
+
+    </div>
+
+    <div>
+      <table class="table table-hover table-bordered">
+        <thead>
+        <tr style="color: #9499A1;">
+          <th>{:lang('金额')}</th>
+          <th>{:lang('状态')}</th>
+          <th>{:lang('时间')}</th>
+        </tr>
+        </thead>
+        <tbody>
+        {if condition="$list->isEmpty() == false"}
+        {foreach name="list" item="v"}
+        <tr>
+          <td>{:display_currency_html($v.amount)}</td>
+          <td>{$v.source|htmlspecialchars}</td>
+          <td>{$v.created_at|htmlspecialchars}</td>
+        </tr>
+        {/foreach}
+        {else/}
+        <tr>
+          <td colspan="9" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td>
+        </tr>
+        {/if}
+        </tbody>
+      </table>
+      <div class="row">
+        <div class="pagination" style="float:right; margin-right:20px;">{$page}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/admin_vnm.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/layui/2.9.21-rc/css/layui.css">
+<script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/layui/2.9.21-rc/layui.js"></script>
+<script type="text/javascript">
+
+
+
+  $('#reSet').click(function () {
+    // 重置搜索表单
+    $('#ID-laydate-start-date').val('');
+    $('#ID-laydate-end-date').val('');
+    $('input[name="goods_id"]').val('');
+    $('input[name="goods_name"]').val('');
+
+
+
+  })
+
+
+  var laydate = layui.laydate;
+  // 日期范围 - 左右面板独立选择模式
+  laydate.render({
+    elem: '#ID-laydate-range',
+    range: ['#ID-laydate-start-date', '#ID-laydate-end-date'],
+    lang: 'en'
+  });
+
+  function info (id) {
+    window.location.href = "/{$Request.module}/stock_up_order/info/id/" + id;
+  }
+
+  function cl () {
+    location.href = "/{$Request.module}/stock_up_order/lst";
+  }
+
+
+
+  function selectGoods (type) {
+    var ids = [];
+    var r = document.getElementsByName("id[]");
+    for (var i = 0; i < r.length; i++) {
+      if (r[i].checked) {
+        ids[i] = r[i].value;
+      }
+    }
+    if (ids == '') {
+      layer.msg("{:lang('请选择商品')}", { icon: 2, time: 1000 });
+      return false;
+    }
+
+
+    // var goodsurl="{:url('goods/setstock')}";
+    layer.open({
+      type: 1,
+      title: "{:lang('批量增加库存')}",
+      shadeClose: true,
+      shade: 0.3,
+      area: ['50%', '70%'],
+      content: `<form
+                    method="post"
+                    enctype="multipart/form-data"
+                    class="form-horizontal"  style="margin: 20px 40px;"
+                    id="form"
+                  >
+                    <div>
+                      <div class="form-group">
+                        <div>{:lang('增加数量')}</div>
+                        <div style="margin: 20px 0">
+                          <input type="text" name="number" class="form-control" />
+                    </div>
+
+                    <div class="form-group">
+                      <div class="col-sm-4 col-sm-offset-2">
+                        <button
+                          class="btn btn-primary demo-submit"
+                          type="button"
+                        >
+                          {:lang('保存内容')}
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+          `,
+      success: function () {
+        $(document).ready(function () {
+          // 提交按钮事件
+          $(document).on("click", ".demo-submit", function () {
+            var formData = $(":input").serialize();
+            // 使用 URLSearchParams 解析
+            const params = new URLSearchParams(formData);
+
+            // 获取 id[] 数组
+            const ids = params.getAll("id[]");
+            // 获取表单字段值
+            // 初始化目标数据结构
+            var result = {
+              ids: ids,
+              stock: $("[name='number']").val(),
+              setting: 1
+            };
+
+            // 提交表单数据
+            $.ajax({
+              type: "POST",
+              url: "{:url('goods/setBatchStockInc')}",
+              data: result,
+              success: function (data) {
+                if (data.status == 200) {
+                  layer.msg('设置成功', {
+                    icon: 1,
+                    time: 2000 //2秒关闭（如果不配置，默认是3秒）
+                  }, function () {
+                    layer.closeAll();
+                    window.location.reload();
+                  });
+                } else {
+                  layer.msg(data.mess, {
+                    icon: 2,
+                    time: 2000 //2秒关闭（如果不配置，默认是3秒）
+                  })
+                }
+              },
+            });
+          })
+        });
+      },
+    });
+
+
+
+  }
+
+</script>
+
+</body>
+
+</html>

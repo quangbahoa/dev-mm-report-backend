@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico"> 
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+</head>
+
+<script>
+//删除url
+var deleteUrl = "{:url('shop_service/delete')}";
+var url = '/{$Request.module}/shop_service';
+var addUrl = "{:url('shop_service/add')}";
+var sortUrl = "{:url('shop_service/order')}";
+var goUrl = '/{$Request.module}/shop_service/lst';
+</script>
+
+<body class="gray-bg">
+    <div class="wrapper wrapper-content" id="server">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5><if condition="$cate_name">{if condition="(isset($cate_name)) AND ($cate_name)"}{$cate_name|htmlspecialchars}{/if}{:lang('服务项列表')}</h5>
+                    </div>
+                    <div class="ibox-content">
+						<div class="row">
+						   <div class="col-sm-7 m-b-xs">
+                               <button type="button" class="btn btn-sm btn-primary" id="addar" style="margin-right:15px;"><i class="fa fa-plus" style="color:#FFF;"></i>&nbsp;{:lang('增加服务项')}</button>
+                               <button type="button" class="btn btn-sm btn-success" style="margin-right:15px;" id="order">{:lang('更新排序')}</button>
+                               <button type="button" class="btn btn-sm btn-danger" id="del">{:lang('批量删除')}</button>
+                            </div>
+                        </div>                          
+                        
+                        <div id="ajaxpagetest">
+                        {include file="shop_service/ajaxpage" /}
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+	<script src="__PUBLIC__/admin/js/common/admin_vnm.js"></script>
+	
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/double-date.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="__PUBLIC__/uploadify/uploadify.css"/>
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/double-date-us.js"></script>
+</head>
+
+<body class="gray-bg">
+<style>
+input.error{
+	border:1px solid red;
+}
+span.error{
+	padding-top:10px;
+	color: #f00;
+	font-size:12px;
+}
+</style>
+
+    <div class="wrapper wrapper-content">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>{:lang('评价详情')}</h5>
+                    </div>
+                    <div class="ibox-content">
+
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label">{:lang('商品名称')}：</label>
+                                <div class="col-sm-6">
+                                    <div style="font-size:14px; height:35px; line-height:35px;">{$coms.goods_name|htmlspecialchars}</div>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label">{:lang('商品属性')}：</label>
+                                <div class="col-sm-6">
+                                    <div style="font-size:14px; width:200px; height:35px; line-height:35px;">{$coms.goods_attr_str|htmlspecialchars}</div>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label">{:lang('用户姓名')}：</label>
+                                <div class="col-sm-6">
+                                    <div style="font-size:14px; width:200px; height:35px; line-height:35px;">
+                                        {if condition="$coms['anonymous'] eq 1"}
+                                        {:lang('匿名用户')}
+                                        {else/}
+                                        {$coms.user_name|htmlspecialchars}
+                                        {/if}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label">{:lang('用户手机号')}：</label>
+                                <div class="col-sm-6">
+                                    <div style="font-size:14px; width:500px; height:35px; line-height:35px;">
+                                        {if condition="$coms['anonymous'] eq 1"}
+                                        *********
+                                        {else/}
+                                        {$coms.phone|htmlspecialchars}
+                                        {/if}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label">{:lang('评分')}：</label>
+                                <div class="col-sm-6">
+                                    <div style="font-size:14px; width:500px; height:35px; line-height:35px;">{:lang('商品')}：{$coms.goods_star|htmlspecialchars}{:lang('星')}  | {:lang('物流')}：{$coms.logistics_star|htmlspecialchars}{:lang('星')}  | {:lang('服务')}：{$coms.service_star|htmlspecialchars}{:lang('星')}</div>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label">{:lang('评论内容')}：</label>
+                                <div class="col-sm-6">
+                                    <div style="font-size:14px; width:600px; height:100%; overflow:hidden; line-height:35px;">
+                                        {if condition="empty($coms['content'])"}
+                                        {:lang('此用户未填写评价内容')}
+                                        {else/}
+                                        {$coms.content|htmlspecialchars}
+                                        {/if}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+
+                            <div class="form-group">
+							<label  class="col-sm-3 control-label">{:lang('评论图片')}:</label>
+							<div class="col-sm-6">
+                            <div class="imglstzs" style="width:685px; height:100%; overflow:hidden; margin-bottom:7px; margin-top:5px;">
+                                {foreach name="coms.images" item="v"}
+                                <div class="imgli" style="width:170px; height:150px; margin-right:10px; margin-bottom:10px; float:left;">
+                                    <img class="image" src="{$v.img_url|htmlspecialchars}" width="150" height="100" border="0" />
+                                </div>
+                                {/foreach}
+                            </div>
+                            </div>
+                            </div>
+
+                            {if condition="!empty($coms['refuse'])"}
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label">{:lang('申述拒绝原因')}：</label>
+                                <div class="col-sm-6">
+                                    <div style="font-size:14px; width:600px; height:100%; overflow:hidden; line-height:35px;">{$coms.refuse|htmlspecialchars}</div>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            {/if}
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <!-- 自定义js -->
+    <script type="text/javascript" src="__PUBLIC__/uploadify/jquery.uploadify.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

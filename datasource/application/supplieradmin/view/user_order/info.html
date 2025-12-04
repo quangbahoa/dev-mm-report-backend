@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico"> 
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/double-date.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/js/plugins/fancybox/jquery.fancybox.css" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/double-date.js"></script>
+</head>
+
+<style>
+.table1 .xinxiinfo1{
+	width:13%;
+	height:50px;
+	text-align:right;
+	background-color:#F5F5F6;
+}
+.table1 .xinxiinfo2{
+	width:87%;
+	height:50px;
+	text-align:left;
+}
+</style>
+
+<body class="gray-bg" >
+    <div class="wrapper wrapper-content" style="padding-bottom:0px;">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>订单基本信息</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <table class="table table-bordered table1">
+                            <tbody>
+                                <tr><td class="xinxiinfo1">订单号：</td><td class="xinxiinfo2">{$orders.order_number|htmlspecialchars}</td></tr>
+                                <tr><td class="xinxiinfo1">用户昵称：</td><td class="xinxiinfo2">{$orders.user_name|htmlspecialchars}</td></tr>
+                                <tr><td class="xinxiinfo1">用户邮箱：</td><td class="xinxiinfo2">{$orders.email|htmlspecialchars}</td></tr>
+                                <tr><td class="xinxiinfo1">订单状态：</td><td class="xinxiinfo2">{$orders.zhuangtai|htmlspecialchars}</td></tr>
+                                <tr><td class="xinxiinfo1">总价：</td><td class="xinxiinfo2">{:display_currency_html($orders.total_price)}</td></tr>
+                                <tr><td class="xinxiinfo1">订单提交时间：</td><td class="xinxiinfo2">{:date('Y-m-d H:i:s',$orders['addtime'])}</td></tr>
+                                <tr><td class="xinxiinfo1">用户支付时间：</td><td class="xinxiinfo2">{$orders.pay_time|htmlspecialchars}</td></tr>
+                                <tr><td class="xinxiinfo1">发货时间：</td><td class="xinxiinfo2">{$orders.fh_time|htmlspecialchars}</td></tr>
+                                <tr><td class="xinxiinfo1">发货物流：</td><td class="xinxiinfo2">{$orders.ps_name|htmlspecialchars}</td></tr>
+                                <tr><td class="xinxiinfo1">物流单号：</td><td class="xinxiinfo2">{$orders.ps_num|htmlspecialchars}</td></tr>
+                                <tr><td class="xinxiinfo1">用户确认收货时间：</td><td class="xinxiinfo2">{$orders.coll_time|htmlspecialchars}</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="wrapper wrapper-content" style="padding-bottom:0px;">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>订单商品信息</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <table class="table table-hover table-bordered">
+                            <thead>
+                                <tr>
+                                    <th style="width:20%">缩略图</th>
+                                    <th style="width:20%">商品名称</th>
+                                    <th style="width:20%">商品属性</th>
+                                    <th style="width:20%">单价</th>
+                                    <th style="width:10%">数量</th>
+                                    <th style="width:10%">小计</th>
+                                </tr>
+                            </thead>
+                        
+                            <tbody>
+                                {foreach name="order_goods" item="v"}
+                                <tr>
+                                <td><img src="{$v.thumb_url|htmlspecialchars}" width="125px" height="75px" /></td>
+                                <td>{$v.goods_name|htmlspecialchars}</td>
+                                <td>{if condition="$v['goods_attr_str']"}{$v.goods_attr_str|htmlspecialchars}{else/}无{/if}</td>
+                                <td>{:display_currency_html($v.price)}</td>
+                                <td>{$v.goods_num|htmlspecialchars}</td>
+                                <td>{:display_currency_html($v.dan_price)}</td>
+                                </tr>
+	                            {/foreach}
+	                            <tr>
+	                            <td colspan="6" style="text-align:right;">
+	                            <p>商品总价：{:display_currency_html($orders.goods_price)}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+	                            <p>运费：{:display_currency_html($orders.freight)}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+	                            <p>税费：{:display_currency_html($orders.tax_price)}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+	                            <p style="color:#F00; font-size:15px;">订单总价：{:display_currency_html($orders.total_price)}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+	                            </td>
+	                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="wrapper wrapper-content" style="padding-bottom:0px;">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>配送信息</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <table class="table table-bordered table1">
+                            <tbody>
+                                <tr><td class="xinxiinfo1">收货人：</td><td class="xinxiinfo2">{$orders.contacts|htmlspecialchars}</td></tr>
+                                <tr><td class="xinxiinfo1">联系电话：</td><td class="xinxiinfo2">{$orders.telephone|htmlspecialchars}</td></tr>
+                                <tr>
+                                    <td class="xinxiinfo1">地址：</td>
+                                    <td class="xinxiinfo2">{$orders.country|htmlspecialchars},{$orders.province|htmlspecialchars},{$orders.city|htmlspecialchars},{$orders.area|htmlspecialchars},{$orders.address|htmlspecialchars}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {if condition="$orders.status eq 1"}
+        <div class="wrapper wrapper-content" style="padding-bottom:0px;">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="ibox float-e-margins">
+                        <div class="ibox-title">
+                            <h5>发货物流</h5>
+                        </div>
+                        <div class="ibox-content">
+                            <table class="table table-bordered table1">
+                                <tbody>
+                                <tr>
+                                    <td class="xinxiinfo1">选择物流：</td>
+                                    <td class="xinxiinfo2">
+                                        <select class="form-control m-b" name="ps_id" id="wuliu">
+                                            <option value="">请选择</option>
+                                            {foreach name="logistics" item="v"}
+                                            <option value="{$v.log_name|htmlspecialchars}" {if condition="isset($wulius['ps_id']) && $wulius['ps_id'] eq $v['id']"}selected="selected"{/if}>{$v.log_name|htmlspecialchars}</option>
+                                            {/foreach}
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="xinxiinfo1">运单号：</td>
+                                    <td class="xinxiinfo2">
+                                        <input type="text" name="ps_num" {if condition="isset($wulius['psnum']) && $wulius['psnum']"}value="{$wulius.psnum|htmlspecialchars}"{/if} class="form-control">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <input type="hidden" name="id" value="{$orders.id|htmlspecialchars}">
+                                    <td colspan="2" style="text-align:center; font-size:14px;">
+                                        <button type="button" class="btn btn-success" id="doSubmitqr">
+                                            确认发货
+                                        </button>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {/if}
+    
+    
+    
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script> 
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+    <!-- Fancy box -->
+    <script src="__PUBLIC__/admin/js/plugins/fancybox/jquery.fancybox.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.fancybox').fancybox({
+                openEffect: 'none',
+                closeEffect: 'none'
+            });
+        });
+    </script>
+    <script>
+        $('#doSubmitqr').click(function(){
+            layer.confirm('确定发货么？', {
+                skin: 'layui-layer-molv',
+                closeBtn: 0,
+                shadeClose : true,
+                btn: ['确定','取消'] //按钮
+            },function(){
+                var ps_name = $('#wuliu').val();
+                if(!ps_name){
+                    layer.msg('请选择物流', {icon: 2,time: 2000});
+                    return false;
+                }
+
+                var ps_num = $('input[name=ps_num]').val();
+                if(!ps_num){
+                    layer.msg('请填写运单号', {icon: 2,time: 2000});
+                    return false;
+                }
+
+                var order_id = $('input[name=id]').val();
+                if(!order_id){
+                    layer.msg('缺少订单信息', {icon: 2,time: 2000});
+                    return false;
+                }
+
+                layer.load(2);
+
+                $.ajax({
+                    url:"{:url('user_order/send')}",
+                    type:'POST',
+                    data:{'order_id':order_id,'ps_name':ps_name,'ps_num':ps_num},
+                    dataType:'json',
+                    success:function(data){
+                        if(data.status == 1){
+                            layer.closeAll('loading');
+                            layer.msg(data.mess, {icon: 1,time: 1000},function(){
+                                location.reload();
+                            });
+                        }else{
+                            layer.closeAll('loading');
+                            layer.msg(data.mess, {icon: 2,time: 2000});
+                        }
+                    },
+                    error:function(){
+                        layer.closeAll('loading');
+                        layer.msg('操作失败或您没有权限，请重试', {icon: 2,time: 2000});
+                    }
+                });
+            });
+        });
+    </script>
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

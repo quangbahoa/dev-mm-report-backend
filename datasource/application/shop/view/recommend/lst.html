@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/double-date.css" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/double-date-us.js"></script>
+</head>
+
+<script>
+var url = "/{$Request.module}/recommend";
+</script>
+
+<body class="gray-bg" >
+    <div class="wrapper wrapper-content" id="server">
+       <style>
+		.qiehuan{
+		width:120px; height:40px; line-height:40px; font-size:14px; font-weight:bold; color:#333; background-color:#F5F5F6; float:left; margin-right:10px; text-align:center; cursor:pointer;
+		}
+		</style>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>{:lang('推荐商家列表')}</h5>
+                    </div>
+
+                    <div class="ibox-title">
+                        <h5>{:lang('佣金规则说明')}：{$explain|htmlspecialchars}</h5>
+                    </div>
+
+                    <div class="ibox-title">
+                        <h5>{:lang('本月订单处理率')}：{$number|htmlspecialchars}%</h5>
+                        <h5 style="margin-left: 20px;">{:lang('上月订单处理率')}：{$number_last|htmlspecialchars}%</h5>
+                    </div>
+                    <div class="ibox-title">
+                        <h5>{:lang('邀请码')}：{$recode|htmlspecialchars}</h5>
+                    </div>
+                    <div class="ibox-title">
+                        <h5 style="line-height: 1.5;margin:5px 0 0;">{:lang('邀请链接')}：https://mseller.muamau.com/#/pagesB/login/registerAccount?invite_code={$recode|htmlspecialchars}</h5>
+                        <textarea id="copy-content" style="opacity: 0; position: absolute; top: -1000px;">https://mseller.muamau.com/#/pagesB/login/registerAccount?invite_code={$recode|htmlspecialchars}</textarea>
+                        <button style="margin-left: 10px;" class="btn btn-sm btn-primary" id="copy-button">{:lang('复制')}</button>
+                    </div>
+                    <div class="ibox-content">
+
+						<div class="row">
+                            <form action="{:url('recommend/lst')}" method="post" id="form_search">
+                            <div class="col-sm-3" style="float:right;">
+                                <div class="input-group">
+                                    <input type="text" name="keyword" placeholder="{:lang('请输入店铺名')}" value="{$Request.param.keyword|htmlspecialchars}" class="input-sm form-control" />
+                                    <span class="input-group-btn"><button type="submit" class="btn btn-sm btn-primary">{:lang('搜索')}</button></span>
+                                </div>
+                            </div>
+
+                            <div class="date fr" id="to" style="float:right; font-size:15px; margin-right:10px;">
+                                <input type="text" name="endtime" readonly="readonly" placeholder="{:lang('结束时间')}" value="{$Request.param.endtime|htmlspecialchars}" class="date-check">
+                            </div>
+                            <div class="date date1 fl" id="from" style="float:right; font-size:15px; margin-right:10px;">
+                                <input type="text" name="starttime" readonly="readonly" placeholder="{:lang('开始时间')}" value="{$Request.param.starttime|htmlspecialchars}" class="date-check">
+                            </div>
+
+                           </form>
+                        </div>
+                        <div id="ajaxpagetest">
+                        {include file="recommend/ajaxpage" /}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/admin_vnm.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+    <script>
+        function commission(from_shop_id){
+            location.href='/{$Request.module}/recommend/commission_shop?from_shop_id='+from_shop_id;
+        }
+        $('#copy-button').click(function(){
+            $('#copy-content').select();
+            document.execCommand('copy');
+            layer.msg("{:lang('复制成功')}", {icon: 1,time: 2000});
+        })
+	</script>
+
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

@@ -1,0 +1,40 @@
+
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+<table class="table table-hover table-bordered">
+    <thead>
+    <tr>
+        <th style="width:12%">{:lang('订单编号')}</th>
+        <th style="width:10%">{:lang('商家名称')}</th>
+        <th style="width:10%">{:lang('下单时间')}</th>
+        <th style="width:10%">{:lang('订单金额')}</th>
+        <th style="width:5%">{:lang('结算比例')}</th>
+        <th style="width:10%">{:lang('结算金额')}</th>
+        <th style="width:8%">{:lang('服务费')}</th>
+<!--        <th style="width:8%">{:lang('分享佣金')}</th>-->
+    </tr>
+    </thead>
+    <tbody>
+    {if condition="$list->isEmpty() == false"}
+        {foreach name="list" item="v"}
+        <tr>
+            <td>{$v.order_number|htmlspecialchars}</td>
+            <td>{$v.shop_name|htmlspecialchars}</td>
+            <td>{:date('Y-m-d H:i:s',$v.addtime)}</td>
+            <td>{:display_currency_html($v.total_price)}</td>
+            <td>{:floatval($v.rate)*100}%</td>
+            <td>{:display_currency_html($v.amount)}</td>
+            <td>{:display_currency_html($v.fee)}</td>
+        </tr>
+        {/foreach}
+    {else/}
+    <tr><td colspan="7" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+    {/if}
+    </tbody>
+</table>
+<div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

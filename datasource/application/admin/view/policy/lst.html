@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="__PUBLIC__/admin/Huploadify/Huploadify.css"/>
+    <script type="text/javascript" charset="utf-8" src="__PUBLIC__/ueditor/ueditor.config.js"></script>
+    <script type="text/javascript" charset="utf-8" src="__PUBLIC__/ueditor/ueditor.all.min.js"> </script>
+    <script type="text/javascript" charset="utf-8" src="__PUBLIC__/ueditor/lang/zh-cn/zh-cn.js"></script>
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/jquery-ui-1.10.4.custom.min.js"></script>
+    <style>
+        input.error{
+            border:1px solid red;
+        }
+        span.error{
+            padding-top:10px;
+            color: #f00;
+            font-size:12px;
+        }
+        .remarks{
+            color:#ff0000;
+            font-size: 16px;
+        }
+        .spec_item_thumb{
+            position: relative;
+        }
+        .spec_item_thumb i {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+    </style>
+</head>
+
+<body class="gray-bg">
+<div class="wrapper wrapper-content">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{:lang('编辑')}</h5>
+                </div>
+                <div class="ibox-content">
+                    <form method="post" enctype="multipart/form-data" class="form-horizontal" id="form">
+                        <div class="tabs-container">
+                            <ul class="nav nav-tabs">
+                                <li class="active"><a data-toggle="tab" href="#tab_user" aria-expanded="true">{:lang('用户服务协议')}</a></li>
+                                <li class=""><a data-toggle="tab" href="#tab_privacy" aria-expanded="false">{:lang('隐私政策')}</a></li>
+                                <li class=""><a data-toggle="tab" href="#tab_pay_server" aria-expanded="false">{:lang('支付账户服务协议')}</a></li>
+                                <li class=""><a data-toggle="tab" href="#tab_pay_privacy" aria-expanded="false">{:lang('支付账户隐私政策')}</a></li>
+                                <li class=""><a data-toggle="tab" href="#tab_shop_apply" aria-expanded="false">{:lang('商家入驻协议')}</a></li>
+                                <li class=""><a data-toggle="tab" href="#tab_privacy_protect" aria-expanded="false">{:lang('跨境电商隐私保护条款')}</a></li>
+                                <li class=""><a data-toggle="tab" href="#tab_filing_terms" aria-expanded="false">{:lang('备案条款')}</a></li>
+                                <li class=""><a data-toggle="tab" href="#tab_operating_regulations" aria-expanded="false">{:lang('运营规章、隐私政策和服务使用协议')}</a></li>
+                            </ul>
+                            <div class="tab-content">
+                                <div id="tab_user" class="tab-pane active">{include file="policy/tab/user"/}</div>
+                                <div id="tab_privacy" class="tab-pane">{include file="policy/tab/privacy"/}</div>
+                                <div id="tab_pay_server" class="tab-pane">{include file="policy/tab/pay_server"/}</div>
+                                <div id="tab_pay_privacy" class="tab-pane">{include file="policy/tab/pay_privacy"/}</div>
+                                <div id="tab_shop_apply" class="tab-pane">{include file="policy/tab/shop_apply"/}</div>
+                                <div id="tab_privacy_protect" class="tab-pane">{include file="policy/tab/privacy_protect"/}</div>
+                                <div id="tab_filing_terms" class="tab-pane">{include file="policy/tab/filing_terms"/}</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-2" style="margin-top:20px; margin-left:0%;">
+                                <button class="btn btn-primary" type="submit" id="doSubmit">{:lang('保存')}</button>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- 全局js -->
+
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<!-- 自定义js -->
+<script type="text/javascript" src="__PUBLIC__/admin/Huploadify/jquery.Huploadify.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+<script type="text/javascript">
+    {foreach name="langs" item="v"}
+    //实例化编辑器
+    UE.getEditor('user{$v.id|htmlspecialchars}', {initialFrameWidth:'100%', initialFrameHeight:500});
+    UE.getEditor('privacy{$v.id|htmlspecialchars}', {initialFrameWidth:'100%', initialFrameHeight:500});
+    UE.getEditor('pay_server{$v.id|htmlspecialchars}', {initialFrameWidth:'100%', initialFrameHeight:500});
+    UE.getEditor('pay_privacy{$v.id|htmlspecialchars}', {initialFrameWidth:'100%', initialFrameHeight:500});
+    UE.getEditor('shop_apply{$v.id|htmlspecialchars}', {initialFrameWidth:'100%', initialFrameHeight:500});
+    UE.getEditor('privacy_protect{$v.id|htmlspecialchars}', {initialFrameWidth:'100%', initialFrameHeight:500});
+    UE.getEditor('filing_terms{$v.id|htmlspecialchars}', {initialFrameWidth:'100%', initialFrameHeight:500});
+    {/foreach}
+</script>
+
+<script>
+    $(function(){
+        var updateUrl = "{:url('policy/save')}";
+        var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+        $('#form').validate({
+            errorElement : 'span',
+            debug: true,//只验证不Nộp表单
+            //layer ajaxNộp表单
+            submitHandler:function(){
+                post(updateUrl,'POST',$('#form').serialize(),1);
+                return false;
+            },//这是关键的语句，配置这个参数后表单不会自动Nộp，验证通过之后会去调用的方法
+
+            rules:{
+            },
+
+            messages:{
+            }
+        });
+    });
+
+    function cl(){
+        location.href = url;
+    }
+
+</script>
+
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+</body></html>

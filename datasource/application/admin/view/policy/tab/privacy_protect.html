@@ -1,0 +1,48 @@
+<div class="tabs-container">
+    <ul class="nav nav-tabs">
+        {foreach name="langs" item="v"}
+        <li {if condition="$key eq 0"}class="active" {else} class="" {/if}>
+            <a data-toggle="tab" onclick="set_privacy_protect_lang({$v.id|htmlspecialchars});" aria-expanded="true">{$v.remark|htmlspecialchars}</a>
+        </li>
+        {/foreach}
+    </ul>
+</div>
+
+{foreach name="langs" item="v"}
+<div class="panel-body" id="privacy_protect_{$v.id|htmlspecialchars}">
+    <div class="form-group">
+        <div class="col-sm-10">
+            {if condition="!empty($privacy_protect)"}
+                {foreach name="privacy_protect" item="v1"}
+                    {if condition="$v1.lang_id eq $v.id"}
+                        <textarea id="privacy_protect{$v.id|htmlspecialchars}" name="privacy_protect_{$v.lang_code|htmlspecialchars}">{$v1.content|htmlspecialchars}</textarea>
+                    {/if}
+                {/foreach}
+            {else}
+                <textarea id="privacy_protect{$v.id|htmlspecialchars}" name="privacy_protect_{$v.lang_code|htmlspecialchars}"></textarea>
+            {/if}
+        </div>
+    </div>
+</div>
+{/foreach}
+
+<script>
+    $(function () {
+        {foreach name="langs" item="v"}
+            if({$key|htmlspecialchars} == 0){
+                $('#privacy_protect_'+{$v.id|htmlspecialchars}).show();
+            }else{
+                $('#privacy_protect_'+{$v.id|htmlspecialchars}).hide();
+            }
+        {/foreach}
+    });
+
+    function set_privacy_protect_lang(langId){
+        $('#privacy_protect_'+langId).show();
+        {foreach name="langs" item="v"}
+            if(langId != {$v.id|htmlspecialchars}){
+                $('#privacy_protect_'+{$v.id|htmlspecialchars}).hide();
+            }
+        {/foreach}
+    }
+</script>

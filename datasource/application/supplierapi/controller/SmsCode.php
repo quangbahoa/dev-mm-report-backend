@@ -1,0 +1,152 @@
+<?php
+
+namespace app\supplierapi\controller;
+
+use app\Service\LockService;
+use think\Db;
+use app\common\model\SmsCode as SmsCodeModel;
+
+class SmsCode extends Common
+{
+
+
+    /**
+     * TODO 删除
+     *
+     * 发送验证码
+     * @param $country_code，国别码
+     * @param $phone，手机号
+     * @param $type，类型：11手机号认证
+     * @return \think\Response
+     */
+    public function sendOldDelete()
+    {
+        $tokenRes = $this->checkToken();
+        if ($tokenRes['status'] == 400) {
+            datamsg(400, $tokenRes['mess']);
+        }
+        $userId        = $tokenRes['user_id'];
+        $data['phone'] = input('param.phone');
+        $data['type']  = input('param.type');
+        $validate      = $this->validate($data, 'SmsCode.send');
+        if ($validate !== true) {
+            datamsg(400, $validate);
+        }
+
+        $countryCode = input('post.country_code');
+
+        // 验证码类型：11:买家认证手机号
+        switch ($data['type']) {
+            case 11: // 认证手机号
+                $re  = Db::name('shop_admin')->where('phone', $data['phone'])->find();
+                $res = Db::name('member')->where('phone', $data['phone'])->where('id', 'neq', $userId)->find();
+                if ($re || $res) {
+                    datamsg(0, '手机号已存在');
+                }
+                break;
+        }
+        $data['sms_code'] = create_sms_code();
+        $data['ip']       = request()->ip();
+
+//        $message_password = get_config_value('message_password');
+//        if(!isset($message_password) || empty($message_password)){
+//            datamsg(400,'后台配置密码不能为空');
+//        }
+        $smsCodeModel = new SmsCodeModel();
+        $sendRes      = $smsCodeModel->send($data['phone'], $data['type'], $countryCode);
+//        datamsg($sendRes['status'],$sendRes['mess']);
+
+        $res = $smsCodeModel::create($data);
+        if ($res) {
+            datamsg(200, '验证码发送成功', ['code' => $data['sms_code']]);
+        } else {
+            datamsg(400, '验证码发送失败');
+        }
+
+    }
+
+    /**
+     * 发送验证码
+     *
+     * @return \think\Response
+     */
+    public function send()
+    {
+        $data['phone'] = input('param.phone');
+        $data['type']  = input('param.type');
+
+        $lock_key = 'sms:send:' . $data['phone'];
+        LockService::checkLock($lock_key, 10);
+
+        // 11 bbcb提现
+        switch ($data['type']) {
+            case SmsCodeModel::BBCB_WITHDRAWAL:
+                $tokenRes = $this->checkToken();
+                if ($tokenRes['status'] == 400) {
+                    datamsg(400, $tokenRes['mess']);
+                }
+                $user_id = $tokenRes['supplier_id'];
+                $user    = Db::name('user')->where('id', $user_id)->find();
+                if ($user['phone'] == '') {
+                    datamsg(400, '请先绑定手机号');
+                }
+                $data['phone'] = $user['phone'];
+                break;
+            default:
+                datamsg(400, '验证码发送失败');
+        }
+
+        // 发送频率验证
+        // step1 验证今日发送最大次数
+        $smsCodeModel = new SmsCodeModel();
+        $todayCount   = $smsCodeModel->getTodayCountByPhone($data['phone']);
+        $dayMaxCount  = get_config_value('maxcodenum');
+        if ($todayCount >= $dayMaxCount) {
+            datamsg(400, '发送失败，今日发送次数已达到最大限制');
+        }
+        // step2 验证发送间隔时间
+        $lastSmsCode = $smsCodeModel->getSmsCodeByPhone($data['phone'], $data['type']);
+        $interval    = get_config_value('messtime');
+        if (isset($lastSmsCode) && (time() - $lastSmsCode['create_time']) < $interval) {
+            datamsg(400, '发送失败，' . $interval . 's内只能发送一次');
+        }
+
+
+        $data['sms_code'] = create_sms_code();
+        $data['ip']       = request()->ip();
+//        $sendRes = send_sms($data['phone'],$data['sms_code'],1);
+        $sendRes = send_sms_new($data['phone'], $data['sms_code'] . '', 'muamau_otp_web');
+        if ($sendRes['code'] == "Success") {
+//        if(true){
+            $res = $smsCodeModel::create($data);
+            if ($res) {
+                datamsg(200, '验证码发送成功');
+            } else {
+                datamsg(400, '验证码发送失败');
+            }
+        } else {
+            datamsg(400, '验证码发送失败', $sendRes);
+        }
+    }
+
+    /**
+     * 检验短信验证码
+     * @param $sms_code，验证码
+     * @param $phone，手机号
+     * @param $type， 类型
+     * @return void
+     */
+    public function checkSmsCode()
+    {
+        $tokenRes = $this->checkToken(0);
+        if ($tokenRes['status'] == 400) {
+            datamsg(400, $tokenRes['mess']);
+        }
+        $smsCode      = input('post.sms_code');
+        $phone        = input('post.phone');
+        $smsCodeModel = new SmsCodeModel();
+        $result       = $smsCodeModel->checkSmsCode($smsCode, $phone, 2);
+        datamsg($result['status'], $result['mess']);
+    }
+
+}

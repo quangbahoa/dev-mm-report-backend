@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="renderer" content="webkit">
+    <title>进货管理平台-{$webconfig.webtitle|htmlspecialchars}</title>
+    <meta name="keywords" content="{$webconfig.keywords|htmlspecialchars}">
+    <meta name="description" content="{$webconfig.description|htmlspecialchars}">
+    <!--[if lt IE 9]>
+    <meta http-equiv="refresh" content="0;ie.html" />
+    <![endif]-->
+    <link rel="shortcut icon" href="__PUBLIC__/favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.min.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/animate.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/js/layui/css/layui.css" rel="stylesheet">
+    <style>
+        body{touch-action: none;}
+        body.fixed-sidebar .navbar-static-side, body.canvas-menu .navbar-static-side{width: 170px;}
+        #page-wrapper{margin-left: 170px;}
+        .content-tabs{border: none;}
+        .navbar-fixed-top, .navbar-static-top{/* display: none; */ }
+        #content-main {/* height: calc(100% - 80px); */}
+        .navbar-form-custom{width: 250px;}
+        .fa-sign-out{font-size: 16px;font-weight: bold;color: ;}
+        .roll-right.btn-group{right: 0;}
+        .roll-right.J_tabRight {right: 40px;}
+        .roll-right.btn-group,.roll-right.btn-group button {width: 40px;}
+    </style>
+    <style>
+        .translateSelectLanguage{ width: 120px;height: 24px;font-size: 13px;border-color: #d7d7d7;border-radius: 4px;}
+    </style>
+</head>
+<body class="fixed-sidebar full-height-layout gray-bg" style="overflow:hidden">
+<div id="wrapper">
+    <!--左侧导航开始-->
+    <nav class="navbar-default navbar-static-side" role="navigation">
+        <div class="nav-close"><i class="fa fa-times-circle"></i>
+        </div>
+        <div class="sidebar-collapse">
+            <ul class="nav" id="side-menu">
+                <li class="nav-header">
+                    <div class="dropdown profile-element">
+<!--                        <span><img alt="image" class="img-logo" src="__PUBLIC__/images/logo_white.png" /></span>-->
+                        <a data-toggle="dropdown" class="dropdown-toggle" href="#" style="display: none;">
+                                <span class="clear">
+                               <span class="block m-t-xs"><strong class="font-bold">{$Think.session.adminname|htmlspecialchars}</strong></span>
+                                <span class="text-muted text-xs block">{$Think.session.rolename|htmlspecialchars}
+                                    <!-- <b class="caret"></b> -->
+                                </span>
+                                </span>
+                        </a>
+                        <!-- <ul class="dropdown-menu animated fadeInRight m-t-xs">
+                            <li><a class="J_menuItem" href="/admin/admin/edit/id/{$Think.session.admin_id|htmlspecialchars}/page/1" data-index="1">修改资料</a>
+                            </li>
+                        </ul> -->
+                    </div>
+                    <div class="logo-element">供货商</div>
+                </li>
+
+                <li>
+                    <a class="J_menuItem" href="{:url('index/index_v3')}"><i class="fa fa-home"></i><span class="nav-label">主页</span></a>
+                </li>
+                <li>
+                    <a href="#"><i class="fa fa-users"></i><span class="nav-label">系统配置</span><span class="fa arrow"></span></a>
+                    <ul class="nav nav-second-level">
+                        <li><a class="J_menuItem" href="{:url('Nav/lst')}">自定义菜单</a></li>
+                        <li><a class="J_menuItem" href="{:url('config/recovery_time')}">囤货回收时间</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#"><i class="fa fa-users"></i><span class="nav-label">会员管理</span><span class="fa arrow"></span></a>
+                    <ul class="nav nav-second-level">
+                        <li><a class="J_menuItem" href="{:url('user/lst')}">会员列表</a></li>
+                        <li><a class="J_menuItem" href="{:url('user/balance_log')}">余额记录</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#"><i class="fa fa-soccer-ball-o"></i><span class="nav-label">仓库管理</span><span class="fa arrow"></span></a>
+                    <ul class="nav nav-second-level">
+                        <li><a class="J_menuItem" href="{:url('category/lst')}">产品分类</a></li>
+                        <li><a class="J_menuItem" href="{:url('goods/lst_new')}">产品列表</a></li>
+                        <li><a class="J_menuItem" href="{:url('brand/lst')}">产品品牌</a></li>
+                        <li><a class="J_menuItem" href="{:url('goods_import/lst')}">产品导入</a></li>
+                        <li><a class="J_menuItem" href="{:url('goods_discount/lst')}">囤货模板</a></li>
+                        <li><a class="J_menuItem" href="{:url('stock_up_order/lst')}">囤货列表</a></li>
+                        <li><a class="J_menuItem" href="{:url('goods/stockWarning')}">库存预警列表</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#"><i class="fa fa-map-signs"></i><span class="nav-label">订单管理</span><span class="fa arrow"></span></a>
+                    <ul class="nav nav-second-level">
+                        <li><a class="J_menuItem" href="{:url('user_order/lst')}">普通订单列表</a></li>
+                        <li><a class="J_menuItem" href="{:url('order/lst')}">采购订单列表</a></li>
+                        <li><a class="J_menuItem" href="{:url('stock_up_order/order_list')}">囤货订单明细</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#"><i class="fa fa-truck"></i><span class="nav-label">配送管理</span><span class="fa arrow"></span></a>
+                    <ul class="nav nav-second-level">
+                        <li><a class="J_menuItem" href="{:url('delivery/lst')}">配送列表</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#"><i class="fa fa-file"></i><span class="nav-label">导出列表</span><span class="fa arrow"></span></a>
+                    <ul class="nav nav-second-level">
+                        <li><a class="J_menuItem" href="{:url('export_file/lst')}">导出文件列表</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#"><i class="fa fa-diamond"></i><span class="nav-label">售后管理</span><span class="fa arrow"></span></a>
+                    <ul class="nav nav-second-level">
+                        <li><a class="J_menuItem" href="{:url('admin_shdz/info')}">售后地址设置</a></li>
+                        <li><a class="J_menuItem" href="{:url('after_sale/lst')}">售后订单列表</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#"><i class="fa fa-list-alt"></i><span class="nav-label">财务管理</span><span class="fa arrow"></span></a>
+                    <ul class="nav nav-second-level">
+                        <li><a class="J_menuItem" href="{:url('recharge/lst')}">线下充值订单</a></li>
+                        <li><a class="J_menuItem" href="{:url('bank_card/info')}">收款账户设置</a></li>
+                        <li><a class="J_menuItem" href="{:url('withdraw/lst')}">提现列表</a></li>
+                        <li><a class="J_menuItem" href="{:url('amountlog/lst')}">流水记录</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <!--左侧导航结束-->
+    <!--右侧部分开始-->
+    <div id="page-wrapper" class="gray-bg dashbard-1">
+        <div class="row border-bottom">
+            <nav class="navbar navbar-static-top" role="navigation" style="margin-bottom: 0">
+                <div class="navbar-header">
+                    <!-- <a class="navbar-minimalize minimalize-styl-2 btn btn-primary " href="#"><i class="fa fa-bars"></i> </a> -->
+
+                    <form role="search" class="navbar-form-custom">
+                        <div class="form-group">
+                            <p class="form-control" id="top-search" style="line-height:49px;"><i class="fa fa-tv"></i> {$webconfig.webtitle|htmlspecialchars}·进货管理平台</p>
+                        </div>
+                    </form>
+                </div>
+                <ul class="nav navbar-top-links navbar-right">
+                    <li class="dropdown">
+                        <!--                            <a class="dropdown-toggle count-info" data-toggle="dropdown" href="#" aria-expanded="false">-->
+                        <!--                                <i class="fa fa-bell"></i> <span class="label label-primary">8</span>-->
+                        <!--                            </a>-->
+                        <ul class="dropdown-menu dropdown-alerts">
+                            <li>
+                                <a class="J_menuItem" href="{:url('order/lst','filter=1')}">
+                                    <div>
+                                        <i class="fa fa-comment fa-fw"></i> 待发货订单
+                                        <span class="pull-right text-muted small">25个</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="J_menuItem" href="{:url('order/lst','filter=4')}">
+                                    <div>
+                                        <i class="fa fa-commenting fa-fw"></i> 待付款订单
+                                        <span class="pull-right text-muted small">5个</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="J_menuItem" href="{:url('after_sale/lst','filter=1')}">
+                                    <div>
+                                        <i class="fa fa-commenting fa-fw"></i> 售后申请订单
+                                        <span class="pull-right text-muted small">5个</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li class="divider"></li>
+                            <li>
+                                <div class="text-center link-block">
+
+                                    <a class="J_menuItem" href="{:url('order/lst')}" data-index="89">
+
+                                        <strong>查看所有 </strong>
+
+                                        <i class="fa fa-angle-right"></i>
+
+                                    </a>
+
+                                </div>
+
+                            </li>
+
+                        </ul>
+
+                    </li>
+                    <li>
+                        <span style="font-size: 20px">
+                            <select class="translateSelectLanguage" id="lang-select">
+                                <option value="zh-cn">简体中文</option>
+                                <option value="en-us">English</option>
+                                <option value="vnm">Tiếng Việt</option>
+                            </select>
+                        </span>
+                    </li>
+
+                    <li class="dropdown hidden-xs">
+                        <a href="{:url('login/loginout')}" class="right-sidebar-toggle" aria-expanded="false">
+                            <i class="fa fa fa-sign-out"></i> 退出
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="row J_mainContent" id="content-main">
+            <iframe class="J_iframe" name="iframe0" width="100%" height="100%" src="{:url('index_v3')}" frameborder="0" data-id="index_v3.html" seamless></iframe>
+        </div>
+
+        <div class="footer">
+            <div class="text-center">{$webconfig.web_banquan|htmlspecialchars}</div>
+        </div>
+    </div>
+    <!--右侧部分结束-->
+
+</div>
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<script src="__PUBLIC__/admin/js/plugins/metisMenu/jquery.metisMenu.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<!-- 自定义js -->
+<script src="__PUBLIC__/admin/js/hplus.js?v=4.1.0"></script>
+<script type="text/javascript" src="__PUBLIC__/admin/js/contabs.js"></script>
+<!-- 第三方插件 -->
+<script src="__PUBLIC__/admin/js/plugins/pace/pace.min.js"></script>
+<script src="__PUBLIC__/layui/layui.js"></script>
+<script src="__PUBLIC__/admin/js/heartbeat.js"></script>
+<!-- 引入多语言切换的js -->
+<!--<script src="//res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.selectLanguageTag.languages = 'zh-CN,zh-TW,en,vi,pt,th,ru,es,de,ja,ko,fr';  //注意要放到 translate.execute(); 上面-->
+<!--    translate.execute();-->
+<!--</script>-->
+<script>
+    var token = '{$Request.session.shopsh_token|htmlspecialchars}';
+    var avatar = '/{$Request.session.shopsh_logo|htmlspecialchars}';
+    var nickname = '{$Request.session.shopsh_name|htmlspecialchars}';
+
+    {if condition="false"}
+    layui.use('layim', function(layim){
+        //基础配置
+        layim.config({
+
+            //获取主面板列表信息
+            init: {
+                url: "{:url('Im/getList')}" //接口地址（返回的数据格式见下文）
+                ,type: 'get' //默认get，一般可不填
+                ,data: {} //额外参数
+            }
+            //获取群员接口
+            ,members: {
+                url: "" //接口地址（返回的数据格式见下文）
+                ,type: 'get' //默认get，一般可不填
+                ,data: {} //额外参数
+            },
+            uploadFile: {
+                url: "{:url('Common/Upload/uploadPic')}"
+            }
+            ,uploadImage: {
+                url: "{:url('Common/Upload/uploadPic')}"
+            }
+            ,brief: false //是否简约模式（默认false，如果只用到在线客服，且不想显示主面板，可以设置 true）
+            ,title: '客服窗口' //主面板最小化后显示的名称
+            ,maxLength: 3000 //最长发送的字符长度，默认3000
+            ,isfriend: true //是否开启好友（默认true，即开启）
+            ,isgroup: false //是否开启群组（默认true，即开启）
+            ,right: '20px' //默认0px，用于设定主面板右偏移量。该参数可避免遮盖你页面右下角已经的bar。
+            ,chatLog: "{:url('Im/userChatLog')}" //聊天记录地址（如果未填则不显示）
+            ,find: "" //查找好友/群的地址（如果未填则不显示）
+            ,copyright: true //是否授权，如果通过官网捐赠获得LayIM，此处可填true
+        });
+
+        //建立WebSocket通讯
+        var socket = new WebSocket('wsss://cbec.lo:8273');
+
+        //连接成功时触发
+        socket.onopen = function(){
+            heartCheck.reset().start();      //心跳检测重置
+            console.log("websocket握手成功!");
+        };
+
+        //监听收到的消息
+        socket.onmessage = function(res){
+            heartCheck.reset().start();      //心跳检测重置
+            console.log('onmessage==============')
+            var data = eval("("+res.data+")");
+            console.log(data)
+            switch(data['type']){
+                // 服务端ping客户端
+                case 'ping':
+                    socket.send('{"type":"ping"}');
+                    break;
+                // 登录 更新用户列表
+                case 'init':
+                    console.log("init成功" + data.data.client_id);
+                    var client_id = data.data.client_id
+                    var sendData = {
+                        type: "bind_id",
+                        id: "{:session('shopsh_token')}",
+                        client_id:client_id,
+                    }
+                    socket.send(JSON.stringify(sendData));
+                    break;
+                case 'say':
+                    console.log('say==========');
+                    console.log(data);
+                    var msgData = {
+                        avatar: data.data.from_headimgurl,
+                        toid: data.data.fromid,
+                        id: data.data.fromid,
+                        name: data.data.from_username,
+                        sign: "2222",
+                        type: "friend",
+                        username: data.data.from_username,
+                        content: data.data.message
+                    };
+
+                    layim.getMessage(msgData); //res.data即你发送消息传递的数据（阅读：监听发送的消息）
+                    message.start();
+                    break;
+                //添加 用户
+                case 'addUser':
+                    //console.log(data.data);
+                    layim.addList(data.data);
+                    break;
+                //删除 用户
+                case 'delUser':
+                    layim.removeList({
+                        type: 'friend'
+                        ,id: data.data.id //好友或者群组ID
+                    });
+                    break;
+                // 添加 分组信息
+                case 'addGroup':
+                    // console.log(data.data);
+                    layim.addList(data.data);
+                    break;
+                case 'delGroup':
+                    layim.removeList({
+                        type: 'group'
+                        ,id: data.data.id //好友或者群组ID
+                    });
+                    break;
+                // 检测聊天数据
+                case 'chatMessage':
+                    layim.getMessage(data.data);
+
+                    break;
+                // 离线消息推送
+                case 'logMessage':
+                    setTimeout(function(){layim.getMessage(data.data)}, 1000);
+                    break;
+                // 用户退出 更新用户列表
+                case 'logout':
+                    break;
+                //聊天还有不在线
+                case 'ctUserOutline':
+                    console.log('11111');
+                    layer.msg('好友不在线', {'time' : 1000});
+                    break;
+
+            }
+        };
+
+        //layim建立就绪
+        layim.on('ready', function(res){
+
+            layim.on('sendMessage', function(res){
+                console.log('sendMessage------------');
+                console.log(res);
+                // 发送消息
+                var mine = JSON.stringify(res.mine);
+                var to = JSON.stringify(res.to);
+                var typeStr = res.mine.content.substr(0,3);
+                var messageType = '';
+                if(typeStr == 'img'){
+                    messageType = 'img';
+                }else{
+                    messageType = 'text';
+                }
+                var sendData = {
+                    type:"say",
+                    data: {
+                        userType: 'customer',
+                        fromid: "{:session('shopsh_token')}",
+                        toid: res.to.toid,
+                        message: res.mine.content,
+                        message_type: messageType
+                    }
+                };
+                socket.send( JSON.stringify(sendData) );
+
+            });
+        });
+
+
+        layim.on('chatChange', function(data){
+            // 监听每次点击的事件
+            console.log('change');
+        });
+
+        // layim.chat({ //自定义的聊天版面，可以随时调用
+        //     avatar: "/uploads/default.jpg",
+        //     id: 1,
+        //     name: "供货商客服",
+        //     sign: "111222333",
+        //     type: "friend",
+        //     username: "供货商客服"
+        // });
+
+        //心跳检测
+        var heartCheck = {
+            timeout: 10000,        //9分钟发一次心跳
+            timeoutObj: null,
+            serverTimeoutObj: null,
+            reset: function(){
+                clearTimeout(this.timeoutObj);
+                clearTimeout(this.serverTimeoutObj);
+                return this;
+            },
+            start: function(){
+                var self = this;
+                this.timeoutObj = setTimeout(function(){
+                    //这里发送一个心跳，后端收到后，返回一个心跳消息，
+                    //onmessage拿到返回的心跳就说明连接正常
+                    var sendData = {
+                        type: "ping",
+                        id:token
+                    }
+                    console.log(sendData);
+                    socket.send(JSON.stringify(sendData));
+                    self.serverTimeoutObj = setTimeout(function(){
+                        socket.close();
+                    },self.timeout)
+                }, this.timeout)
+            }
+        };
+
+        var message = {
+            start:function(){
+                (function (argument) {
+                    // 音频文件
+                    var src = "__PUBLIC__/message/message.mp3";
+                    // 初始化Aduio
+                    var audio = new Audio();
+                    var playPromise;
+                    audio.src = src;
+                    playPromise = audio.play();
+                    if (playPromise) {
+                        playPromise.then(() => {
+                            // 音频加载成功
+                            // 音频的播放需要耗时
+                            setTimeout(()=>{console.log("done.");}, audio.duration * 3000); // audio.duration 为音频的时长单位为秒
+                        }).catch((e) => {});
+                    }
+                })();
+            }
+        };
+
+    });
+    {/if}
+</script>
+
+
+<script>
+    const lang = {
+        setLang : function(lang) {
+            document.cookie = `think_var=${lang}; path=/`;
+        },
+        lang: function() {
+            let lang = document.cookie.match(/think_var=([^;]+)/);
+            if (lang) {
+                return lang[1];
+            } else {
+                return '';
+            }
+        }
+    }
+
+    $(function () {
+        $(`#lang-select option[value='${lang.lang()}']`).attr('selected', true)
+        $('#lang-select').change(function () {
+            lang.setLang($(this).val());
+            location.reload();
+        })
+    })
+</script>
+
+</body></html>

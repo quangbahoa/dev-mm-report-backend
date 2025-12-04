@@ -1,0 +1,16 @@
+<div class="panel-body">
+  <div class="layui-tab layui-tab-brief">
+    <div>{:lang('预警数值')}</div>
+
+    <input type="number" id="warning_value" name="stock_warning" value="{$goodss.stock_warning|htmlspecialchars}"/>
+
+  </div>
+</div>
+<!-- <input type="hidden" name="optionArray" value=''> -->
+<script>
+  // 监听 Tab 切换事件
+  $('#rule-tab li').on('click', function () {
+    currentTab = $(this).data('tab'); // 获取当前 Tab
+  });
+
+</script>

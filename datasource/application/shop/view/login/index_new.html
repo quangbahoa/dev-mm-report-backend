@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Quản lý doanh nghiệp - Hệ thống trung tâm mua sắm xuyên biên giới</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/login.css" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <!--[if lt IE 9]>
+    <meta http-equiv="refresh" content="0;ie.html"/>
+    <![endif]-->
+    <script>
+        // document.cookie = "think_var=vnm; path=/";
+        if (window.top !== window.self) {
+            window.top.location = window.location;
+        }
+    </script>
+    <style>
+        input.error {
+            border: 1px solid red;
+        }
+
+        span.error {
+            padding-top: 10px;
+            color: #f00;
+            font-size: 12px;
+        }
+
+        .checkbox-require {
+            color: #f00;
+            font-size: 12px;
+            display: none;
+        }
+
+        .gray-bg {
+            background: url("__PUBLIC__/admin/img/login_background.jpg") no-repeat center fixed;
+            background-size: 100% 100%;
+            height: auto;
+            display: flex;
+            align-items: center; /* 垂直居中 */
+            padding: 0 5vw;
+            justify-content: space-between;
+        }
+
+        .main-wrap-left {
+            width: 60%;
+            display: flex;
+            align-items: center;
+            /* justify-content: center;  */
+            height: 100vh;
+        }
+
+        .main-wrap-left-img {
+            /* height: 520px;
+            width:auto; */
+            width: 90%;
+            height: auto;
+        }
+
+        .main-wrap {
+            width: 500px;
+            /* width: 980px; */
+            background-color: #fff;
+            display: flex;
+            flex-wrap: nowrap;
+            overflow: hidden;
+            height: 720px;
+            border-radius: 10px;
+            box-shadow: 0 5px 60px 0 rgba(8, 19, 255, 0.3);
+            position: relative;
+        }
+
+        .main-wrap-right {
+            width: 500px;
+            padding: 20px 70px;
+            text-align: left;
+        }
+
+        .main-wrap-right-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #333;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .main-wrap-right-submit {
+            background: linear-gradient(135deg, #8b6ff4, #615ced);
+            border: none;
+            outline: none;
+            padding: 15px 80px;
+            width: 100%;
+            color: #fff;
+            border-radius: 4px;
+            margin: 12px 0 0;
+            font-size: 14px;
+            letter-spacing: 6px;
+        }
+
+        .main-wrap-right-submit:hover {
+            background: linear-gradient(135deg, #615ced, #8b6ff4);
+        }
+
+        .check-item {
+            margin-top: 15px;
+        }
+
+        .main-wrap-right-logo {
+            margin-bottom: 10px;
+        }
+
+        .main-wrap-right-bottom {
+            margin-top: 105px;
+            text-align: center;
+            color: #8d8d8d;
+        }
+
+        .copyright-bottom {
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            color: #9e9e9e;
+            line-height: 50px;
+        }
+
+        .verify {
+            width: 100px;
+            height: 46px;
+            position: absolute;
+            right: 0;
+            top: 0;
+        }
+
+        .strong-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .form-group-icon {
+            width: 20px;
+            height: 20px;
+            position: absolute;
+            top: 25px;
+            transform: translateY(-50%);
+            left: 10px;
+        }
+
+        .form-control {
+            padding: 23px 0 23px 36px;
+            border: 1px solid #eee;
+            background-color: #EDEFF5;
+            border: none;
+            border-radius: 4px;
+
+        }
+
+        .password-input {
+            position: relative;
+
+            .eye {
+                width: 16px;
+                height: 16px;
+                cursor: pointer;
+                position: absolute;
+                right: 20px;
+                top: 16px;
+            }
+        }
+
+
+        .index-bottom{
+            width: 360px;;
+            position: absolute;
+            bottom: 60px;
+        }
+
+        .main-wrap-bottom {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 20px;
+        }
+
+        .main-wrap-bottom-left {
+            color: gray;
+        }
+
+        .main-wrap-bottom-right {
+            border-radius: 4px;
+            padding: 4px 8px;
+            color: #c94af9;
+            background-color: #EDEFF5;
+        }
+
+        .download {
+            width: 360px;
+            position: absolute;
+            bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 40px;
+
+            img {
+                width: 120px;
+                height: 40px;
+            }
+        }
+
+        /* .apple{
+            width: 150px;
+            height: auto;
+        } */
+
+    </style>
+</head>
+<script>
+    var loginUrl = "{:url('login/index')}";
+    var url = "{:url('index/index')}";
+</script>
+<body class="gray-bg">
+
+<div class="main-wrap-left">
+    <img class="main-wrap-left-img" src="__PUBLIC__/admin/img/login-ad.png"/>
+</div>
+<div class="text-center loginscreen  animated fadeInDown backStagea main-wrap">
+    <div class="main-wrap-right">
+        <h1 class="main-wrap-right-title">Chào mừng trở lại</h1>
+        <p class="main-wrap-right-subtitle">Vui lòng nhập tài khoản và mật khẩu của bạn</p>
+        <form class="m-t" method="post" id="form">
+            <div class="strong-title">Tài khoản</div>
+            <div class="form-group">
+                <img class="form-group-icon" src="__PUBLIC__/admin/img/icon-user.png"/>
+                <input type="text" name="account" class="form-control" placeholder="Nhập tài khoản của bạn">
+            </div>
+            <div class="strong-title">Mật khẩu</div>
+            <div class="form-group password-input">
+                <img class="form-group-icon" src="__PUBLIC__/admin/img/icon-password.png"/>
+                <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu của bạn">
+                <!-- <div onClick="checkPassword()">
+                    <img v-if="passwordType == 'text'" class="eye" src="__PUBLIC__/admin/img/icon_login_openEye.png" alt="">
+                    <img v-else class="eye" src="__PUBLIC__/admin/img/icon_login_closeEye.png" alt="">
+                  </div> -->
+            </div>
+            <!-- 验证码 -->
+            <div class="form-group">
+                <img class="form-group-icon" src="__PUBLIC__/admin/img/icon-vertifaction.png"/>
+                <input type="text" name="captcha" class="form-control" placeholder="Hãy nhập captcha">
+                <img id="cap" alt="captcha" title="Nhấp vào refresh" class="verify"
+                     onclick="this.src='{:captcha_src()}?'+Math.random()" src="{:captcha_src()}"/>
+            </div>
+            <a href="{:url('login/findpwd')}">Quên mật khẩu</a>
+            <button type="submit" id="submitBtn" class="main-wrap-right-submit">Đăng nhập</button>
+            <div class="index-bottom">
+                <div class="check-item">
+                    <input type="checkbox" name="policy" checked/>
+                    Tôi đã đọc và đồng ý
+                    <a href="/shop/login/agreement?id=1" target="_blank">《Thỏa thuận dịch vụ người dùng》</a>、
+                    <a href="/shop/login/agreement?id=2" target="_blank">《Chính sách bảo mật》</a>
+                    <div class="checkbox-require">
+                        <i class='fa fa-times-circle'></i>
+                        <span>Sẽ điền</span>
+                    </div>
+                </div>
+                <div class="main-wrap-bottom">
+                    <div class="main-wrap-bottom-left">Bạn chưa có tài khoản?</div>
+                    <a class="main-wrap-bottom-right" href="{:url('login/register')}">Tạo tài khoản</a>
+                </div>
+            </div>
+
+            <!--            <div class="download">-->
+            <!--                <img class="google" src="__PUBLIC__/admin/img/btn_googleplay.png" alt="">-->
+            <!--                <img class="apple" src="__PUBLIC__/admin/img/btn_appstore.png" alt="">-->
+            <!--            </div>-->
+        </form>
+        <p class="main-wrap-right-bottom">{$webconfig.web_banquan|htmlspecialchars}</p>
+    </div>
+</div>
+
+<!--<div class="signinpanel backStagea">-->
+<!--<div class="row">-->
+<!--<div class="col-sm-5">-->
+<!--<form class="m-t" method="post" id="form">-->
+<!--<h2><span>欢迎登录</span><br>商家管理系统</h2>-->
+<!--<input type="text" class="form-control uname" name="phone" placeholder="请输入用户名" />-->
+<!--<input type="password" class="form-control pword m-b" name="password" placeholder="请输入密码" />-->
+<!--<button type="submit" class="btn btn-success btn-block">登录</button>-->
+<!--<a href="{:url('login/findpwd')}">忘记密码了？</a>-->
+<!--</form>-->
+<!--</div>-->
+<!--</div>-->
+
+<!--</div>-->
+
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+<script src="__PUBLIC__/admin/js/common/jquery.md5.js"></script>
+
+<script>
+
+    $(function () {
+
+
+        //手机号验证
+        // jQuery.validator.addMethod("phone", function(value, element){
+        //     var tel = /^1[3456789]\d{9}$/;
+        //     return this.optional(element) || (tel.test(value));
+        // }, "Định dạng điện thoại là không đúng");
+
+
+        // 密码验证
+        // jQuery.validator.addMethod("pwd", function (value, element) {
+        //     var tel = /^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z]).{8,20}$/;
+        //     return this.optional(element) || (tel.test(value));
+        // }, "Bắt đầu bằng chữ cái viết hoa, 6-15 ký tự bao gồm chữ cái, số, dấu gạch dưới.");
+
+
+        var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+
+        $("input[name='policy']").change(function () {
+            if ($(this).is(':checked')) {
+                $('.checkbox-require').css('display', 'none');
+            } else {
+                $('.checkbox-require').css('display', 'block');
+            }
+        })
+
+        $('#form').validate({
+            errorElement: 'span',
+            debug: true,//只验证不提交表单
+            //layer ajax提交表单
+            submitHandler: function () {
+                // 序列化 表单数据 后提交 ，太简洁了
+
+
+                var account = $('#form input[name="account"]').val();
+                var captcha = $('#form input[name="captcha"]').val();  //验证码
+                var policy = $('#form input[name="policy"]')[0].checked;
+
+                if (policy == false) {
+                    $('.checkbox-require').css('display', 'block');
+                    layer.msg('Vui lòng đánh dấu vào Thỏa thuận', {
+                        icon: 2,
+                        time: 2000
+                    });
+                    return false;
+                }
+                if (policy == true) {
+                    $('.checkbox-require').css('display', 'none');
+                }
+
+                var password = $.md5($('#form input[name="password"]').val());
+                var data = {'account': account, 'captcha': captcha, 'password': password}
+                layer.load(2);
+                $.ajax({
+                    url: loginUrl,
+                    type: 'POST',
+                    data: data,
+                    dataType: 'json',
+                    success: function (data) {
+                        if (data.status == 1) {
+                            layer.closeAll('loading');
+                            layer.msg(data.mess, {icon: 1, time: 1000}, function () {
+                                cl();
+                            });
+                        } else if (data.status == 2) {
+                            layer.closeAll('loading');
+                            layer.msg(data.mess, {icon: 1, time: 1000}, function () {
+                                location.href = "{:url('shop_apply/index')}"
+                            });
+                        } else if (data.status == 3) {
+                            layer.closeAll('loading');
+                            layer.msg(data.mess, {icon: 1, time: 1000}, function () {
+                                location.href = "{:url('apply_info/dengdai')}"
+                            });
+                        } else if (data.status == 4) {
+                            layer.closeAll('loading');
+                            layer.msg(data.mess, {icon: 1, time: 1000}, function () {
+                                location.href = "{:url('apply_info/tongguo')}"
+                            });
+                        } else if (data.status == 5) {
+                            layer.closeAll('loading');
+                            layer.msg(data.mess, {icon: 1, time: 1000}, function () {
+                                location.href = "{:url('apply_info/jujue')}"
+                            });
+                        } else {
+                            layer.closeAll('loading');
+                            $('#cap').attr('src', "{:captcha_src()}?" + Math.random());
+                            layer.msg(data.mess, {icon: 2, time: 2000});
+                        }
+                    },
+                    error: function () {
+                        layer.closeAll('loading');
+                        layer.msg('Chiến dịch không thành công hoặc bạn không có quyền, hãy thử lại', {
+                            icon: 2,
+                            time: 2000
+                        });
+                    }
+                });
+
+            },//这是关键的语句，配置这个参数后表单不会自动提交，验证通过之后会去调用的方法
+
+            rules: {
+                account: {
+                    required: true,
+                    // phone:true
+                },
+                password: {required: true},
+            },
+
+            messages: {
+                account: {
+                    required: icon + 'Sẽ điền',
+                    // phone:icon+'Định dạng điện thoại là không đúng'
+                },
+                password: {
+                    required: icon + 'Sẽ điền',
+                    pwd: true
+                },
+            }
+        });
+    });
+
+    // function checkPassword(){
+    //   if(this.passwordType == 'password'){
+    //     this.passwordType = 'text'
+    //   }else{
+    //     this.passwordType = 'password'
+    //   }
+    //   console.log('passwordType',this.passwordType);
+
+    // }
+
+
+    function cl() {
+        location.href = url;
+    }
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--    translate.request.listener.start();-->
+<!--</script>-->
+</body>
+</html>

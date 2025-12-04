@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/layui/2.9.20/css/layui.css" rel="stylesheet" />
+</head>
+
+<script>
+    //删除url
+    var url = "/{$Request.module}/shop_stock";
+    var gurl = "/{$Request.module}";
+    var deletecpUrl = "{:url('shop_stock/del')}";
+    var batchOnsaleUrl = "{:url('shop_stock/batchOnsale')}";
+</script>
+<script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/layui/2.9.21-rc/layui.js"></script>
+
+
+<style>
+    .gray-bg {
+        background-color: #ffffff;
+    }
+    .fx-c-fs {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+    }
+    .filter-top-bar {
+        width: 100%;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+    .search-bar {
+        flex-grow: 2;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .btn-groups {
+        flex-shrink: 0;
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .submit-btn, .reset-btn {
+        height: 30px;
+        min-width: 120px;
+        border-radius: 5px;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+
+</style>
+
+<body class="gray-bg">
+    <div class="wrapper wrapper-content" id="server">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>{:lang('囤货管理')}</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <div class="row">
+                            <div class="col-sm-12 m-b-xs">
+                                <form action="{:url('shop_stock/lst')}" method="post" id="form_search">
+                                    <div class="filter-top-bar">
+                                        <div class="search-bar">
+                                            <div class="input-group col-md-3 col-sm-3">
+                                                <input type="text" placeholder="{:lang('商品id')}"
+                                                    style="width: 100%;margin-bottom: 20px;" name="goods_id" {if
+                                                    condition="(isset($query.goods_id)) AND ($query.goods_id)"
+                                                    }value="{$query.goods_id|htmlspecialchars}" {/if} class="input-sm form-control" />
+                                            </div>
+                                            <div class="input-group col-md-9 col-sm-9 fx-c-fs" id="ID-laydate-range">
+                                                <div class="layui-input-inline col-md-6 col-sm-6">
+                                                    <input class="input-sm form-control" style="width: 100%;margin-bottom: 20px;"
+                                                        type="text" name="start" value="{$query.start|htmlspecialchars}" autocomplete="off"
+                                                        id="ID-laydate-start-date" placeholder="{:lang('囤货')}-{:lang('开始日期')}">
+                                                </div>
+                                                <div style="margin: 0 0px 20px;">~</div>
+                                                <div class="layui-input-inline col-md-6 col-sm-6">
+                                                    <input class="input-sm form-control" style="width: 100%;margin-bottom: 20px;"
+                                                        type="text" name="end" value="{$query.end|htmlspecialchars}" autocomplete="off"
+                                                        id="ID-laydate-end-date" placeholder="{:lang('囤货')}-{:lang('结束日期')}">
+                                                </div>
+                                            </div>
+                                        </div>
+                
+                                        <div class="btn-groups">
+                                            <button type="submit" class="btn btn-sm btn-primary submit-btn">{:lang('搜索')}</button>
+                                            <button id="reSet" class="btn btn-sm btn-primary reset-btn">{:lang('重置')}</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <div id="ajaxpagetest">
+                            {include file="shop_stock/ajaxpage" /}`
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/layui/2.9.21-rc/css/layui.css">
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/admin_vnm.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+    <script type="text/javascript">
+        $('#reSet').click(function () {
+            $('#ID-laydate-start-date').val('');
+            $('#ID-laydate-end-date').val('');
+            $('input[name="goods_id"]').val('');
+        })
+
+
+        $(function () {
+            $('.i-checks').iCheck({
+                checkboxClass: 'icheckbox_square-green',
+                radioClass: 'iradio_square-green',
+            });
+        });
+
+        var laydate = layui.laydate;
+        // 日期范围 - 左右面板独立选择模式
+        laydate.render({
+            elem: '#ID-laydate-range',
+            range: ['#ID-laydate-start-date', '#ID-laydate-end-date'],
+            lang: 'en'
+        });
+
+        function info(id) {
+            window.location.href = "/{$Request.module}/shop_stock/info/id/" + id;
+        }
+
+        function cl() {
+            location.href = "/{$Request.module}/shop_stock/lst";
+        }
+
+        // const confirmContent = `
+        // <div style="margin:20px 10px;width:400px;">
+        //     <h3>{:lang('剩余库存明细')}</h3>
+        //     <div style="margin:10px 0;width:75%;">
+        //     {foreach }
+        //       <div style="display:flex;justify-content:space-between;background: #F9F0FF;padding:3px 10px">
+        //
+        //                 <div style="margin-right:10%">sku</div>
+        //                 <div>*250</div>
+        //
+        //     </div>
+        //
+        //
+        //     <div>
+        //         <div style="display:flex;justify-content:space-between;margin:5px 0">
+        //             <div>{:lang('回收数量')}</div>
+        //             <div>*2022</div>
+        //         </div>
+        //         <div style="display:flex;justify-content:space-between;margin:5px 0">
+        //             <div>{:lang('囤货价格')}</div>
+        //             <div>*2022</div>
+        //         </div>
+        //         <div style="display:flex;justify-content:space-between;margin:5px 0">
+        //             <div>{:lang('回收比例')}</div>
+        //             <div style="color:#E67054;font-weight:700">*2022</div>
+        //         </div>
+        //         <div style="display:flex;justify-content:space-between;margin:5px 0">
+        //             <div>{:lang('回收价格')}</div>
+        //             <div style="color:#47AF44;font-weight:700">*2022</div>
+        //         </div>
+        //     </div>
+        // </div>
+        // `
+
+
+
+        function getinfo(orderId, button) {
+            // 确认操作
+            $.ajax({
+                url: "/{$Request.module}/shop_stock/stockInfo",
+                type: 'POST',
+                data: { id: orderId },
+                dataType: 'json',
+                success: function (data) {
+                    console.log(data)
+                    confirm(orderId, data)
+                },
+                error: function () {
+                    layer.closeAll('loading');
+                    layer.msg("{:lang('操作失败，请重试')}", { icon: 2, time: 2000 });
+                }
+            });
+        }
+        function confirm(orderId, confirmContent) {
+            layer.confirm(confirmContent, {
+                skin: 'layui-layer-molv',
+                // closeBtn: 0,
+                offset: 'auto',
+                area: 'auto',
+                scrollbar: false, // 暂时屏蔽浏览器滚动条
+                title: ["{:lang('回收确认')}", 'background:#F15400;'],
+                shadeClose: true,
+                btn: ["{:lang('取消')}", "{:lang('确定')}"], //按钮
+                success: function (layero, index) {
+                    // 修改确认按钮的样式
+                    layero.find('.layui-layer-btn').css({
+                        'text-align': 'center',
+
+                    });
+
+                    // 修改取消按钮的样式
+
+                    // 修改确认按钮的样式
+                    layero.find('.layui-layer-btn0').css({
+                        'background-color': '#EDEEF0',
+                        'color': 'black',
+                        'font-size': '16px',
+                        'border-radius': '5px',
+                        'height': '33px',
+                        'line-height': '33px',
+                        'border': 'none'
+                    });
+
+                    // 修改取消按钮的样式
+                    layero.find('.layui-layer-btn1').css({
+                        'background-color': '#47AF44',
+                        'color': 'white',
+                        'font-size': '16px',
+                        'border-radius': '5px',
+                        'height': '33px',
+                        'line-height': '33px',
+                    });
+                },
+                btn1: function (index, layero) {
+                    layer.close(index);
+                },
+                btn2: function (index, layero) {
+                    $.ajax({
+                        url: "/{$Request.module}/shop_stock/recovery",
+                        type: 'POST',
+                        data: { id: orderId },
+                        dataType: 'json',
+                        success: function (data) {
+                            if (data.status == 200) {
+                                layer.msg("{:lang('回收成功')}", { icon: 1, time: 2000 });
+                                setTimeout(function () {
+                                    window.location.reload();
+                                }, 2000);
+                            } else {
+                                layer.msg(data.mess, { icon: 2, time: 2000 });
+                            }
+
+                            // $('#refundAmount').text(data.data)
+                        },
+                        error: function () {
+                            layer.closeAll('loading');
+                            layer.msg("{:lang('操作失败，请重试')}", { icon: 2, time: 2000 });
+                        }
+                    });
+                    return false;
+                }
+            });
+        }
+    </script>
+
+    <!-- 引入多语言切换的js -->
+    <!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+    <!--<script>-->
+    <!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+    <!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+    <!--    translate.selectLanguageTag.show = false;-->
+    <!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+    <!--    translate.language.setLocal('chinese_simplified');-->
+    <!--    // translate.changeLanguage('vietnamese');-->
+    <!--    translate.language.setDefaultTo('vietnamese');-->
+    <!--    translate.execute();//进行翻译-->
+    <!--    translate.request.listener.start();-->
+    <!--</script>-->
+</body>
+
+</html>

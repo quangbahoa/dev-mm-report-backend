@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico"> 
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/double-date.css" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/double-date-us.js"></script>
+</head>
+
+<script>
+var url = "/{$Request.module}/work";
+</script>
+
+<body class="gray-bg" >
+    <div class="wrapper wrapper-content" id="server">
+       <style>
+		.qiehuan{
+		width:120px; height:40px; line-height:40px; font-size:14px; font-weight:bold; color:#333; background-color:#F5F5F6; float:left; margin-right:10px; text-align:center; cursor:pointer;
+		}
+		</style>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>{:lang('商家工单')}</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <div class="row">
+						    <div class="col-sm-5 m-b-xs">
+                               <div style="width:1300px; height:40px; margin-bottom:25px;">
+                               <a href="{:url('work/lst',array('filter'=>10))}"><div class="qiehuan" {if condition="(isset($filter)) AND ($filter eq 10)"}style="background-color: #1992FC;color: #FFF;"{/if}>{:lang('全部')}</div></a>
+                               <a href="{:url('work/lst',array('filter'=>1))}"><div class="qiehuan" {if condition="(isset($filter)) AND ($filter eq 1)"}style="background-color: #1992FC;color: #FFF;"{/if}>{:lang('待回复')}</div></a>
+                               <a href="{:url('work/lst',array('filter'=>2))}"><div class="qiehuan" {if condition="(isset($filter)) AND ($filter eq 2)"}style="background-color: #1992FC;color: #FFF;"{/if}>{:lang('已回复')}</div></a>
+                               </div>
+                            </div>
+                        </div>
+                        
+						<div class="row">
+                            <div class="col-sm-5 m-b-xs">
+                                <a href="{:url('work/add')}"><button type="button" class="btn btn-sm btn-primary" id="add" style="margin-right:15px;"><i class="fa fa-plus" style="color:#FFF;"></i>&nbsp;{:lang('新增工单')}</button></a>
+                            </div>
+
+                            <form action="{:url('work/lst')}" method="post" id="form_search">
+                                <div class="col-sm-2" style="float:right;">
+                                    <div class="input-group">
+                                        <input type="text" name="keyword" placeholder="{:lang('请输入工单编号')}" value="{$Request.param.keyword|htmlspecialchars}" class="input-sm form-control" /><span class="input-group-btn">
+                                        <button type="submit" class="btn btn-sm btn-primary">{:lang('搜索')}</button></span>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div id="ajaxpagetest">
+                        {include file="work/ajaxpage" /}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/admin_vnm.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+    
+    <script>
+        //详情，审核
+        function work_detail(id){
+            layer.open({
+                type : 2,
+                title : "{:lang('详情')}",
+                shadeClose : true,
+                shade : 0.5,
+                area : ['1000px','750px'],
+                content : url+'/detail/id/'+id
+            });
+        }
+	</script>
+
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

@@ -1,0 +1,251 @@
+<!--
+ * @Descripttion: 
+ * @Author: cbing
+ * @Date: 2019-06-17 10:12:00
+ * @LastEditors: cbing
+ * @LastEditTime: 2019-09-05 10:05:17
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico"> 
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="__PUBLIC__/admin/Huploadify/Huploadify.css"/>
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+</head>
+
+<script>
+var pnum = {$pnum|htmlspecialchars};
+{if condition="(!isset($search)) AND (!isset($cate_id))"}
+	var url = "/{$Request.module}/ad/lst.html?page="+pnum;
+{elseif condition="(isset($search)) AND ($search)"/}
+	var url = "/{$Request.module}/ad/search.html?page="+pnum;
+{elseif condition="(isset($cate_id)) AND ($cate_id)"/}
+    var cate_id = {$cate_id|htmlspecialchars};
+	var url = "/{$Request.module}/ad/poslist/cate_id/"+cate_id+".html?page="+pnum;
+{/if}
+var updateUrl = "{:url('ad/edit')}";
+</script>
+
+<body class="gray-bg">
+<style>
+input.error{
+	border:1px solid red;
+}
+span.error{
+	padding-top:10px;
+	color: #f00;
+	font-size:12px;
+}
+</style>
+    <div class="wrapper wrapper-content">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>编辑广告</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <form method="post" class="form-horizontal" id="form">
+                                                                              
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('广告名称')}：</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="ad_name" value="{$ads.ad_name|htmlspecialchars}" class="form-control">
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>						
+                            <div class="hr-line-dashed"></div>
+                            
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">广告位置：</label>
+
+                                <div class="col-sm-6">
+                                    <select class="form-control m-b" name="cate_id">
+                                        <option value="">{:lang('请选择')}</option>
+                                        {foreach name="adCateList" item="v"}
+                                        <option value="{$v.id|htmlspecialchars}" {if condition="$ads['cate_id'] eq $v['id']"}selected = "selected"{/if}>{$v.cate_name|htmlspecialchars}&nbsp;&nbsp;{$v.width|htmlspecialchars}*{$v.height|htmlspecialchars}</option>
+                                        {/foreach}
+                                    </select>
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+							<label  class="col-sm-2 control-label">{:lang('广告图')}:</label>
+							<div class="col-sm-6">
+                            <div style="margin-bottom:7px; margin-top:5px;">
+                            <img id="imageinfo" {if condition="$ads['ad_pic']"}src="{$ads.ad_pic|htmlspecialchars}"{else/}src="__PUBLIC__/admin/img/nopic.jpg"{/if} width="180" height="120" border="0" />
+                            <br/><button type="button" class="btn btn-danger btn-xs del" style="display:none;">{:lang('删除')}</button>
+                            </div>
+                            <div id="uploaderInput"></div>
+                            <input type="hidden" name="ad_pic" value="{$ads.ad_pic|htmlspecialchars}" >
+                            <div class="repicm" style="display:none;">{$ads.ad_pic|htmlspecialchars}</div>
+                            </div>
+                            </div>
+                            <div class="hr-line-dashed"></div> 
+                            
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">链接：</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="ad_url" value="{$ads.ad_url|htmlspecialchars}" class="form-control">
+                                </div>
+                            </div>		
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label"></label>
+                                <div class="col-sm-6" style="color:#999;">
+                                    商品分类列表页面：/pagesC/goods/categoryGoods?id=商品分类id <br>
+                                    商品详情页面：/pagesC/goods/goodsDetails?id=商品id  <br>
+                                    个人中心页面：/pages/tabBar/my  <br>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('排序')}: </label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="sort" value="{$ads.sort|htmlspecialchars}" class="form-control">
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('是否开启')}: </label>
+                                <div class="col-sm-6">
+                                        <label class="radio-inline"><input type="radio" name="is_on" {if condition="$ads['is_on'] eq 1"}checked="checked"{/if} value="1">{:lang('是')}</label>
+                                        <label class="radio-inline"><input type="radio" name="is_on" {if condition="$ads['is_on'] eq 0"}checked="checked"{/if} value="0">{:lang('否')}</label>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <input type="hidden" name="id" value="{$ads.id|htmlspecialchars}">
+
+                            <div class="form-group">
+                                <div class="col-sm-4 col-sm-offset-2">
+                                    <button class="btn btn-primary" type="submit" id="doSubmit" style="margin-right:20px;">{:lang('保存')}</button>
+                                    <button type="reset" class="btn btn-default">{:lang('重置')}</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <!-- 自定义js -->
+    <script type="text/javascript" src="__PUBLIC__/admin/Huploadify/jquery.Huploadify.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>	
+    <script src="__PUBLIC__/admin/js/content.js?v=1.0.0"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+	 <script>	
+	 var ad_id = {$ads.id|htmlspecialchars};
+	 
+    	$(function(){  		
+    		
+    		//上传Hình thu nhỏ
+	        $('#uploaderInput').Huploadify({
+	            uploader : '{:url("Common/Upload/uploadPic")}',
+		        method:'post',
+		        formData:{name:'ad'},//发送给服务端的参数，格式：{key1:value1,key2:value2}
+		        buttonText : "{:lang('上传图像')}",
+		        removeTimeout: 2000,
+		        fileTypeDesc:'*.jpg;*.jpeg;*.gif;*.png;*.JPG;*.JPEG;*.GIF;*.PNG;',  
+		        fileTypeExts:'*.jpg;*.jpeg;*.gif;*.png;*.JPG;*.JPEG;*.GIF;*.PNG;', 
+		        fileObjName: 'file', //上传附件$_FILE标识
+		        fileSizeLimit : 2048,
+		        //showUploadedPercent:false,//是否实时显示上传的百分比，如20%
+		        auto : true, //开启,自动上传
+		        multi : false, //开启,多选文件
+		        //开始上传
+				onUploadStart:function(file){
+					layer.load(2);
+				},
+		        onUploadSuccess : function(file, data, response) {
+		        	//解析成json对象
+		        	eval('var data='+data);
+		        	if(data.status == 200){
+		        		var picpath = data.data.path;
+	    	        	$('#imageinfo').attr('src', picpath);
+	    	        	$('.del').show();
+	    	        	$('input[name=ad_pic]').val(picpath);
+		        	}else{
+		        		layer.msg(data.mess, {icon: 2,time: 2000});
+		        	}
+		        },
+		        //上传完成后执行的操作
+		        onUploadComplete:function(file){
+		        	layer.closeAll('loading');
+		        },
+		        //上传错误  
+		        onUploadError : function(file, errorCode, errorMsg, errorString) { 
+		        	layer.msg('文件' + file.name + '上传失败:' + errorString, {icon: 2,time: 2000}); 
+		        }
+		    });
+
+    		$('.del').click(function(){
+                $('input[name=ad_pic]').val('');
+                var picval = $('.repicm').text();
+                if(picval != ''){
+                    $('#imageinfo').attr('src', picval);
+                }else{
+                    $('#imageinfo').attr('src','__PUBLIC__/admin/img/nopic.jpg');
+                }
+                $('.del').hide();
+    		});
+    		
+
+            
+    	    var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+        	$('#form').validate({
+	        	errorElement : 'span',
+	        	debug: true,//只验证不Nộp表单
+	        	//layer ajaxNộp表单
+	            submitHandler:function(){
+	                // 序列化 表单数据 后Nộp ，太简洁了
+	                post(updateUrl,'POST',$('#form').serialize(),1);
+	                return false;
+	            },//这是关键的语句，配置这个参数后表单不会自动Nộp，验证通过之后会去调用的方法
+	                
+	        	rules:{
+	        		ad_name:{required:true},
+	        		cate_id:{required:true}
+	        	},
+	        		
+	        	messages:{
+	        		ad_name:{required:icon+'必填'},
+	        		cate_id:{required:icon+'必选'},
+	        	}
+            });
+      });
+    	
+      function cl(){
+      	 parent.location.href = url;
+      }
+    </script>
+
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

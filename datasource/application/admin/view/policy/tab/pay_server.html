@@ -1,0 +1,48 @@
+<div class="tabs-container">
+    <ul class="nav nav-tabs">
+        {foreach name="langs" item="v"}
+        <li {if condition="$key eq 0"}class="active" {else} class="" {/if}>
+            <a data-toggle="tab" onclick="set_pay_server_lang({$v.id|htmlspecialchars});" aria-expanded="true">{$v.remark|htmlspecialchars}</a>
+        </li>
+        {/foreach}
+    </ul>
+</div>
+
+{foreach name="langs" item="v"}
+<div class="panel-body" id="pay_server_{$v.id|htmlspecialchars}">
+    <div class="form-group">
+        <div class="col-sm-10">
+            {if condition="!empty($pay_server)"}
+                {foreach name="pay_server" item="v1"}
+                    {if condition="$v1.lang_id eq $v.id"}
+                        <textarea id="pay_server{$v.id|htmlspecialchars}" name="pay_server_{$v.lang_code|htmlspecialchars}">{$v1.content|htmlspecialchars}</textarea>
+                    {/if}
+                {/foreach}
+            {else}
+                <textarea id="pay_server{$v.id|htmlspecialchars}" name="pay_server_{$v.lang_code|htmlspecialchars}"></textarea>
+            {/if}
+        </div>
+    </div>
+</div>
+{/foreach}
+
+<script>
+    $(function () {
+        {foreach name="langs" item="v"}
+            if({$key|htmlspecialchars} == 0){
+                $('#pay_server_'+{$v.id|htmlspecialchars}).show();
+            }else{
+                $('#pay_server_'+{$v.id|htmlspecialchars}).hide();
+            }
+        {/foreach}
+    });
+
+    function set_pay_server_lang(langId){
+        $('#pay_server_'+langId).show();
+        {foreach name="langs" item="v"}
+            if(langId != {$v.id|htmlspecialchars}){
+                $('#pay_server_'+{$v.id|htmlspecialchars}).hide();
+            }
+        {/foreach}
+    }
+</script>

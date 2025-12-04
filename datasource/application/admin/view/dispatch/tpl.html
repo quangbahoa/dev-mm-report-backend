@@ -1,0 +1,21 @@
+<tr class='{$random|htmlspecialchars}'>
+
+    <td style="word-break:break-all;width:80px;padding:10px;line-height:22px;overflow:hidden; white-space: normal;">
+        <span class='cityshtml'>{$row['citys']|htmlspecialchars}</span>
+        <input type="hidden" name="random[]" value="{$random|htmlspecialchars}" />
+        <input type="hidden" class='citys' name="citys[{$random|htmlspecialchars}]" value="{$row['citys']|htmlspecialchars}" />
+        <a href='javascript:;' onclick='editArea(this)' random="{$random|htmlspecialchars}">{:lang('编辑')}</a>
+        <input type="hidden" class='citys_code' name="citys_code[{$random|htmlspecialchars}]" value="{$row['citys_code']|htmlspecialchars}" />
+    </td>
+
+    <td class="show_h text-center" valign='top' style="padding-top:10px;"><input type="text" value="{php} echo empty($row['first_weight'])?1000:htmlspecialchars($row['first_weight']){/php}" class="form-control" name="firstweight[{$random|htmlspecialchars}]" style="width:80px;"></td>
+    <td class="show_h text-center" valign='top' style="padding-top:10px;"><input type="text" value="{$row['first_price']|htmlspecialchars}" class="form-control" name="firstprice[{$random|htmlspecialchars}]" style="width:80px;"></td>
+    <td class="show_h text-center"  valign='top' style="padding-top:10px;"><input type="text" value="{php} echo empty($row['second_weight'])?1000:htmlspecialchars($row['second_weight']){/php}" class="form-control" name="secondweight[{$random|htmlspecialchars}]" style="width:80px;"></td>
+    <td class="show_h text-center" valign='top'  style="padding-top:10px;"><input type="text" value="{$row['second_price']|htmlspecialchars}" class="form-control" name="secondprice[{$random|htmlspecialchars}]" style="width:80px;"></td>
+    <td class="show_n text-center" valign='top' style="padding-top:10px;"><input type="number" value="{php} echo empty($row['first_num'])?1:htmlspecialchars($row['first_num']){/php}" class="form-control" name="firstnum[{$random|htmlspecialchars}]" style="width:80px;"></td>
+    <td class="show_n text-center" valign='top' style="padding-top:10px;"><input type="text" value="{$row['first_num_price']|htmlspecialchars}" class="form-control" name="firstnumprice[{$random|htmlspecialchars}]" style="width:80px;"></td>
+    <td class="show_n text-center" valign='top' style="padding-top:10px;"><input type="number" value="{php} echo empty($row['second_num'])?1:htmlspecialchars($row['second_num']){/php}" class="form-control" name="secondnum[{$random|htmlspecialchars}]" style="width:80px;"></td>
+    <td class="show_n text-center" valign='top' style="padding-top:10px;"><input type="text" value="{$row['second_num_price']|htmlspecialchars}" class="form-control" name="secondnumprice[{$random|htmlspecialchars}]" style="width:80px;"></td>
+
+    <td style='text-align: center;padding-top:10px;' valign='top' ><a href='javascript:;' class='btn btn-default btn-sm' onclick='$(this).parent().parent().remove()'><i class='fa fa-remove'></i></td>
+</tr>

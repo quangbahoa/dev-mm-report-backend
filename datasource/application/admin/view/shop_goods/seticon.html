@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="__PUBLIC__/admin/Huploadify/Huploadify.css"/>
+    <script type="text/javascript" charset="utf-8" src="__PUBLIC__/ueditor/ueditor.config.js"></script>
+    <script type="text/javascript" charset="utf-8" src="__PUBLIC__/ueditor/ueditor.all.min.js"> </script>
+    <script type="text/javascript" charset="utf-8" src="__PUBLIC__/ueditor/lang/zh-cn/zh-cn.js"></script>
+</head>
+
+<script>
+var filter = {$filter|htmlspecialchars};
+var pnum = {$pnum|htmlspecialchars};
+
+{if condition="(!isset($search)) OR (!$search)"}
+var url = "/{$Request.module}/shop_goods/lst/filter/"+filter+".html?page="+pnum;
+{else/}
+var url = "/{$Request.module}/shop_goods/search.html?page="+pnum;
+{/if}
+
+
+var checkedUrl = "{:url('shop_goods/seticon')}";
+</script>
+
+<body class="gray-bg">
+<style>
+input.error{
+	border:1px solid red;
+}
+span.error{
+	padding-top:10px;
+	color: #f00;
+	font-size:12px;
+}
+</style>
+    <div class="wrapper wrapper-content">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                       <div class="ibox-title">
+                       <h5>{:lang('审核商品')}</h5>
+                       </div>
+                       <div class="ibox-content">
+                       <form method="post" enctype="multipart/form-data" class="form-horizontal" id="form">
+                        <div class="tabs-container">
+                            <ul class="nav nav-tabs">
+                                <li class="active"><a data-toggle="tab" href="#tab-1" aria-expanded="true">{:lang('基本信息')}</a></li>
+                                <li class=""><a data-toggle="tab" href="#tab-2" aria-expanded="false">{:lang('商品详情')}</a></li>
+                                <li class=""><a data-toggle="tab" href="#tab-3" aria-expanded="false">{:lang('商品图片')}</a></li>
+                            </ul>
+                            <div class="tab-content">
+
+                                <div id="tab-1" class="tab-pane active">
+                                    <div class="panel-body">
+                                        <div class="form-group">
+                                            <label class="col-sm-2 control-label">{:lang('商品名称')}: </label>
+                                            <div class="col-sm-6">
+                                                <div style="font-size:14px; width:500px;line-height:35px;">{$goods.goods_name|htmlspecialchars}</div>
+                                            </div>
+                                        </div>
+                                        <div class="hr-line-dashed"></div>
+
+                                        <div class="form-group">
+                                            <label class="col-sm-2 control-label">Người bán:</label>
+                                            <div class="col-sm-6">
+                                                <div style="font-size:14px; width:500px; line-height:35px;">{$goods.shop_name|htmlspecialchars}</div>
+                                            </div>
+                                        </div>
+                                        <div class="hr-line-dashed"></div>
+
+                                        <div class="form-group">
+                                            <label class="col-sm-2 control-label">Danh mục:</label>
+                                            <div class="col-sm-6">
+                                                <div style="font-size:14px; width:500px;line-height:35px;">{$goods.cate_name|htmlspecialchars}</div>
+                                            </div>
+                                        </div>
+                                        <div class="hr-line-dashed"></div>
+
+                                        <div class="form-group">
+                                            <label class="col-sm-2 control-label">{:lang('所属品牌')}: </label>
+                                            <div class="col-sm-6">
+                                                <div style="font-size:14px; width:500px; line-height:35px;">{$goods.brand_name|htmlspecialchars}</div>
+                                            </div>
+                                        </div>
+                                        <div class="hr-line-dashed"></div>
+
+                                        <div class="form-group">
+                                            <label  class="col-sm-2 control-label">Hình thu nhỏ:</label>
+                                            <div class="col-sm-6" del="sfz">
+                                                <div style="margin-bottom:7px; margin-top:5px;">
+                                                    <img src="{$goods.thumb_url|htmlspecialchars}" width="180" height="120" border="0" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="hr-line-dashed"></div>
+
+                                        <div class="form-group">
+                                            <label class="col-sm-2 control-label">Giá thị trường:</label>
+                                            <div class="col-sm-6">
+                                                <div style="font-size:14px; width:500px;line-height:35px;">{:display_currency_html($goods.market_price)}</div>
+                                            </div>
+                                        </div>
+                                        <div class="hr-line-dashed"></div>
+
+                                        <div class="form-group">
+                                            <label class="col-sm-2 control-label">{:lang('Giá bán')}:</label>
+                                            <div class="col-sm-6">
+                                                <div style="font-size:14px; width:500px;line-height:35px;">{:display_currency_html($goods.shop_price)}</div>
+                                            </div>
+                                        </div>
+                                        <div class="hr-line-dashed"></div>
+
+                                        <div class="form-group">
+                                            <label class="col-sm-2 control-label">{:lang('关键字')}:</label>
+                                            <div class="col-sm-6">
+                                                <div style="font-size:14px; width:500px;line-height:35px;">{$goods.keywords|htmlspecialchars}</div>
+                                            </div>
+                                        </div>
+                                        <div class="hr-line-dashed"></div>
+
+                                        <div class="form-group">
+                                        <label class="col-sm-2 control-label">{:lang('简单描述')}:</label>
+                                            <div class="col-sm-6">
+                                                <div style="font-size:14px; width:500px;line-height:35px;">{$goods.goods_brief|htmlspecialchars}</div>
+                                            </div>
+                                        </div>
+                                        <div class="hr-line-dashed"></div>
+                                        <div class="form-group">
+                                            <div class=" col-sm-offset-2" style=" margin-left:4%;">
+                                                <button class="btn btn-primary" style="padding: 6px 20px;" type="button" id="doSubmitSh">Yêu cầu bổ sung</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="tab-2" class="tab-pane">
+                                    <div class="panel-body">
+                                    <div class="form-group">
+                                        <div class="col-sm-10">
+                                            <textarea id="goods_desc" name="goods_desc">{$goods.goods_desc|htmlspecialchars}</textarea>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+
+
+                                <div id="tab-3" class="tab-pane">
+                                    <div class="panel-body">
+                                        <div class="form-group">
+                                            <label  class="col-sm-2 control-label">{:lang('商品图片')}: </label>
+                                            <div class="col-sm-6">
+                                                <div class="imglst" style="width:685px; height:100%; overflow:hidden; margin-bottom:7px; margin-top:5px;">
+                                                {foreach name="goodpicres" item="v"}
+                                                    <div class="imgli" del="pic" style="width:170px; height:180px; margin-right:10px; margin-bottom:10px; float:left;">
+                                                        <img class="image" src="{$v.img_url|htmlspecialchars}" width="150" height="100" border="0" /><br/>
+                                                    </div>
+                                                {/foreach}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="hr-line-dashed"></div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <input name="id" type="hidden" value="{$goods.id|htmlspecialchars}" >
+                        </div>
+                        <div class="panel-body" style="display: none">
+                            <div class="form-group">
+                              <label class="col-sm-2 control-label">{:lang('商品')}icon:</label>
+                              <div class="col-sm-6">
+                                  <ul style="list-style-type:none; padding-left:0px; margin-top:5px;">
+                                      {foreach name="icon" item="v"}
+                                          <li style="margin-bottom:10px; margin-right:15px; float:left;">
+                                              <input type="checkbox" name="icon[]" {if condition="strpos(','.$goods_icon['icon_id'].',',','.$v['id'].',') !== false" } checked="checked" {/if} value="{$v.id|htmlspecialchars}">
+                                              {switch name="v.type"}
+                                                  {case value="1"}<b>左上</b>{/case}
+                                                  {case value="2"}<b>左下</b>{/case}
+                                                  {case value="3"}<b>右上</b>{/case}
+                                                  {case value="4"}<b>右下</b>{/case}
+                                                  {case value="5"}<b>标题前</b>{/case}
+                                                  {case value="6"}<b>价格前</b>{/case}
+                                                  {case value="7"}<b>价格后</b>{/case}
+                                              {/switch}
+                                          </li>
+                                      {/foreach}
+                                  </ul>
+                              </div>
+                          </div>
+                          <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <div class="col-sm-4 col-sm-offset-2" style="margin-top:20px; margin-left:0%;">
+                                     <button class="btn btn-primary" type="button" id="doSubmit">{:lang('保存')}</button>
+                                </div>
+                            </div>
+                        </div>
+                       </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <!-- 自定义js -->
+    <script type="text/javascript" src="__PUBLIC__/admin/Huploadify/jquery.Huploadify.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+    <script type="text/javascript">
+		//实例化编辑器
+		//建议使用工厂方法getEditor创建和引用编辑器实例，如果在某个闭包下引用该编辑器，直接调用UE.getEditor('editor')就能拿到相关的实例
+		UE.getEditor('goods_desc', {initialFrameWidth:'100%', initialFrameHeight:500});
+	</script>
+
+	<script>
+    	$(function(){
+
+            $('#doSubmitSh').click(function (){
+                let shuoming = "{:lang('确定操作吗?')}";
+                let id = $('input[name=id]').val();
+                layer.confirm(shuoming, {
+                    skin: 'layui-layer-molv',
+                    closeBtn: 0,
+                    shadeClose : true,
+                    btn: ["{:lang('确定')}","{:lang('取消')}"] //按钮
+                },function(){
+                    layer.load(2);
+                    $.ajax({
+                        url:"{:url('shop_goods/toPendingReview')}",
+                        type:'POST',
+                        data:{'id':id},
+                        dataType:'json',
+                        success:function(data){
+                            layer.closeAll('loading');
+                            layer.msg(data.mess, {icon: 1,time: 2000}, function(){
+                                location.href = "{:url('shop_goods/lst')}";
+                            });
+                        },
+                        error:function(){
+                            location.href = "{:url('shop_goods/lst')}";
+                        }
+                    });
+                });
+        })
+
+
+
+      	  $('#doSubmit').click(function(){
+              let shuoming = "{:lang('确定操作吗?')}";
+              let id = $('input[name=id]').val();
+              let r = document.getElementsByName("icon[]");
+              let icons = [];
+              for (let i = 0; i < r.length; i++) {
+                  if(r[i].checked){
+                      icons.push(r[i].value);
+                  }
+              }
+              // if(icons.length < 0){
+              //     layer.msg('请选择要设置的图标', {icon: 2,time: 1000});
+              //     return false;
+              // }
+	  		  layer.confirm(shuoming, {
+				  skin: 'layui-layer-molv',
+				  closeBtn: 0,
+				  shadeClose : true,
+				  btn: ["{:lang('确定')}","{:lang('取消')}"] //按钮
+			  },function(){
+				  layer.load(2);
+			      $.ajax({
+				      url:"{:url('shop_goods/seticon')}",
+				      type:'POST',
+				      data:{'id':id,'icon':icons},
+				      dataType:'json',
+				      success:function(data){
+				    	  if(data.status == 1){
+				    		  layer.closeAll('loading');
+				    		  layer.msg(data.mess, {icon: 1,time: 2000}, function(){
+	                               location.href = "{:url('shop_goods/lst')}";
+				    		  });
+				    	  }else if(data.status == 0){
+				    		  layer.closeAll('loading');
+				    		  layer.msg(data.mess, {icon: 2,time: 1000});
+				    	  }
+				      },
+				      error:function(){
+				    	  layer.closeAll('loading');
+				    	  layer.msg('操作失败，请重试', {icon: 2,time: 2000});
+				      }
+				  });
+			  });
+    	  });
+      });
+
+    </script>
+
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

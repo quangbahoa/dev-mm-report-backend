@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <meta name="keywords" content="" />
+    <meta name="description" content="" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet" />
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet" />
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet" />
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet" />
+    <!-- 引入 layui.css -->
+    <link href="__PUBLIC__/admin/css/double-date.css" rel="stylesheet" />
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/double-date.js"></script>
+    <!-- 引入 layui.js -->
+    <script src="//unpkg.com/layui@2.9.21-rc/dist/layui.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/layui/2.9.20/css/layui.css" rel="stylesheet" />
+</head>
+
+<body class="gray-bg">
+<div class="wrapper wrapper-content" id="server">
+    <style>
+        .qiehuan {
+            width: 120px;
+            height: 40px;
+            line-height: 40px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            background-color: #f5f5f6;
+            float: left;
+            margin-right: 10px;
+            text-align: center;
+            cursor: pointer;
+        }
+    </style>
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-content">
+                    <h3>{:lang('设定可回收库存天数')}</h3>
+                    <div style="display: flex;margin: 30px 0;height: 30px;line-height: 30px;">
+                        <div style="color:#F16E54;">{:lang('改为')}</div>
+                        <input type="number" style="width: 200px;margin: 0 10px;" name="value" value="{$recovery_time|htmlspecialchars}" class="input-sm form-control" />
+                        <div style="color:#1B77FB;">{:lang('天')}</div>
+
+                    </div>
+                    <div onclick="update()" style="max-width:100px;padding:8px 20px;text-align:center;border-radius:40px;background:#F16E54;color:white;">
+                        {:lang('修改')}
+                    </div>
+
+                    <div style="margin-top:40px;background-color: #EEEEEE;border-radius:5px;padding:17px 44px 17px 9px;">
+                        <div>{:lang('1.目前回收期为')}<span style="color:#F16E54;padding:0 5px;">{$recovery_time|htmlspecialchars}</span>{:lang('天')}
+                        </div>
+                        <div>{:lang('2.修改设置后，它将只对修改后生成的囤货订单生效')}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 全局js -->
+
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/layui/2.9.21/layui.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/layui/2.9.21/css/layui.css"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/admin.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+<script>
+    function update() {
+        layer.confirm(
+            '{:lang("是否操作?")}',
+            {
+                skin: "layui-layer-molv",
+                closeBtn: 0,
+                shadeClose: true,
+                btn: ['{:lang("确定")}', '{:lang("取消")}'], //按钮
+            },
+            function () {
+                let value = $("input[name='value']").val();
+                $.ajax({
+                    url: "{:url('config/update_recovery_time')}",
+                    type: "POST",
+                    data: {value: value},
+                    dataType: "json",
+                    success: function (data) {
+                        if (data.status == 200) {
+                            layer.msg(
+                                '{:lang("操作成功")}',
+                                { icon: 1, time: 1000 },
+                                function () {
+                                    window.location.reload();
+                                }
+                            );
+                        } else {
+                            layer.msg('{:lang("操作失败")}', { icon: 2, time: 1000 });
+                        }
+                    },
+                    error: function () {
+                        layer.msg('{:lang("操作失败")}', { icon: 2, time: 2000 });
+                    },
+                });
+            }
+        );
+    }
+</script>
+
+<!-- 引入多语言切换的js -->
+<script src="https://res.zvo.cn/translate/translate.js"></script>
+<script>
+    translate.setUseVersion2(); //设置使用v2.x 版本
+    translate.selectLanguageTag.show = false;
+    translate.execute(); //进行翻译
+</script>
+</body>
+
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico"> 
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+</head>
+<script>
+    var deleteUrl = "{:addon_url('lang://Lang/delete')}";
+</script>
+
+<body class="gray-bg">
+    <div class="wrapper wrapper-content" id="server">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>语言列表</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <div class="row" style="margin-top:10px;margin-bottom:10px;">
+                            <div class="col-sm-3 m-b-xs">
+                                <a href="{:addon_url('lang://Lang/add')}" class="btn btn-sm btn-primary"><i class="fa fa-plus" style="color:#FFF;"></i>&nbsp;添加语言</a>
+                            </div>
+                            
+                            <form action="{:addon_url('lang://Lang/lst')}" method="post">
+                            <div class="col-sm-3" style="float:right;">
+                                <div class="input-group">
+                                    <input type="text" name="keyword" placeholder="请输入语言名称或语言代码" value="{$keyword}" class="input-sm form-control">
+                                    <span class="input-group-btn"><button type="submit" class="btn btn-sm btn-primary">搜索</button></span>
+                                </div>
+                            </div>
+                           </form>
+                        </div>
+                        
+                        <div id="ajaxpagetest">
+                            {include file="lang/ajaxpage" /}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/admin.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+    
+    <script type="text/javascript">
+
+        //显示/隐藏
+        function changeTableVal(id, is_default) {
+            $.ajax({
+                url:"{:addon_url('lang://Lang/changeDefault')}",
+                type:'POST',
+                data:{id: id, is_default: is_default},
+                dataType:'json',
+                success:function(data) {
+                    if (!data.status) {
+                        layer.msg(data.mess, {icon: 2,time: 2000});
+                    } else {
+                        location.reload();
+                    }
+                }
+            });
+        }
+        
+        function cl(){
+            location.href = "{:addon_url('lang://Lang/lst')}";
+        }
+    </script>
+    
+    
+	
+<!-- 引入多语言切换的js -->
+    <script src="https://res.zvo.cn/translate/translate.js"></script>
+    <script>
+    translate.setUseVersion2(); //设置使用v2.x 版本
+    translate.selectLanguageTag.show = false;
+    // translate.execute();//进行翻译
+    </script>
+</body></html>

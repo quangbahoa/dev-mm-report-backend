@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title></title>
+
+    <meta name="keywords" content="">
+
+    <meta name="description" content="">
+
+    <link rel="shortcut icon" href="favicon.ico">
+
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="__PUBLIC__/admin/Huploadify/Huploadify.css"/>
+
+</head>
+
+
+
+<script>
+
+    var url = "{:url('version/lst')}";
+
+    var insertUrl = "{:url('version/add')}";
+
+</script>
+
+<body class="gray-bg">
+
+<style>
+
+input.error{
+
+	border:1px solid red;
+
+}
+
+span.error{
+
+	padding-top:10px;
+
+	color: #f00;
+
+	font-size:12px;
+
+}
+
+</style>
+
+    <div class="wrapper wrapper-content">
+
+        <div class="row">
+
+            <div class="col-sm-12">
+
+                <div class="ibox float-e-margins">
+
+                    <div class="ibox-title">
+
+                        <h5>{:lang('新增')}</h5>
+
+                    </div>
+
+                    <div class="ibox-content">
+
+                        <form method="post" class="form-horizontal" id="form">
+
+                            <div class="form-group">
+
+                                <label class="col-sm-2 control-label">{:lang('版本名称')}</label>
+
+                                <div class="col-sm-6">
+
+                                    <input type="text" name="version_name" class="form-control">
+
+                                </div>
+
+                            </div>						
+
+                            <div class="hr-line-dashed"></div>                                                               
+
+
+
+                            <div class="form-group">
+
+                                <label class="col-sm-2 control-label">{:lang('版本号')}</label>
+
+                                <div class="col-sm-6">
+
+                                    <input type="text" name="version_code" class="form-control">
+
+                                </div>
+
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+
+
+
+                            <div class="form-group">
+
+                                <label class="col-sm-2 control-label">{:lang('更新内容')}：</label>
+
+                                <div class="col-sm-6">
+
+                                    <input type="text" name="version_info" class="form-control">
+
+                                </div>
+
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+
+                                <label class="col-sm-2 control-label">{:lang('更新方式')}：</label>
+
+                                <div class="col-sm-6">
+                                    <label class="radio-inline">
+                                        <input type="radio" name="update_type" value="forcibly">强制更新</label>
+                                    <label class="radio-inline">
+                                        <input type="radio" name="update_type" checked="checked" value="solicit">弹窗确认更新</label>
+                                    <label class="radio-inline">
+                                        <input type="radio" name="update_type" value="silent">静默更新</label>
+
+                                </div>
+
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+
+
+
+
+
+                            <!--<div class="form-group">-->
+
+                                <!--<label class="col-sm-2 control-label">上传Android：</label>-->
+
+                                <!--<div class="col-sm-6">-->
+
+                                    <!--<input type="file" name="filedate" class="form-control">-->
+
+                                <!--</div>-->
+
+                            <!--</div>-->
+
+                            <!--<div class="hr-line-dashed"></div>-->
+
+
+
+
+
+<!--                            <div class="form-group">-->
+
+<!--                                <label  class="col-sm-2 control-label">上传android包:</label>-->
+
+<!--                                <div class="col-sm-6">-->
+
+<!--                                    <div style="margin-bottom:7px; margin-top:5px;">-->
+
+<!--                                        <img id="imageinfo" src="__PUBLIC__/admin/img/nopic.jpg" width="120" height="120" border="0" />-->
+
+<!--                                        <br/><button type="button" class="btn btn-danger btn-xs del" style="display:none;">{:lang('删除')}</button>-->
+
+<!--                                    </div>-->
+
+<!--                                    <div id="uploaderInput"></div>-->
+
+<!--                                    <input type="hidden" name="urls" value="" >-->
+
+<!--                                </div>-->
+
+<!--                            </div>-->
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">安卓下载地址:</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="android_url" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">IOS下载地址:</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="ios_url" class="form-control">
+                                </div>
+                            </div>
+
+                            
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+
+                                <div class="col-sm-4 col-sm-offset-2">
+
+                                    <button class="btn btn-primary" type="button" id="doSubmit" style="margin-right:100px;">{:lang('保存')}</button>
+
+                                    <button type="reset" class="btn btn-default">{:lang('重置')}</button>
+
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- 全局js -->
+
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+
+    <!-- 自定义js -->
+
+    <script type="text/javascript" src="__PUBLIC__/admin/Huploadify/jquery.Huploadify.js"></script>
+
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+
+    <!-- iCheck -->
+
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+
+
+<script>
+
+
+
+        $(function(){
+
+
+
+            //上传图片
+
+            $('#uploaderInput').Huploadify({
+
+                uploader : '{:url("version/uploadify")}',
+
+                method:'post',
+
+                formData:null,//发送给服务端的参数，格式：{key1:value1,key2:value2}
+
+                buttonText : '上传Android包',
+
+                removeTimeout: 2000,
+
+                fileTypeDesc:'*.apk;',
+
+                fileTypeExts:'*.apk;*.png',
+
+                fileObjName: 'filedata', //上传附件$_FILE标识
+
+                fileSizeLimit : 512000,
+
+                showUploadedPercent:true,//是否实时显示上传的百分比，如20%
+                showUploadedSize:true,
+
+                auto : true, //开启,自动上传
+
+                multi : false, //开启,多选文件
+
+                //开始上传
+
+                onUploadStart:function(file){
+
+                    layer.load(2);
+
+                },
+
+                onUploadSuccess : function(file, data, response) {
+
+                    //解析成json对象
+
+                    eval('var data='+data);
+
+                    if(data.status == 1){
+
+                        var picpath = data;
+
+                        console.log(data);
+
+                        $('#imageinfo').attr('src',picpath.path);
+
+                        $('.del').show();
+
+                        $('input[name=urls]').val(picpath.filepath);
+
+                    }else{
+
+                        layer.msg(data.msg, {icon: 2,time: 2000});
+
+                    }
+
+                },
+
+                //上传完成后执行的操作
+
+                onUploadComplete:function(file){
+
+                    layer.closeAll('loading');
+
+                },
+
+                //上传错误
+
+                onUploadError : function(file, errorCode, errorMsg, errorString) {
+
+                    layer.msg('文件' + file.name + '上传失败:' + errorString, {icon: 2,time: 2000});
+
+                }
+
+            });
+
+
+
+            $('.del').click(function(){
+
+                layer.load(2);
+
+                $.ajax({
+
+                    url:'{:url("version/delFile")}',
+
+                    type:'POST',
+
+                    data:{'urls':$('input[name=urls]').val()},
+
+                    dataType:'json',
+
+                    success:function(data){
+console.log(data)
+                        if(data.status == 1){
+
+                            layer.closeAll('loading');
+                            layer.msg(data.msg, {icon: 1,time: 1000});
+                            $('input[name=urls]').val('');
+
+                            $('#imageinfo').attr('src','__PUBLIC__/admin/img/nopic.jpg');
+
+                            $('.del').hide();
+
+                        }else{
+
+                            layer.closeAll('loading');
+
+                            layer.msg(data.msg, {icon: 2,time: 1000});
+
+                        }
+
+                    },
+
+                    error:function(){
+
+                        layer.closeAll('loading');
+
+                        layer.msg('操作失败，请重试', {icon: 2,time: 2000});
+
+                    }
+
+                });
+
+            });
+
+
+
+
+
+            $("#doSubmit").on('click',function () {
+
+                $.ajax({
+
+                    type: "POST",
+
+                    url: insertUrl,
+
+                    data: $("#form").serialize(),
+
+                    success: function(msg){
+
+                        if(msg.status == 1){
+
+                            $("#doSubmit").attr('disabled','disabled');
+
+                            layer.msg(msg.mess);
+
+                            setTimeout(function(){
+
+                                location.href="{:url('lst')}";
+
+                            },1000);
+
+                        }else{
+
+                            layer.msg(msg.mess);
+
+                        }
+
+                    }
+
+                });
+
+            })
+
+
+
+
+
+
+
+        });
+
+
+
+
+
+        function cl(){
+
+    	  location.href = url;
+
+      }
+
+    </script>
+
+
+
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body>
+</html>
+

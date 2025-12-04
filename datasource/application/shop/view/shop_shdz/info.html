@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="__PUBLIC__/uploadify/uploadify.css"/>
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script type="text/javascript" src="__PUBLIC__/admin/js/jquery.cityselect.js"></script>
+</head>
+
+<script>
+var url = "{:url('shop_shdz/info')}";
+var infoUrl = "{:url('shop_shdz/info')}";
+</script>
+
+<body class="gray-bg">
+<style>
+input.error{
+	border:1px solid red;
+}
+span.error{
+	padding-top:10px;
+	color: #f00;
+	font-size:12px;
+}
+</style>
+    <div class="wrapper wrapper-content">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>{:lang('商家售后地址')}</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <form method="post" enctype="multipart/form-data" class="form-horizontal" id="form">
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('收货人姓名')}：</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="name" value="{$dizhis.name|htmlspecialchars}" class="form-control">
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('收货人手机号')}：</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="telephone" value="{$dizhis.telephone|htmlspecialchars}" class="form-control">
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('国家')}:</label>
+                                <div class="col-sm-6">
+                                    <select class="form-control m-b" name="cty_id">
+                                        <option value="">{:lang('请选择')}</option>
+                                        {foreach name="country" item="v"}
+                                        <option value="{$v.id|htmlspecialchars}" {if condition="$dizhis.cty_id eq $v.id"}selected="selected"{/if}>{$v['country_bname']|htmlspecialchars}</option>
+                                        {/foreach}
+                                    </select>
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('所属省份')}:</label>
+                                <div class="col-sm-6">
+                                    <select class="form-control m-b" name="pro_id" id="pro_name">
+                                        {foreach name="province" item="v"}
+                                        <option value="{$v.id|htmlspecialchars}" {if condition="$dizhis.pro_id eq $v.id"}selected="selected"{/if}>{$v['pro_name']|htmlspecialchars}</option>
+                                        {/foreach}
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('所属城市')}:</label>
+                                <div class="col-sm-6">
+                                    <select class="form-control m-b" name="city_id" id="city_name">
+                                        {foreach name="city" item="v"}
+                                        <option value="{$v.id|htmlspecialchars}" {if condition="$dizhis.city_id eq $v.id"}selected="selected"{/if}>{$v['city_name']|htmlspecialchars}</option>
+                                        {/foreach}
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('所属区县')}:</label>
+                                <div class="col-sm-6">
+                                    <select class="form-control m-b" name="area_id" id="area_name">
+                                        {foreach name="area" item="v"}
+                                        <option value="{$v.id|htmlspecialchars}" {if condition="$dizhis.area_id eq $v.id"}selected="selected"{/if}>{$v['area_name']|htmlspecialchars}</option>
+                                        {/foreach}
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                           <div class="form-group">
+                           <label class="col-sm-2 control-label">{:lang('详细地址')}：</label>
+                                <div class="col-sm-6">
+                                    <textarea name="address" class="form-control">{$dizhis.address|htmlspecialchars}</textarea>
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                           </div>
+                           <div class="hr-line-dashed"></div>
+
+                           {if condition="!empty($dizhis)"}
+                           <input type="hidden" name="id" value="{$dizhis.id|htmlspecialchars}">
+                           {/if}
+
+                            <div class="form-group">
+                                <div class="col-sm-4 col-sm-offset-2">
+                                    <button class="btn btn-primary" type="submit" id="doSubmit">{:lang('保存内容')}</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <!-- 自定义js -->
+    <script type="text/javascript" src="__PUBLIC__/uploadify/jquery.uploadify.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+	<script>
+    	$(function(){
+    		{if condition="!empty($dizhis)"}
+    		$("#city_1").citySelect({prov:"{$dizhis.province|htmlspecialchars}",city:"{$dizhis.city|htmlspecialchars}",dist:"{$dizhis.area|htmlspecialchars}"});
+    		{else/}
+    		$("#city_1").citySelect({prov:"北京",nodata:"none"});
+    		{/if}
+    		//手机号验证
+        	jQuery.validator.addMethod("phone", function(value, element){
+        	    var tel = /^1[3456789]\d{9}$/;
+        	    return this.optional(element) || (tel.test(value));
+        	}, "{:lang('手机格式不正确')}");
+
+    	    var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+        	$('#form').validate({
+	        	errorElement : 'span',
+	        	debug: true,//只验证不提交表单
+	        	//layer ajax提交表单
+	            submitHandler:function(){
+	               // 序列化 表单数据 后提交 ，太简洁了
+	            	post(infoUrl,'POST',$('#form').serialize(),1);
+	                return false;
+	            },//这是关键的语句，配置这个参数后表单不会自动提交，验证通过之后会去调用的方法
+	        	rules:{
+	        		name:{required:true},
+	        		telephone:{
+		        		required:true,
+		        	},
+	        		address:{required:true},
+                    cty_id:{required:true},
+                    pro_id:{required:true},
+                    city_id:{required:true},
+	        	},
+	        	messages:{
+	        		name:{required:icon+"{:lang('必填')}"},
+	        		telephone:{
+	        			required:icon+"{:lang('必填')}",
+	        		},
+	        	    address:{required:icon+"{:lang('必填')}"},
+                    cty_id:{required:icon+"{:lang('必填')}"},
+                    pro_id:{required:icon+"{:lang('必填')}"},
+                    city_id:{required:icon+"{:lang('必填')}"},
+	        	}
+        	});
+        });
+
+        $('select[name=cty_id]').change(function(){
+            var cid = $(this).val();
+            if(cid != ''){
+                $.ajax({
+                    url:"{:url('delivery/get_province_list')}",
+                    type:'POST',
+                    data:{'cid':cid},
+                    dataType:'json',
+                    success:function(data){
+                        if(data){
+                            var html='<option value="">'+"{:lang('请选择')}"+'</option>';
+                            $.each(data,function(i,v){
+                                html+='<option value="'+v.id+'">'+v.zm+'.'+v.pro_name+'</option>';
+                                $('#pro_name').html(html);
+                            });
+                        }else{
+                            var html='<option value="">'+"{:lang('请选择')}"+'</option>';
+                            $('#pro_name').html(html);
+                        }
+                    }
+                });
+            }else{
+                var html='<option value="">'+"{:lang('请选择')}"+'</option>';
+                $('#pro_name').html(html);
+            }
+        });
+
+        $('select[name=pro_id]').change(function(){
+            var pro_id = $(this).val();
+            if(pro_id != ''){
+                $.ajax({
+                    url:"{:url('delivery/get_city_list')}",
+                    type:'POST',
+                    data:{'pro_id':pro_id},
+                    dataType:'json',
+                    success:function(data){
+                        if(data){
+                            var html='<option value="">'+"{:lang('请选择')}"+'</option>';
+                            $.each(data,function(i,v){
+                                html+='<option value="'+v.id+'">'+v.zm+'.'+v.city_name+'</option>';
+                                $('#city_name').html(html);
+                            });
+                        }else{
+                            var html='<option value="">'+"{:lang('请选择')}"+'</option>';
+                            $('#city_name').html(html);
+                        }
+                    }
+                });
+            }else{
+                var html='<option value="">'+"{:lang('请选择')}"+'</option>';
+                $('#city_name').html(html);
+            }
+        });
+
+        $('select[name=city_id]').change(function(){
+            var city_id = $(this).val();
+            if(city_id != ''){
+                $.ajax({
+                    url:"{:url('delivery/get_area_list')}",
+                    type:'POST',
+                    data:{'city_id':city_id},
+                    dataType:'json',
+                    success:function(data){
+                        if(data){
+                            var html='<option value="">'+"{:lang('请选择')}"+'</option>';
+                            $.each(data,function(i,v){
+                                html+='<option value="'+v.id+'">'+v.zm+'.'+v.area_name+'</option>';
+                                $('#area_name').html(html);
+                            });
+                        }else{
+                            var html='<option value="">'+"{:lang('请选择')}"+'</option>';
+                            $('#area_name').html(html);
+                        }
+                    }
+                });
+            }else{
+                var html='<option value="">'+"{:lang('请选择')}"+'</option>';
+                $('#area_name').html(html);
+            }
+        });
+
+        function cl(){
+           location.href = url;
+        }
+    </script>
+
+
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

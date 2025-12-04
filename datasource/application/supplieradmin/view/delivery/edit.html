@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+</head>
+
+<body class="gray-bg">
+<style>
+    input.error{
+        border:1px solid red;
+    }
+    span.error{
+        padding-top:10px;
+        color: #f00;
+        font-size:12px;
+    }
+</style>
+<div class="wrapper wrapper-content">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>编辑配送国家</h5>
+                </div>
+                <div class="ibox-content">
+                    <form method="post" class="form-horizontal" id="form">
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">国家:</label>
+                            <div class="col-sm-6">
+                                <select class="form-control m-b" name="cid">
+                                    <option value="">请选择</option>
+                                    {foreach name="country" item="v"}
+                                    <option value="{$v.id|htmlspecialchars}" {if condition="$info.cid eq $v.id"}selected="selected"{/if}>{$v['country_cname']|htmlspecialchars}</option>
+                                    {/foreach}
+                                </select>
+                            </div>
+                            <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">所属省份：</label>
+                            <div class="col-sm-6">
+                                <select class="form-control m-b" name="pid" id="pro_name">
+                                    <option value="">请选择</option>
+                                    {foreach name="province" item="v"}
+                                    <option value="{$v.id|htmlspecialchars}" {if condition="$info.pid eq $v.id"}selected="selected"{/if}>{$v['pro_name']|htmlspecialchars}</option>
+                                    {/foreach}
+                                </select>
+                            </div>
+                        </div>
+
+
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">{:lang('分类')}:</label>
+                            <div class="col-sm-6">
+                                <select style="height:30px; line-height:30px; border:1px solid #e5e6e7;"
+                                        name="cate">
+                                    <option value="0" {if condition="$info.cate eq 0" }selected="selected" {/if}>{:lang('所有分类')}</option>
+                                    {foreach name="cateres" item="v"}
+                                    <option value="{$v.id|htmlspecialchars}" {if condition="$info.cate eq $v['id']"  }selected="selected" {/if}>
+                                    {:str_repeat('&nbsp;&nbsp;&nbsp;&nbsp;',$v['level'])}{if condition='$v["level"] gt 0'}|{/if}{$v.html|htmlspecialchars}{$v.cate_name|htmlspecialchars}
+                                    </option>
+                                    {/foreach}
+                                </select>
+                            </div>
+                            <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">{:lang('首重3kg价格')}:</label>
+                            <div class="col-sm-6">
+                                <div class="input-group">
+                                    <div class="input-group-addon">₫</div>
+                                    <input type="text" name="first_price" class="form-control" value="{$info.first_price|htmlspecialchars}">
+                                </div>
+                            </div>
+                            <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">{:lang('续重每kg价格')}:</label>
+                            <div class="col-sm-6">
+                                <div class="input-group">
+                                    <div class="input-group-addon">₫</div>
+                                    <input type="text" name="next_price" class="form-control" value="{$info.next_price|htmlspecialchars}">
+                                </div>
+                            </div>
+                            <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                        </div>
+
+
+                        <input type="hidden" name="id" value="{$info.id|htmlspecialchars}">
+
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit" id="doSubmit">保存内容</button>
+                                <button class="btn btn-primary" type="button" onclick="cl();">返回</button>
+                                <button type="reset" class="btn btn-default">重置</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<!-- 自定义js -->
+<script src="__PUBLIC__/admin/Huploadify/jquery.Huploadify.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+<script type="text/javascript">
+    var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+    $('#form').validate({
+        errorElement : 'span',
+        debug: true,//只验证不提交表单
+        //layer ajax提交表单
+        submitHandler:function(){
+            // 序列化 表单数据 后提交 ，太简洁了
+            post("{:url('delivery/edit')}",'POST',$('#form').serialize(),1);
+            return false;
+        },//这是关键的语句，配置这个参数后表单不会自动提交，验证通过之后会去调用的方法
+
+        rules:{
+            cid:{required:true},
+            price:{required:true},
+            multiple:{required:true},
+        },
+
+        messages:{
+            cid:{required:icon+'必填'},
+            price:{required:icon+'必填'},
+            multiple:{required:icon+'必填'},
+        }
+    });
+
+    $('select[name=cid]').change(function(){
+        var cid = $(this).val();
+        if(cid != ''){
+            $.ajax({
+                url:"{:url('delivery/get_province_list')}",
+                type:'POST',
+                data:{'cid':cid},
+                dataType:'json',
+                success:function(data){
+                    if(data){
+                        var html='<option value="">请选择</option>';
+                        $.each(data,function(i,v){
+                            html+='<option value="'+v.id+'">'+v.zm+'.'+v.pro_name+'</option>';
+                            $('#pro_name').html(html);
+                        });
+                    }else{
+                        var html='<option value="">请选择</option>';
+                        $('#pro_name').html(html);
+                    }
+                }
+            });
+        }else{
+            var html='<option value="">请选择</option>';
+            $('#pro_name').html(html);
+        }
+    });
+
+    $('select[name=cate_id]').change(function(){
+        var cate_id = $(this).val();
+        if(cate_id != ''){
+            $.ajax({
+                url:"{:url('delivery/getSecondCategory')}",
+                type:'POST',
+                data:{'cate_id':cate_id},
+                dataType:'json',
+                success:function(data){
+                    if(data){
+                        var html='<option value="">请选择</option>';
+                        $.each(data,function(i,v){
+                            html+='<option value="'+v.id+'">'+v.cate_name+'</option>';
+                            $('#second_cate_id').html(html);
+                        });
+                    }else{
+                        var html='<option value="">请选择</option>';
+                        $('#second_cate_id').html(html);
+                    }
+                }
+            });
+        }else{
+            var html='<option value="">请选择</option>';
+            $('#pro_name').html(html);
+        }
+    });
+
+    function cl(){
+        location.href = "{:url('delivery/lst')}";
+    }
+</script>
+
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

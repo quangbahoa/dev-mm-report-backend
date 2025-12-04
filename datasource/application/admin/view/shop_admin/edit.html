@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico"> 
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+</head>
+
+<script>
+var pnum = {$pnum|htmlspecialchars};
+{if condition="(!isset($search)) || (!$search)"}
+var url = "/{$Request.module}/shop_admin/lst.html?page="+pnum;
+{else/}
+var url = "/{$Request.module}/shop_admin/search.html?page="+pnum;
+{/if}
+var updateUrl = "{:url('shop_admin/edit')}";
+</script>
+
+<body class="gray-bg">
+<style>
+input.error{
+	border:1px solid red;
+}
+
+span.error{
+	padding-top:10px;
+	color: #f00;
+	font-size:12px;
+}
+</style>
+    <div class="wrapper wrapper-content">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-content">
+                        <form method="post" class="form-horizontal" id="form">
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('手机号')}: </label>
+                                <div class="col-sm-6" style="padding-top: 7px">
+                                    <span>{$shop_admins['phone']|mix_phone|htmlspecialchars}</span>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('用户名')}:</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="user_name" id="phone" class="form-control" value="{$shop_admins.user_name|htmlspecialchars}">
+                                </div>
+                            </div>						
+                            <div class="hr-line-dashed"></div>                                                                  
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('密码')}: </label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="password" class="form-control">
+                                </div>
+<!--                                <button class="btn btn-info" type="button" id="scpwd">{:lang('生成密码')}</button>-->
+                            </div>
+                            <div class="hr-line-dashed"></div>
+ 
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('是否开启')}</label>
+                                <div class="col-sm-6">
+                                     <label class="radio-inline"><input type="radio" value="1" {eq name="shop_admins['open_status']" value="1"}checked="checked"{/eq} id="optionsRadios1" name="open_status">{:lang('是')}</label>
+                                     <label class="radio-inline"><input type="radio" value="0" {eq name="shop_admins['open_status']" value="0"}checked="checked"{/eq} id="optionsRadios2" name="open_status">{:lang('否')}</label>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div> 
+
+                            <input type="hidden" name="id" value="{$shop_admins.id|htmlspecialchars}" />
+
+                            <div class="form-group">
+                                <div class="col-sm-4 col-sm-offset-2">
+                                    <button class="btn btn-primary" type="submit" id="doSubmit" style="margin-right:100px;">{:lang('保存')}</button>
+                                    <button type="reset" class="btn btn-default">{:lang('重置')}</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <!-- 自定义js -->
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>	
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+	<script>
+    	$(function(){
+    		
+    		$('#scpwd').click(function(){
+    			layer.load(2);
+    			$.ajax({
+    				url:'{:url("shop_admin/scpwd")}',
+    				type:'POST',
+    				data:{'aa':1},
+    				dataType:'json',
+    				success:function(data){
+    					if(data.status == 1){
+    						layer.closeAll('loading');
+    						$('input[name=password]').val(data.password);
+    					}else{
+    						layer.closeAll('loading');
+    						layer.msg('生成密码失败，请重试', {icon: 2,time: 1000});
+    					}
+    				},
+    		        error:function(){
+    		        	layer.closeAll('loading');
+    		        	layer.msg('操作失败，请重试', {icon: 2,time: 2000});
+    		        }
+    			});    			
+    		});
+
+    		//手机号验证
+    	    var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+        	$('#form').validate({
+	        	errorElement : 'span',
+	        	debug: true,//只验证不Nộp表单
+	        	//layer ajaxNộp表单
+	            submitHandler:function(){
+	                // 序列化 表单数据 后Nộp ，太简洁了
+	                post(updateUrl,'POST',$('#form').serialize(),1);
+	                return false;
+	            },//这是关键的语句，配置这个参数后表单不会自动Nộp，验证通过之后会去调用的方法
+
+	            rules:{
+	        	},
+	        	messages:{
+	        	}
+        	});
+      });
+
+      function cl(){
+    	  parent.location.href = url;
+      }
+    </script>
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

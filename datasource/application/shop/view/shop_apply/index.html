@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+    <title>
+        Quản lý doanh nghiệp - Hệ thống trung tâm mua sắm xuyên biên giới
+    </title>
+    <meta name="keywords" content=""/>
+    <meta name="description" content=""/>
+    <link rel="shortcut icon" href="/favicon.ico"/>
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet"/>
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet"/>
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet"/>
+    <link href="__PUBLIC__/admin/css/login.css" rel="stylesheet"/>
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <!--[if lt IE 9]>
+    <meta http-equiv="refresh" content="0;ie.html"/>
+    <![endif]-->
+    <script>
+        if (window.top !== window.self) {
+            window.top.location = window.location;
+        }
+    </script>
+    <style>
+        body {
+            min-height: 100vh;
+            height: auto;;
+        }
+        input.error {
+            border: 1px solid red;
+        }
+
+        span.error {
+            padding-top: 10px;
+            color: #f00;
+            font-size: 12px;
+        }
+
+        .control-label {
+            width: 200px;
+        }
+
+        .col-sm-1 {
+            width: 5px;
+        }
+
+        .gray-bg {
+            position: relative;
+            width: 100vw;
+            min-height: 100vh;
+            height: auto;
+            background: url("__PUBLIC__/admin/img/login_background.jpg") no-repeat center fixed;
+            /* background-color: #fcfcfc; */
+            background-size: 100% 100%;
+        }
+        .pd-tb20 {
+            padding: 20px 0;
+        }
+
+        .main {
+            background-color: white;
+            width: 900px;
+            height: auto;
+            margin: 0px auto;
+            padding: 0 24px;
+            border-radius: 5px;
+            box-shadow: 0 30px 60px 0 rgb(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .main-body {
+            display: none;
+        }
+
+        .ranking-nav-group {
+            display: flex;
+            background: #fff;
+            margin-top: 5px;
+            display: flex;
+            font-size: 24px;
+            border-bottom: 1.5px solid #ccc;
+            padding-top: 10px;
+        }
+
+        .ranking-nav-group div {
+            width: 25%;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            font-size: 14px;
+            color: black;
+            cursor: pointer;
+        }
+
+        .ranking-nav-group div.self {
+            color: #fff;
+            background: linear-gradient(135deg, #8b6ff4, #615ced);
+        }
+
+        .form-group {
+            display: block;
+        }
+
+        .main-form {
+            padding: 24px;
+        }
+
+        .form-control {
+            border-radius: 4px;
+        }
+
+        .waiting {
+            width: 100%;
+            min-height: 100vh;
+            height: auto;
+            background-color: #ffffff;
+            margin: 0 auto;
+        }
+        .waiting-box {
+            min-height: 100vh;
+            height: 100%;
+            width: 100%;
+            position: relative;
+        }
+        .wait-top-img {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 730px;
+            height: 660px;
+        }
+        .wait-btm-img {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 649px;
+            height: 185px;
+        }
+
+        .info-bar {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .info {
+            margin-right: 205px;
+            width: 398px;
+        }
+        .info .title {
+            font-family: Nunito Sans;
+            font-weight: 900;
+            font-size: 36px;
+            line-height: 50.4px;
+            letter-spacing: 0.3px;
+            text-align: center;
+            color: #000000;
+        }
+        .info .tips {
+            margin-top: 29px;
+            font-family: Mulish;
+            font-weight: 600;
+            font-size: 15px;
+            line-height: 18.83px;
+            letter-spacing: 0%;
+            text-align: center;
+            color: #6B7386;
+        }
+        .wait-person-img {
+            width: 369px;
+            height: 502px;
+        }
+
+        /* .waiting img {
+            height: auto;
+            width: 60%;
+            position: relative;
+            left: 20%;
+            top: 0;
+        }
+        .waiting .tips {
+            width: 100%;
+            text-align: center;
+            color: #111111;
+            font-size: 28px;
+        } */
+
+        .fail {
+            width: 60%;
+            background-color: #ffffff80;
+            margin: 200px auto;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+            border-radius: 20px;
+
+            img {
+                height: auto;
+                width: 40%;
+                position: relative;
+                margin: 0 auto;
+                margin-bottom: 30px;
+            }
+
+            .tips {
+                width: 100%;
+                text-align: center;
+                color: #000000;
+                font-size: 28px;
+                text-wrap: wrap;
+            }
+
+            #reapply {
+                margin: 0 auto;
+                margin-top: 40px;
+                background: linear-gradient(135deg, #8b6ff4, #615ced);
+                color: white;
+                height: 50px;
+                font-size: 24px;
+                border-radius: 10px;
+                text-align: center;
+                border: none;
+                padding: 6px 16px;
+            }
+        }
+
+        #logoutForm {
+            position: absolute;
+            right: 10%;
+            top: 20px;
+            z-index: 999;
+        }
+        #logoutForm .right-sidebar-toggle {
+            padding: 5px 10px;
+            background: #fff;
+            border: none;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<script>
+    var url = "{:url('shop_apply/index')}";
+</script>
+<body >
+<div class="gray-bg">
+    <form id="logoutForm" action="/shop/login/loginout.html" method="POST">
+        <button type="submit" class="right-sidebar-toggle" aria-expanded="false">
+            <i class="fa fa-sign-out"></i> Thoát
+        </button>
+    </form>
+    <!-- 表单区 -->
+    <div class="main">
+        <div class="main-body" id="apply">
+            <div class="ranking-nav-group">
+                <div class="self" data-type="user">Cá nhân</div>
+                <div data-type="company">Công ty</div>
+            </div>
+            <div class="main-form">
+                <form class="form-horizontal" id="form">
+                    <input type="hidden" name="apply_type" value="1"/>
+                    <!-- shop name -->
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Tên cửa hàng</label>
+                        <label class="col-sm-1" style="padding-top: 7px; color: #f00; font-size: 16px">*</label>
+                        <div class="col-sm-6">
+                            <input type="text" name="shop_name" class="form-control"/>
+                        </div>
+                    </div>
+                    <!-- category -->
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Thể loại kinh doanh</label>
+                        <label class="col-sm-1" style="padding-top: 7px; color: #f00; font-size: 16px">*</label>
+                        <div class="col-sm-6">
+                            <select class="col-sm-6" name="cate_id" style="width: 100%;height: 32px; border: 1px solid #e5e6e7; border-radius: 4px;">
+                                <option value="">Vui lòng chọn mục kinh doanh</option>
+                                {foreach name="cates" item="v"}
+                                <option value="{$v.id|htmlspecialchars}">{$v.cate_name|htmlspecialchars}</option>
+                                {/foreach}
+                            </select>
+                        </div>
+                    </div>
+                    <!-- shop logo -->
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Logo cửa hàng</label>
+                        <label class="col-sm-1" style="padding-top: 7px; color: #f00; font-size: 16px">*</label>
+                        <div class="col-sm-6">
+                            <div id="apply-logo-upload" style="display: none;">
+                                <input type="hidden" name="logo"/>
+                            </div>
+                            <img id="apply-logo-show" src="__PUBLIC__/admin/img/top-logo.png" alt="Nhấp vào đây để tải lên hình ảnh" width="100" style="cursor: pointer"/>
+                        </div>
+                    </div>
+                    <div id="apply-user">
+                        <!-- name -->
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Tên</label>
+                            <label class="col-sm-1" style="padding-top: 7px; color: #f00; font-size: 16px">*</label>
+                            <div class="col-sm-6">
+                                <input type="text" name="contacts" class="form-control"/>
+                            </div>
+                        </div>
+                        <!-- CCCD -->
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">CCCD</label>
+                            <label class="col-sm-1" style="padding-top: 7px; color: #f00; font-size: 16px">*</label>
+                            <div class="col-sm-6">
+                                <input type="text" name="sfz_num" class="form-control"/>
+                            </div>
+                        </div>
+                        <!-- 上传正反面照片 -->
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Ảnh</label>
+                            <label class="col-sm-1" style="padding-top: 7px; color: #f00; font-size: 16px">*</label>
+                            <div class="col-sm-6" style="display: flex; justify-content: space-around">
+                                <div id="apply-sfzz-upload" style="display: none;">
+                                    <input type="hidden" name="sfzz_pic"/>
+                                </div>
+                                <img id="apply-sfzz-show" src="__PUBLIC__/admin/img/upload_pic.png" alt="Nhấp vào đây để tải lên hình ảnh" width="180" style="cursor: pointer"/>
+
+                                <div id="apply-sfzb-upload" style="display: none;">
+                                    <input type="hidden" name="sfzb_pic"/>
+                                </div>
+                                <img id="apply-sfzb-show" src="__PUBLIC__/admin/img/upload_pic.png" alt="Nhấp vào đây để tải lên hình ảnh" width="180" style="cursor: pointer"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="apply-company" style="display: none;">
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Tên người đại diện pháp luật</label>
+                            <label class="col-sm-1" style="padding-top: 7px; color: #f00; font-size: 16px">*</label>
+                            <div class="col-sm-6">
+                                <input type="text" name="faren_name" class="form-control"/>
+                            </div>
+                        </div>
+                        <!-- company name -->
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Tên công ty</label>
+                            <label class="col-sm-1" style="padding-top: 7px; color: #f00; font-size: 16px">*</label>
+                            <div class="col-sm-6">
+                                <input type="text" name="com_name" class="form-control"/>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Số điện thoại công ty</label>
+                            <label class="col-sm-1" style="padding-top: 7px; color: #f00; font-size: 16px">*</label>
+                            <div class="col-sm-6">
+                                <input type="text" name="fixed_phone" class="form-control"/>
+                            </div>
+                        </div>
+
+                        <!-- 上传正反面照片 -->
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Ảnh</label>
+                            <label class="col-sm-1" style="padding-top: 7px; color: #f00; font-size: 16px">*</label>
+                            <div class="col-sm-6" style="display: flex; justify-content: space-around">
+                                <div id="apply-zhizhao-upload" style="display: none;">
+                                    <input type="hidden" name="zhizhao"/>
+                                </div>
+                                <img id="apply-zhizhao-show" src="__PUBLIC__/admin/img/upload_pic.png" alt="点击上传" width="180" style="cursor: pointer"/>
+
+                                <div id="apply-zhizhao_two-upload" style="display: none;">
+                                    <input type="hidden" name="zhizhao_two"/>
+                                </div>
+                                <img id="apply-zhizhao_two-show" src="__PUBLIC__/admin/img/upload_pic.png" alt="点击上传" width="180" style="cursor: pointer"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ERC ID -->
+                    <div class="form-group" id="personal-two">
+                        <label class="col-sm-2 control-label">Mã số thuế</label>
+                        <label class="col-sm-1" style="padding-top: 7px; color: #f00; font-size: 16px">*</label>
+                        <div class="col-sm-6">
+                            <input type="text" name="duty_number" class="form-control"/>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Email</label>
+                        <label class="col-sm-1" style="padding-top: 7px; color: #f00; font-size: 16px">*</label>
+                        <div class="col-sm-6">
+                            <input type="text" style="width: 60%; display: inline-block" name="email" class="form-control"/>
+                            <button id="send-email-code" style="display: inline-block;height: 35px;transform: translateY(-1px);" class="btn btn-primary">
+                                Gửi mã xác minh
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Mã xác minh email</label>
+                        <label class="col-sm-1" style="padding-top: 7px; color: #f00; font-size: 16px">*</label>
+                        <div class="col-sm-6">
+                            <input type="text" name="email_code" class="form-control"/>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="display: flex; justify-content: center">
+                        <button class="btn btn-primary" style="height: 50px;width: 150px;font-size: 24px;margin-top: 50px;border-radius: 10px;" type="submit" id="submitBtn">
+                            Gửi
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 审核区 -->
+    <!-- 审核中 -->
+    <div class="waiting" id="apply-waiting">
+        <!-- <img src="__PUBLIC__/images/audit/waiting.gif" alt=""/>
+        <div class="tips">Thông tin của bạn đang được xem xét</div> -->
+
+        <div class="waiting-box">
+            <img class="wait-top-img" src="__PUBLIC__/images/audit/audit_waiting_bg_top.png" alt="">
+            <img class="wait-btm-img" src="__PUBLIC__/images/audit/audit_waiting_bg_bottom.png" alt="">
+            <div class="info-bar">
+                <div class="info">
+                    <p class="title">Thông tin của bạn đang được xem xét</p>
+                    <!-- <p class="tips">
+                        This is tips~
+                    </p> -->
+                </div>
+                <img class="wait-person-img" src="__PUBLIC__/images/audit/audit_waiting_icon.png" alt="">
+            </div>
+        </div>
+    </div>
+
+    <!-- 审核失败 -->
+    <div class="fail" id="apply-fail">
+        <img src="__PUBLIC__/images/audit/failed.png" alt=""/>
+        <div class="tips">Đánh giá không thành công</div>
+        <div class="tips">{$apply_info?htmlspecialchars($apply_info['remarks']):''}</div>
+        <button id="reapply">
+            Điền lại biểu mẫu
+        </button>
+    </div>
+</div>
+
+
+<script type="text/javascript" src="__PUBLIC__/Huploadify/jquery.Huploadify-vnm.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+<script src="__PUBLIC__/admin/js/common/jquery.md5.js"></script>
+<script>
+    function imageUploader(element, showElement, inputName) {
+        element.Huploadify({
+            uploader: '{:url("Common/Upload/uploadPic")}?lang=vnm',
+            method: 'post',
+            buttonText: 'Upload ảnh',
+            removeTimeout: 2000,
+            fileTypeExts: '*.jpg;*.jpeg;*.gif;*.png;*.JPG;*.JPEG;*.GIF;*.PNG;',
+            fileObjName: 'file', //上传附件$_FILE标识
+            fileSizeLimit: 2048,
+            itemTemplate: '<div style="display: none"></div>',
+            showUploadedPercent: false,
+            auto: true, //开启,自动上传
+            multi: false, //开启,多选文件
+            //开始上传
+            onUploadStart: function (file) {
+                layer.load(2);
+            },
+            onUploadSuccess: function (file, data, response) {
+                // 解析成json对象
+                eval('var data=' + data);
+                if (data.status == 200) {
+                    let picpath = data.data.path;
+                    showElement.attr('src', picpath);
+                    element.find(`input[name=${inputName}]`).val(picpath)
+                } else {
+                    layer.msg(data.mess, {icon: 2, time: 2000});
+                }
+            },
+            //上传完成后执行的操作
+            onUploadComplete: function (file) {
+                layer.closeAll('loading');
+            },
+            //上传错误
+            onUploadError: function (file, errorCode, errorMsg, errorString) {
+                layer.msg('Tệp Tin' + file.name + 'Tải lên không thành công:' + errorString, {icon: 2, time: 2000});
+            }
+        })
+
+        showElement.bind('click', function () {
+            element.find('.uploadify-button').trigger('click')
+        })
+    }
+</script>
+<script>
+    const applyType = {$apply_info ? htmlspecialchars($apply_info['checked']) : 'null'};
+    const reapply = {$Request.get.reapply ? 'true' : 'false'};
+
+    let InterValObj; //timer变量，控制时间
+    let count = {$messtime|htmlspecialchars}; //间隔函数，1秒执行
+    let cur_count;//当前剩余秒数
+
+    $(function () {
+        if (applyType === 1) {
+            if("{$shop_admin.shop_id|htmlspecialchars}">0){
+                 location.href = "{:url('login/index')}"
+            }else{
+                 //请前往商家app交入驻保证金
+                 $(".title").html("Vui lòng truy cập ứng dụng của nhà bán hàng để nộp tiền đặt cọc nhập cư");
+            }
+        } else if (applyType === 0) {
+            $('#apply-waiting').show();
+            $('#apply').hide()
+            $('#apply-fail').hide()
+        } else if (applyType === 2 && reapply === false) {
+            $('#apply-fail').show();
+            $('#apply').hide()
+            $('#apply-waiting').hide()
+        } else {
+            $('.gray-bg').addClass('pd-tb20')
+            $('#apply').show()
+            $('#apply-waiting').hide()
+            $('#apply-fail').hide()
+        }
+
+        $('#reapply').click(function () {
+            location.href = "{:url('/shop/shop_apply/index')}?reapply=1"
+        })
+
+        $('.ranking-nav-group > div').click(function () {
+            $('.ranking-nav-group > div').removeClass('self')
+            $(this).addClass('self')
+            if ($(this).attr('data-type') === 'user') {
+                $('#form input[name="apply_type"]').val(1)
+                $('#apply-user').show()
+                $('#apply-company').hide()
+                return
+            }
+            if ($(this).attr('data-type') === 'company') {
+                $('#form input[name="apply_type"]').val(2)
+                $('#apply-user').hide()
+                $('#apply-company').show()
+                return
+            }
+        })
+
+        // 上传功能
+        imageUploader($('#apply-logo-upload'), $('#apply-logo-show'), 'logo');
+        imageUploader($('#apply-sfzz-upload'), $('#apply-sfzz-show'), 'sfzz_pic');
+        imageUploader($('#apply-sfzb-upload'), $('#apply-sfzb-show'), 'sfzb_pic');
+        imageUploader($('#apply-zhizhao-upload'), $('#apply-zhizhao-show'), 'zhizhao');
+        imageUploader($('#apply-zhizhao_two-upload'), $('#apply-zhizhao_two-show'), 'zhizhao_two');
+
+        let icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+
+        $('#send-email-code').click(function () {
+            let that = $(this);
+            $(this).attr("disabled", "true");
+            let email = $('input[name=email]').val();
+            if (email == '') {
+                layer.msg("Vui lòng nhập email", {icon: 2, time: 2000});
+                $(this).removeAttr("disabled");//启用按钮
+                return false;
+            }
+
+            layer.load(2);
+
+            // 向后台发送处理数据
+            $.ajax({
+                url: "{:url('shop_apply/emailCode')}?lang=vnm",
+                type: 'POST',
+                data: {'email': email},
+                dataType: 'json',
+                success: function (data) {
+                    if (data.status == 1) {
+                        layer.closeAll('loading');
+                        layer.msg(data.mess, {icon: 1,time: 1000});
+                        cur_count = count;
+                        $("#sendCode").css({backgroundColor:'#f5f5f5',color:'#333'});
+                        //设置button效果，开始计时
+                        $("#sendCode").text("Gửi lại("+cur_count+")s");
+                        interValObj = window.setInterval(RemainTime, 1000); //启动计时器，1秒执行一次
+                    } else {
+                        layer.closeAll('loading');
+                        that.removeAttr("disabled");//启用按钮
+                        layer.msg(data.mess, {icon: 2, time: 2000});
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Ajax请求失败:", status, error);
+                    layer.closeAll('loading');
+                    that.removeAttr("disabled");//启用按钮
+                    layer.msg("Thao tác thất bại, vui lòng thử lại", {icon: 2, time: 2000});
+                }
+            });
+        })
+
+
+        $('#form').validate({
+            errorElement: 'span',
+            debug: true,//只验证不提交表单
+            //layer ajax提交表单
+            submitHandler: function () {
+                let apply_type = $('#form input[name="apply_type"]').val();
+                let data = {
+                    'apply_type': apply_type,
+                    'shop_name': $('#form input[name="shop_name"]').val(),
+                    'cate_id': $('#form select[name="cate_id"]').val(),
+                    'logo': $('#form input[name="logo"]').val(),
+                    'duty_number': $('#form input[name="duty_number"]').val(),
+                    'email': $('#form input[name="email"]').val(),
+                    'email_code': $('#form input[name="email_code"]').val(),
+                }
+                if (apply_type == 1) {
+                    data.contacts = $('#form input[name="contacts"]').val()
+                    data.sfz_num = $('#form input[name="sfz_num"]').val()
+                    data.sfzz_pic = $('#form input[name="sfzz_pic"]').val()
+                    data.sfzb_pic = $('#form input[name="sfzb_pic"]').val()
+                }
+                if (apply_type == 2) {
+                    data.com_name = $('#form input[name="com_name"]').val()
+                    data.faren_name = $('#form input[name="faren_name"]').val()
+                    data.fixed_phone = $('#form input[name="fixed_phone"]').val()
+                    data.zhizhao = $('#form input[name="zhizhao"]').val()
+                    data.zhizhao_two = $('#form input[name="zhizhao_two"]').val()
+                }
+
+                layer.load(2);
+                $.ajax({
+                    url: "{:url('shop_apply/index')}?lang=vnm",
+                    type: 'POST',
+                    data: data,
+                    dataType: 'json',
+                    success: function (data) {
+                        if (data.status == 1) {
+                            layer.closeAll('loading');
+                            layer.msg(data.mess, {icon: 1, time: 1000}, function () {
+                                location.href = "{:url('shop_apply/index')}"
+                            });
+                        } else {
+                            layer.closeAll('loading');
+                            layer.msg(data.mess, {icon: 2, time: 2000});
+                        }
+                    },
+                    error: function () {
+                        layer.closeAll('loading');
+                        layer.msg('Chiến dịch không thành công hoặc bạn không có quyền, hãy thử lại', {
+                            icon: 2,
+                            time: 2000
+                        });
+                    }
+                });
+
+            },//这是关键的语句，配置这个参数后表单不会自动提交，验证通过之后会去调用的方法
+
+            rules: {
+                shop_name: {
+                    required: true,
+                },
+                cate_id: {
+                    required: true
+                },
+                logo: {
+                    required: true
+                },
+                email: {
+                    required: true,
+                    email: true
+                },
+                email_code: {
+                    required: true
+                },
+
+                // checkbox:{required:true},
+            },
+
+            messages: {
+                shop_name: {
+                    required: icon + 'Sẽ điền',
+                },
+                cate_id: {
+                    required: icon + 'Sẽ điền',
+                },
+                logo: {
+                    required: icon + 'Sẽ điền'
+                },
+                email: {
+                    required: icon + 'Sẽ điền',
+                    email: icon + 'Email không đúng định dạng'
+                },
+                email_code: {
+                    required: icon + 'Sẽ điền'
+                },
+            },
+            errorPlacement:function(error,element){
+                if(error.attr("id")=="email-error"){
+                    error.insertAfter($("#send-email-code"));
+                }else{
+                    error.insertAfter(element);
+                }
+
+            }
+        });
+    })
+
+    //timer处理函数
+    function RemainTime() {
+        if (cur_count == 0) {
+            window.clearInterval(interValObj);//停止计时器
+            $("#send-email-code").removeAttr("disabled");//启用按钮
+            $("#send-email-code").css({backgroundColor:'#1992FC',color:'#FFF'});
+            $("#send-email-code").text("Gửi lại");
+        }
+        else {
+            cur_count--;
+            $("#send-email-code").text("Gửi lại("+cur_count+")s");
+        }
+    }
+</script>
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--        translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--        translate.selectLanguageTag.languages = "english,vietnamese";-->
+<!--        translate.selectLanguageTag.show = false;-->
+<!--        translate.language.translateLanguagesRange = ["chinese_simplified"];-->
+<!--        translate.language.setLocal("chinese_simplified");-->
+<!--        // translate.changeLanguage('vietnamese');-->
+<!--        translate.language.setDefaultTo("vietnamese");-->
+<!--        //translate.execute(); //进行翻译-->
+<!--        translate.request.listener.start();-->
+<!--    </script>-->
+</body>
+</html>

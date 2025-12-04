@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="__PUBLIC__/admin/Huploadify/Huploadify.css"/>
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+</head>
+
+<script>
+    var sendUrl = "{:url('order/edit_send')}";
+</script>
+
+<body class="gray-bg">
+<style>
+    input.error{
+        border:1px solid red;
+    }
+    span.error{
+        padding-top:10px;
+        color: #f00;
+        font-size:12px;
+    }
+</style>
+
+<div class="wrapper wrapper-content">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{:lang('修改运单号')}</h5>
+                </div>
+                <div class="ibox-content">
+                    <form method="post" class="form-horizontal" id="form">
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">{:lang('物流公司')}：</label>
+                            <div class="col-sm-6">
+                                <select class="form-control m-b" name="ps_name">
+                                    <option value="">{:lang('请选择')}</option>
+                                    {foreach name="logistics" item="v"}
+                                    <option value="{$v.log_name|htmlspecialchars}"  {if condition="$v.log_name eq $orderWuliu.ps_name"} selected {/if}  >{$v.log_name|htmlspecialchars}</option>
+                                    {/foreach}
+                                </select>
+                            </div>
+                            <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">{:lang('物流单号')}：</label>
+                            <div class="col-sm-6">
+                                <input type="text" name="ps_num" class="form-control" value="{$orderWuliu.ps_num|htmlspecialchars}">
+                            </div>
+                            <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+
+                        <input type="hidden" name="order_id" value="{$order_id|htmlspecialchars}">
+
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit" id="doSubmit" style="margin-right:20px;">{:lang('提交')}</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<!-- 自定义js -->
+<script type="text/javascript" src="__PUBLIC__/admin/Huploadify/jquery.Huploadify.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+<script>
+    $(function(){
+        var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+        $('#form').validate({
+            errorElement : 'span',
+            debug: true,//只验证不提交表单
+            //layer ajax提交表单
+            submitHandler:function(){
+                // 序列化 表单数据 后提交 ，太简洁了
+                $.ajax({
+                    url:sendUrl,
+                    type:'POST',
+                    data: $('#form').serialize(),
+                    dataType: "json",
+                    success: function (data) {
+                        if (data.status == 1) {
+                            layer.msg(data.mess, {icon: 1,time: 1000}, function(){
+                                var index = parent.layer.getFrameIndex(window.name);
+                                parent.layer.close(index);
+                                parent.location.href = "{:url('order/lst')}";
+                            });
+                        } else {
+                            $('#doSubmit').removeAttr('disabled');
+                            layer.msg(data.mess, {icon: 2, time: 2000});
+                        }
+                    }
+                });
+                return false;
+            },//这是关键的语句，配置这个参数后表单不会自动提交，验证通过之后会去调用的方法
+
+            rules:{
+                ps_name:{required:true},
+                ps_num:{required:true},
+            },
+
+            messages:{
+                ps_name:{required:icon+"{:lang('必选')}"},
+                ps_num:{required:icon+"{:lang('必选')}"},
+            }
+        });
+    });
+</script>
+
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    translate.execute();//进行翻译-->
+<!--</script>-->
+</body></html>

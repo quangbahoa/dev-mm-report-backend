@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/double-date.css" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/double-date.js"></script>
+</head>
+
+<script>
+    var url = "/{$Request.module}/user";
+</script>
+
+<body class="gray-bg">
+<div class="wrapper wrapper-content" id="server">
+    <style>
+        .qiehuan {
+            width: 120px;
+            height: 40px;
+            line-height: 40px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            background-color: #F5F5F6;
+            float: left;
+            margin-right: 10px;
+            text-align: center;
+            cursor: pointer;
+        }
+    </style>
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>用户列表</h5>
+                </div>
+                <div class="ibox-content">
+                    <a>
+                        <button type="button" class="btn btn-sm btn-primary" id="exportList">
+                            <i class="fa fa-plus" style="color: #fff"></i>&nbsp;导出
+                        </button>
+                    </a>
+
+                    <div class="row" style="margin:10px;">
+                        <form class="form-inline" action="{:url('user/lst')}" method="post" id="form_search">
+                            <div style="float:right;">
+                                <div class="input-group">
+                                    <input type="text" name="user_name" placeholder="请输入用户昵" value="{$Request.param.user_name|htmlspecialchars}" class="input-sm form-control"/>
+                                </div>
+                                <div class="input-group">
+                                    <input type="text" name="phone" placeholder="请输入用户手机号" value="{$Request.param.phone|htmlspecialchars}" class="input-sm form-control"/>
+                                </div>
+                                <div class="input-group">
+                                    <input type="text" name="user_id" placeholder="请输入用户ID" value="{$Request.param.user_id|htmlspecialchars}" class="input-sm form-control"/>
+                                </div>
+
+                                <div class="input-group">
+                                    <button type="submit" class="btn btn-sm btn-primary">{:lang('搜索')}</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div id="ajaxpagetest">
+                        {include file="user/ajaxpage" /}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/admin.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+<script>
+    //详情
+    function balance(id) {
+        layer.open({
+            type: 2,
+            title: '余额充值',
+            shadeClose: true,
+            shade: 0.5,
+            area: ['1000px', '750px'],
+            content: url + '/balance/id/' + id
+        });
+    }
+
+    $(function () {
+        $("#exportList").click(function () {
+            var daochu = "{:lang('确定导出吗?')}";
+
+            layer.confirm(
+                daochu,
+                {
+                    skin: "layui-layer-molv",
+                    closeBtn: 0,
+                    shadeClose: true,
+                    btn: ["{:lang('确定')}", "{:lang('取消')}"], //按钮
+                },
+                function (index) {
+                    layer.load(2); // 显示加载动画
+                    console.log("导出");
+
+                    // 模拟异步操作（例如导出数据）
+                    setTimeout(function () {
+                        layer.closeAll("loading"); // 关闭加载动画
+                        layer.close(index); // 关闭确认对话框
+                    }, 500); // 假设导出操作需要2秒
+                    $.ajax({
+                        url: "{:url('User/export')}",
+                        type: 'POST',
+                        data: $('#form_search').serialize(),
+                        dataType: 'json',
+                        success: function (data) {
+                            if (data.status == 1) {
+                                layer.closeAll('loading');
+                                layer.msg(data.mess, {icon: 1, time: 1000});
+                            } else if (data.status == 0) {
+                                layer.closeAll('loading');
+                                layer.msg(data.mess, {icon: 2, time: 1000});
+                            }
+                        },
+                        error: function () {
+                            layer.closeAll('loading');
+                            layer.msg('操作失败，请重试', {icon: 2, time: 2000});
+                        }
+                    });
+                }
+            );
+        });
+    });
+</script>
+
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.execute();//进行翻译-->
+<!--</script>-->
+</body>
+</html>

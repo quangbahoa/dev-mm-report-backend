@@ -1,0 +1,114 @@
+
+<script>
+	var pnum = {$pnum|htmlspecialchars};
+	{if condition="(isset($filter)) AND ($filter)"}
+	var filter = {$filter|htmlspecialchars};
+	{/if}
+	{if condition="!isset($search) && !isset($cate_id)"}
+	var search = 0;
+	var cate_id = 0;
+	var goUrl = "/{$Request.module}/goods/lst/filter/"+filter+".html?page="+pnum;
+	{elseif condition="isset($search) && $search" /}
+	var search = {$search|htmlspecialchars};
+	var cate_id = 0;
+	var goUrl = "/{$Request.module}/goods/search.html?page="+pnum;
+	{elseif condition="isset($cate_id) && $cate_id" /}
+	var cate_id = {$cate_id|htmlspecialchars};
+	var search = 0;
+	var goUrl = "/{$Request.module}/goods/catelist/cate_id/"+cate_id+"/filter/"+filter+".html?page="+pnum;
+	{/if}
+
+    $(function(){
+        $("#checkAll").click(function () {
+            $("input[class='text_id']:checkbox").prop("checked", this.checked);
+        });
+    });
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+                        <table class="table table-hover table-bordered">
+                            <thead>
+                                <tr>
+                                    <th style="width:5%"><input type="checkbox" id="checkAll"/></th>
+                                    <th style="width:5%">ID</th>
+                                    <th style="width:20%">Tiêu đề sản phẩm</th>
+                                    <th style="width:8%">Hình thu nhỏ</th>
+                                    <th style="width:10%">Danh mục</th>
+                                    <th style="width:8%">Giá thị trường</th>
+                                    <th style="width:8%">{:lang('Giá bán')}</th>
+                                    <th style="width:8%">成本价格</th>
+                                    <th style="width:7%">最低Giá bán</th>
+                                    <th style="width:7%">最高Giá bán</th>
+                                    {if condition="isplugin('supplier')"}
+                                    <th style="width:8%">商品来源(供货商)</th>
+                                    <th style="width:8%">状态(供货商)</th>
+                                    {/if}
+                                    <th style="width:15%">{:lang('操作')}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {if condition="$list->isEmpty() == false"}
+                                {foreach name="list" item="v"}
+                                <tr>
+                                    <td><input type="checkbox" id="goods_id" class="text_id" name="id[]" value="{$v.id|htmlspecialchars}" /></td>
+                                    <td>{$v.id|htmlspecialchars}</td>
+                                    <td>
+                                            {if($v.integral_cate == 1)}
+                                            <div class="integral-box">
+                                                积分商品：积分抵扣金额
+                                            </div>
+                                            {elseif($v.integral_cate == 2)/}
+                                            <div class="integral-box">
+                                                积分商品：积分+商品金额
+                                            </div>
+                                            {elseif($v.integral_cate == 3)/}
+                                            <div class="integral-box">
+                                                积分商品：积分换购
+                                            </div>
+                                            {/if}
+                                        </div>
+                                        {$v.goods_name|htmlspecialchars}
+                                    </td>
+                                    <td>
+                                        <img src="{$v.thumb_url|htmlspecialchars}" width="80px" height="80px"/>
+                                    </td>
+                                    <td>{$v.cate_name|htmlspecialchars}</td>
+                                    <td>{:display_currency_html($v.market_price)}</td>
+                                    <td>{:display_currency_html($v.shop_price)}</td>
+                                    <td>{:display_currency_html($v.cost_price)}</td>
+                                    <td>{:display_currency_html($v.min_price)}</td>
+                                    <td>{:display_currency_html($v.max_price)}</td>
+                                    {if condition="isplugin('supplier')"}
+                                    <td>{$v.supplier_name|htmlspecialchars}</td>
+                                    <td>
+                                        {if condition="$v['supplier_check'] eq 1"}
+                                        <span style="color:green">Bình thường</span>
+                                        {elseif condition="$v['supplier_check'] eq 0" /}
+                                        <span style="color:blue">{:lang('待审核')}</span>
+                                        {elseif condition="$v['supplier_check'] eq -1" /}
+                                        <span style="color:red">审核不通过</span>
+                                        {/if}
+                                    </td>
+                                    {/if}
+                                    <td>
+                                        {if condition="isplugin('supplier')"}
+                                        {if condition="$v['supplier_check'] eq 0 and $v['supplier_id'] neq 0"}
+                                        <button type="button" class="btn btn-primary btn-xs" onclick="checkSupplierGoods({$v.id|htmlspecialchars},this);"><i class="fa fa-lock"></i>&nbsp;{:lang('审核商品')}</button>
+                                        {/if}
+                                        {/if}
+                                        <button type="button" class="btn btn-primary btn-xs" onclick="editgoods({$v.id|htmlspecialchars},this);"><i class="fa fa-pencil"></i>&nbsp;{:lang('编辑')}</button>
+                                        <button type="button" class="btn btn-danger btn-xs" onclick="recycle({$v.id|htmlspecialchars},this);"><i class="fa fa-close"></i>&nbsp;{:lang('删除')}</button>
+                                    </td>
+                                </tr>
+                                {/foreach}
+                                {else/}
+                                <tr><td colspan="12" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+                                {/if}
+                            </tbody>
+                        </table>
+                        <div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

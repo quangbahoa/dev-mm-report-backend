@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="__PUBLIC__/admin/Huploadify/Huploadify.css"/>
+</head>
+
+<script>
+    var url = "{:url('shops/tab1')}";
+    var infoUrl = "{:url('shops/updateInfo')}";
+</script>
+
+<body class="gray-bg">
+<style>
+    input.error{
+        border:1px solid red;
+    }
+    span.error{
+        padding-top:10px;
+        color: #f00;
+        font-size:12px;
+    }
+
+    #imageContainer .uploaded-image{
+        float:left;width: 200px;
+    }
+</style>
+<div class="wrapper wrapper-content">
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5> Tải lên giấy phép</h5>
+                </div>
+                <div class="ibox-content">
+                    <form method="post" enctype="multipart/form-data" class="form-horizontal" id="form">
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label"> Tải lên giấy phép</label>
+                            <div class="col-sm-¾">
+                                <div id="imageContainer">
+                                    <!-- 已上传的图片将会在这里显示 -->
+                                </div>
+                                <div id="uploaderInput"></div>
+                                <input type="hidden" name="image" value="{$image1|htmlspecialchars}" multiple>
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit" id="doSubmit">{:lang('保存内容')}</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<!-- 自定义js -->
+<script type="text/javascript" src="__PUBLIC__/admin/Huploadify/jquery.Huploadify.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+<script>
+    $(function(){
+        let image1 = "{$image1|htmlspecialchars}";
+        if(image1 != ''){
+            showUploadedImage(image1)
+        }
+
+        //上传图片
+        $('#uploaderInput').Huploadify({
+            uploader: '{:url("Common/Upload/uploadPic")}',
+            method: 'post',
+            formData: {name: 'shop_logo'}, // 发送给服务端的参数
+            buttonText: "Tải lên",
+            removeTimeout: 2000,
+            fileTypeDesc: '*.jpg;*.jpeg;*.gif;*.png;*.JPG;*.JPEG;*.GIF;*.PNG;',
+            fileTypeExts: '*.jpg;*.jpeg;*.gif;*.png;*.JPG;*.JPEG;*.GIF;*.PNG;',
+            fileObjName: 'file', // 上传附件$_FILE标识
+            fileSizeLimit: 2048,
+            auto: true, // 开启, 自动上传
+            multi: true, // 开启, 多选文件
+            // 开始上传
+            onUploadStart: function(file) {
+                layer.load(2);
+            },
+            onUploadSuccess: function(file, data, response) {
+                // 解析成json对象
+                eval('var data=' + data);
+                if (data.status == 200) {
+                    var picpath = data.data.path;
+                    // 显示已上传的图片
+                    showUploadedImage(picpath);
+                    // 更新隐藏的输入字段
+                    updateHiddenInput();
+                } else {
+                    layer.msg(data.msg, {icon: 2, time: 2000});
+                }
+            },
+            // 上传完成后执行的操作
+            onUploadComplete: function(file) {
+                layer.closeAll('loading');
+            },
+            // 上传错误
+            onUploadError: function(file, errorCode, errorMsg, errorString) {
+                layer.msg("{:lang('文件')}" + file.name + "{:lang('上传失败')}:" + errorString, {icon: 2, time: 2000});
+            }
+        });
+
+        // 显示已上传的图片
+        function showUploadedImage(src) {
+            var imageDiv = $('<div>').addClass('uploaded-image');
+            var img = $('<img>').attr('src', src).css({width: '100px', height: '100px', 'margin-right': '10px'});
+            var deleteButton = $('<button>').addClass('btn btn-danger btn-xs del').text('{:lang("删除")}').on('click', function() {
+                $(this).closest('.uploaded-image').remove();
+                updateHiddenInput();
+            });
+            imageDiv.append(img).append(deleteButton);
+            $('#imageContainer').append(imageDiv);
+
+            if($(".uploaded-image img").length>0){
+                $("#uploaderInput  .btn-sm").css("margin-top","30px");
+            }else{
+                $("#uploaderInput  .btn-sm").css("margin-top","0px");
+            }
+        }
+
+        // 更新隐藏的输入字段
+        function updateHiddenInput() {
+            var paths = [];
+            $('.uploaded-image img').each(function() {
+                paths.push($(this).attr('src'));
+            });
+            $('input[name="image"]').val(paths.join(','));
+        }
+
+
+        $('.del').click(function(){
+            $('input[name=pic_id]').val('');
+            var picval = $('.repicm').text();
+            if(picval != ''){
+                $('#imageinfo').attr('src', picval);
+            }else{
+                $('#imageinfo').attr('src','__PUBLIC__/admin/img/nopic.jpg');
+            }
+            $('.del').hide();
+            if($(".uploaded-image img").length>0){
+                $("#uploaderInput  .btn-sm").css("margin-top","30px");
+            }else{
+                $("#uploaderInput  .btn-sm").css("margin-top","0px");
+            }
+        });
+
+
+        //手机号验证
+        // jQuery.validator.addMethod("phone", function(value, element){
+        //     var tel = /^1[3456789]\d{9}$/;
+        //     return this.optional(element) || (tel.test(value));
+        // }, "手机格式不正确");
+
+        var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+        $('#form').validate({
+            errorElement : 'span',
+            debug: true,//只验证不提交表单
+            //layer ajax提交表单
+            submitHandler:function(){
+                // 序列化 表单数据 后提交 ，太简洁了
+                post(infoUrl,'POST',$('#form').serialize(),1);
+                return false;
+            },//这是关键的语句，配置这个参数后表单不会自动提交，验证通过之后会去调用的方法
+
+            rules:{
+                pic_id:{required:true},
+            },
+
+            messages:{
+                pic_id:{required:icon+"{:lang('必填')}"},
+            }
+        });
+    });
+
+    function cl(){
+        location.href = url;
+    }
+</script>
+
+
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+</body></html>

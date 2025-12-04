@@ -1,0 +1,16 @@
+
+  <div class="panel-body">
+    <div class="form-group">
+      <label  class="col-sm-2 control-label">{:lang('商品图片')}:</label>
+      <div class="col-sm-6">
+        <div class="imglst" style="width:1000px; height:100%; overflow:hidden; margin-bottom:7px; margin-top:5px;">
+          {foreach name="goodpicres" item="v"}
+          <div class="imgli" del="pic" style="width:170px; height:250px; margin-right:10px; margin-bottom:10px; float:left;">
+            <img class="image" src="{$v.img_url|htmlspecialchars}" width="150" height="100" border="0" /><br/>
+          </div>
+          {/foreach}
+        </div>
+      </div>
+    </div>
+    <div class="hr-line-dashed"></div>
+  </div>

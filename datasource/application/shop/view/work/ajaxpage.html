@@ -1,0 +1,58 @@
+<script>
+    var pnum = {$pnum|htmlspecialchars};
+    var filter = {$filter|htmlspecialchars};
+    var goUrl = "/{$Request.module}/work/lst/filter/" + filter + ".html?page=" + pnum;
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+<table class="table table-hover table-bordered">
+    <thead>
+    <tr>
+        <th style="width:10%">ID</th>
+        <th style="width:20%">{:lang('工单编号')}</th>
+        <th style="width:20%">{:lang('工单时间')}</th>
+        <th style="width:10%">{:lang('状态')}</th>
+        <th style="width:10%">{:lang('操作')}</th>
+    </tr>
+    </thead>
+    <tbody>
+    {if condition="$list->isEmpty() == false"}
+    {foreach name="list" item="v"}
+    <tr>
+        <td>{$v.id|htmlspecialchars}</td>
+        <td>{$v.number|htmlspecialchars}</td>
+        <td>{:date('Y-m-d H:i:s',$v['time'])}</td>
+        <td>
+            {if condition="$v['status'] == 1"}
+            <span style="color:#1c84c6;">{:lang('待回复')}</span>
+            {elseif condition="$v['status'] == 2"/}
+            <span style="color:#3AEA06FF;">{:lang('已回复')}</span>
+            {/if}
+        </td>
+        <td>
+            <button type="button" class="btn btn-info btn-xs" onclick="work_detail({$v.id|htmlspecialchars});"><i
+                    class="fa fa-paste"></i>&nbsp;{:lang('详细')}
+            </button>
+        </td>
+    </tr>
+    {/foreach}
+    {else/}
+    <tr>
+        <td colspan="5" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td>
+    </tr>
+    {/if}
+    </tbody>
+</table>
+<div class="row">
+    <div class="pagination" style="float:right; margin-right:20px;">{$page}</div>
+</div>

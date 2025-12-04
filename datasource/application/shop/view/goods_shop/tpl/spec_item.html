@@ -1,0 +1,14 @@
+
+<div class="spec_item_item" style="float:left;margin:5px;width:250px; position: relative">
+	<input type="hidden" class="form-control spec_item_show" name="spec_item_show_{$spec['id']|htmlspecialchars}[]" value="{$specitem['show']|htmlspecialchars}" disabled/>
+	<input type="hidden" class="form-control spec_item_id" name="spec_item_id_{$spec['id']|htmlspecialchars}[]" value="{$specitem['id']|htmlspecialchars}" disabled/>
+	
+	<div class="input-group">
+		<input type="text" class="form-control spec_item_title" name="spec_item_title_{$spec['id']|htmlspecialchars}[]" VALUE="{$specitem['title']|htmlspecialchars}" disabled/>
+	</div>
+  
+	<div class="input-group choosetemp" style='margin-bottom: 10px;{if $item['type']!=3}display:none{/if}'>
+		<input type="hidden" name="spec_item_virtual_{$spec['id']|htmlspecialchars}[]" value="{$specitem['virtual']|htmlspecialchars}" class="form-control spec_item_virtual"  id="temp_id_{$specitem['id']|htmlspecialchars}" disabled>
+		<input type="text" name="spec_item_virtualname_{$spec['id']|htmlspecialchars}[]" value="{if empty($specitem['virtual'])}未选择{else}{$specitem['title2']|htmlspecialchars}{/if}" class="form-control spec_item_virtualname" disabled readonly="" id="temp_name_{$specitem['id']|htmlspecialchars}">
+	</div>
+</div>

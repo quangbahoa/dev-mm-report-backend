@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/html">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <meta name="keywords" content="">
+  <meta name="description" content="">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+  <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+  <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+  <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/layui/2.9.20/css/layui.css" rel="stylesheet" />
+</head>
+
+<script>
+  //删除url
+  var url = "/{$Request.module}/stock_up_order";
+  var deletecpUrl = "{:url('stock_up_order/del')}";
+  var batchOnsaleUrl = "{:url('stock_up_order/batchOnsale')}";
+
+  var pnum = '{$page}';
+  const search = 0;
+  var goUrl = "/{$Request.module}/goods_discount/order_list.html";
+</script>
+<script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+
+<body class="gray-bg">
+  <style>
+    .qiehuan {
+      width: 120px;
+      height: 40px;
+      line-height: 40px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #333;
+      background-color: #F5F5F6;
+      float: left;
+      margin-right: 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .table {
+      width: 95%;
+      margin-left: 20px;
+    }
+  </style>
+  <div class="wrapper wrapper-content" id="server" style="margin: 20px;padding:20px;background-color: #fff;">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="ibox float-e-margins">
+          <h3>{:lang('囤货订单明细')}</h3>
+        </div>
+      </div>
+
+
+      <form action="{:url('stock_up_order/order_list')}" method="get" id="form_search">
+        <div class="col-sm-3" style="display: flex;margin-bottom: 20px;">
+          <div class="input-group" id="ID-laydate-range">
+            <div style="text-wrap: nowrap;margin: 10px">{:lang('日期')}</div>
+            <div style="display: flex;">
+              <div class="layui-input-inline">
+
+                <input class="input-sm form-control" style="width: 200px;" type="text" name="start"
+                  value="{$query.start|htmlspecialchars}" autocomplete="off" id="ID-laydate-start-date" placeholder="{:lang('开始日期')}">
+              </div>
+              <div style="margin: 0  5px;">-</div>
+              <div class="layui-input-inline" style="margin-right: 20px;">
+                <input class="input-sm form-control" style="width: 200px;" type="text" name="end" value="{$query.end|htmlspecialchars}"
+                  autocomplete="off" id="ID-laydate-end-date" placeholder="{:lang('结束日期')}">
+              </div>
+
+
+            </div>
+          </div>
+          <div>
+            <div  class="input-group" style="display: flex;">
+            <div style="margin-right: 20px;">
+              <div style="margin: 10px 0;">{:lang('订单id')}</div>
+              <input type="text" style="width: 200px;" name="order_id" {if
+                condition="(isset($query.order_id)) AND ($query.order_id)" }value="{$query.order_id|htmlspecialchars}" {/if}
+                class="input-sm form-control" />
+            </div>
+            <div style="margin-right: 20px;">
+              <div style="margin: 10px 0;">{:lang('商家id')}</div>
+              <input type="text" style="width: 200px;" name="shop_id" {if
+                condition="(isset($query.shop_id)) AND ($query.shop_id)" }value="{$query.shop_id|htmlspecialchars}" {/if}
+                class="input-sm form-control" />
+            </div>
+            <div style="margin-right: 20px;">
+              <div style="margin: 10px 0;">{:lang('商品id')}</div>
+              <input type="text" style="width: 200px;" name="goods_id" {if
+                condition="(isset($query.goods_id)) AND ($query.goods_id)" }value="{$query.goods_id|htmlspecialchars}" {/if}
+                class="input-sm form-control" />
+            </div>
+            <div style="margin-right: 20px;">
+              <div style="margin: 10px 0;">{:lang('商品名称')}</div>
+              <input type="text" style="width: 200px;" name="goods_name" {if
+                condition="(isset($query.goods_name)) AND ($query.goods_name)" }value="{$query.goods_name|htmlspecialchars}" {/if}
+                class="input-sm form-control" />
+            </div>
+            </div>
+
+          </div>
+
+
+
+
+        </div>
+        <div style="margin-top: 30px;transform: translateX(-300px);">
+          <button type="submit" style="margin-right: 20px;height: 35px;transform: translateY(250%);"
+                  class="btn btn-sm btn-primary">{:lang('搜索')}</button>
+          <button id="reSet" style="height: 35px;transform: translateY(250%);"
+                  class="btn btn-sm btn-primary">{:lang('重置')}</button>
+        </div>
+      </form>
+
+
+
+      <div style="margin-top: 150px">
+        <table class="table table-hover table-bordered">
+          <thead>
+          <tr style="color: #9499A1;">
+            <th>{:lang('订单')}ID</th>
+            <th>{:lang('时间')}</th>
+            <th>{:lang('商家')}ID</th>
+            <th>{:lang('店铺名称')}</th>
+            <th>{:lang('商品')}ID</th>
+            <th>{:lang('商品名称')}</th>
+            <th>{:lang('数量')}</th>
+            <th>{:lang('原价')}</th>
+            <th>{:lang('实付款')}</th>
+          </tr>
+          </thead>
+          <tbody>
+          {if condition="$list->isEmpty() == false"}
+          {foreach name="list" item="v"}
+          <tr>
+            <td style="color: #9499A1;">{$v.id|htmlspecialchars}</td>
+            <td>{$v.created_at|htmlspecialchars}</td>
+            <td>{$v.shop_id|htmlspecialchars}</td>
+            <td>{$v.shop_name|htmlspecialchars}</td>
+            <td>{$v.goods_id|htmlspecialchars}</td>
+            <td>{$v.goods_name|htmlspecialchars}</td>
+            <td style="text-align: center">
+              {foreach name="v.stock_info" item="item"}
+              <div style="color: #9499A1;">{$item.title|htmlspecialchars}:{$item.quantity|htmlspecialchars}</div>
+              {/foreach}
+            </td>
+            <td>{:display_currency_html($v.original_amount)}</td>
+            <td>{:display_currency_html($v.total_amount)}</td>
+          </tr>
+          {/foreach}
+          {else/}
+          <tr>
+            <td colspan="9" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td>
+          </tr>
+          {/if}
+          </tbody>
+        </table>
+        <div class="row">
+          <div class="pagination" style="float:right; margin-right:20px;">{$page}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全局js -->
+  <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+  <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+  <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+  <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+  <!-- iCheck -->
+  <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+  <script src="__PUBLIC__/admin/js/common/admin_vnm.js"></script>
+  <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/layui/2.9.21-rc/css/layui.css">
+  <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/layui/2.9.21-rc/layui.js"></script>
+  <script type="text/javascript">
+
+    $(function () {
+      $('.i-checks').iCheck({
+        checkboxClass: 'icheckbox_square-green',
+        radioClass: 'iradio_square-green',
+      });
+    });
+
+    $('#reSet').click(function () {
+      // 重置搜索表单
+      $('#ID-laydate-start-date').val('');
+      $('#ID-laydate-end-date').val('');
+      $('input[name="order_id"]').val('');
+      $('input[name="shop_id"]').val('');
+      $('input[name="goods_id"]').val('');
+      $('input[name="goods_name"]').val('');
+
+    })
+
+
+    var laydate = layui.laydate;
+    // 日期范围 - 左右面板独立选择模式
+    laydate.render({
+      elem: '#ID-laydate-range',
+      range: ['#ID-laydate-start-date', '#ID-laydate-end-date'],
+      lang: 'en'
+    });
+
+    function info (id) {
+      window.location.href = "/{$Request.module}/stock_up_order/info/id/" + id;
+    }
+
+    function cl () {
+      location.href = "/{$Request.module}/stock_up_order/lst";
+    }
+
+
+
+    function selectGoods (type) {
+      var ids = [];
+      var r = document.getElementsByName("id[]");
+      for (var i = 0; i < r.length; i++) {
+        if (r[i].checked) {
+          ids[i] = r[i].value;
+        }
+      }
+      if (ids == '') {
+        layer.msg("{:lang('请选择商品')}", { icon: 2, time: 1000 });
+        return false;
+      }
+
+
+      // var goodsurl="{:url('goods/setstock')}";
+      layer.open({
+        type: 1,
+        title: "{:lang('批量增加库存')}",
+        shadeClose: true,
+        shade: 0.3,
+        area: ['50%', '70%'],
+        content: `<form
+                    method="post"
+                    enctype="multipart/form-data"
+                    class="form-horizontal"  style="margin: 20px 40px;"
+                    id="form"
+                  >
+                    <div>
+                      <div class="form-group">
+                        <div class="col-sm-2 control-label">{:lang('增加数量')}</div>
+                        <div class="col-sm-4">
+                          <input type="text" name="number[]" class="form-control" />
+                    </div>
+
+                    <div class="form-group">
+                      <div class="col-sm-4 col-sm-offset-2">
+                        <button
+                          class="btn btn-primary demo-submit"
+                          type="button"
+                        >
+                          {:lang('保存内容')}
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+          `,
+        success: function () {
+          $(document).ready(function () {
+            // 提交按钮事件
+            $(document).on("click", ".demo-submit", function () {
+              var formData = $(":input").serialize();
+              // 使用 URLSearchParams 解析
+              const params = new URLSearchParams(formData);
+
+              // 获取 id[] 数组
+              const ids = params.getAll("id[]");
+              // 获取表单字段值
+              // 初始化目标数据结构
+              var result = {
+                id: ids,
+                number: params.getAll("number[]"),
+              };
+
+
+
+              // 打印结果，仅用于调试
+              console.log("result", result);
+              // 提交表单数据
+              $.ajax({
+                type: "POST",
+                // url: "{:url('goods/setBatchGoodsDiscount')}",
+                data: result,
+                success: function (data) {
+                  if (data.status == 200) {
+                    layer.msg('设置成功', {
+                      icon: 1,
+                      time: 2000 //2秒关闭（如果不配置，默认是3秒）
+                    }, function () {
+                      layer.closeAll();
+                    });
+                  } else {
+                    layer.msg(data.mess, {
+                      icon: 2,
+                      time: 2000 //2秒关闭（如果不配置，默认是3秒）
+                    })
+                  }
+                },
+              });
+            })
+          });
+        },
+      });
+
+
+
+    }
+  </script>
+</body>
+
+</html>

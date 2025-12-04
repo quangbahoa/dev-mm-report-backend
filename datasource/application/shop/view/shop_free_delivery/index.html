@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+</head>
+
+<style>
+    .question-icon {
+        font-size: 16px;
+        color: blue;
+        margin-left: 5px;
+        cursor: pointer; /* 可选：鼠标悬停时显示为手型 */
+    }
+</style>
+
+<div class="wrapper wrapper-content">
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{:lang('店铺免运费')}</h5>
+                </div>
+                <div class="ibox-content">
+                    <form method="post" action="{:url('save')}" class="form-horizontal" id="form">
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">{:lang('免费配送')}:</label>
+                            <div class="col-sm-6 inline">
+                                <div>
+                                    <input id="free-delivery-open-false" type="radio" name="opened" value="0" {$freeDelivery.opened== 0 ? 'checked' : '' }>
+                                    <label for="free-delivery-open-false">{:lang('不开启')}</label>
+                                </div>
+                                <div>
+                                    <input id="free-delivery-open-true" type="radio" name="opened" value="1" {$freeDelivery.opened== 1 ? 'checked' : '' }>
+                                    <label for="free-delivery-open-true">
+                                        {:lang('金额满')}
+                                        <div class="inline">
+                                            <span style="float:left;line-height: 30px;margin-right: 5px;">₫</span>   <input type="text" name="threshold_price" class="form-control font-noraml" style="width: 120px" value="{$freeDelivery.threshold_price ? htmlspecialchars($freeDelivery.threshold_price) : '0.00'}">
+                                        </div>
+                                        {:lang('免费配送')}
+                                    </label>
+                                    <i class="question-icon" id="free-delivery-rule">?</i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit" id="doSubmit">{:lang('保存内容')}</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<!-- 自定义js -->
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+<script>
+    $(function() {
+        $("#free-delivery-rule").click(function () {
+            layer.open({
+                type: 1,
+                title: '{:lang("配送规则")}',
+                area: ['300px', '300px'],
+                content: '<div style="padding:20px;">Nếu bạn áp dụng chính sách miễn phí vận chuyển toàn cửa hàng, khách hàng sẽ được miễn phí vận chuyển cho toàn bộ đơn hàng khi tổng giá trị sản phẩm trong giỏ hàng (không bao gồm các khoản giảm giá như mã giảm giá, khuyến mãi, v.v.) đạt hoặc vượt mức tối thiểu bạn đã thiết lập. Lúc này, phí vận chuyển của đơn hàng sẽ do bạn chi trả.</div>'
+            })
+        });
+    });
+</script>
+
+<script>
+    $(function () {
+        var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+        $('#form').validate({
+            errorElement: 'span',
+            debug: true,//只验证不提交表单
+            //layer ajax提交表单
+            submitHandler: function () {
+                // 序列化 表单数据 后提交 ，太简洁了
+                post('{:url("save")}', 'POST', $('#form').serialize(), 1);
+                return false;
+            },//这是关键的语句，配置这个参数后表单不会自动提交，验证通过之后会去调用的方法
+
+            rules: {
+                opened: {required: true},
+                threshold_price: {number: true},
+            },
+
+            messages: {
+                opened: {required: icon + "{:lang('必填')}"},
+                threshold_price: {number: icon + "{:lang('请填写数字')}"},
+            }
+        });
+    });
+    function cl(){
+        location.reload();
+    }
+</script>
+
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+
+
+</body></html>

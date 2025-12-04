@@ -1,0 +1,69 @@
+<script>
+    $(function () {
+        $("#checkAll").click(function () {
+            $("input[class='text_id']:checkbox").prop("checked", this.checked);
+        });
+    });
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+
+<table class="table table-hover table-bordered">
+    <thead>
+    <tr>
+        <th style="width:5%"><input type="checkbox" id="checkAll"/></th>
+        <th style="width:20%">{:lang('服务项')}</th>
+        <th style="width:5%">{:lang('排序')}</th>
+        <th style="width:10%">{:lang('是否开启')}</th>
+        <th style="width:10%">{:lang('操作')}</th>
+    </tr>
+    </thead>
+    <tbody>
+    {if condition="$list->isEmpty() == false"}
+    {foreach name="list" item="v"}
+    <tr>
+        <td><input type="checkbox" class="text_id" name="id[]" value="{$v.id|htmlspecialchars}"/></td>
+        <td>{$v.ser_name|htmlspecialchars}</td>
+        <td><input name="{$v.id|htmlspecialchars}" type="text" value="{$v.sort|htmlspecialchars}" class="sort" size="4"></td>
+        <td>
+            {switch name="v.status"}
+            {case value="0"}
+            <button class="btn btn-danger btn-xs" type="button" onclick="changeTableVal({$v.id|htmlspecialchars},'status',this);"><i
+                    class="fa fa-times"></i></button>
+            {/case}
+            {case value="1"}
+            <button class="btn btn-primary btn-xs" type="button" onclick="changeTableVal({$v.id|htmlspecialchars},'status',this);"><i
+                    class="fa fa-check"></i></button>
+            {/case}
+            {/switch}
+        </td>
+        <td>
+<!--            <button type="button" class="btn btn-primary btn-xs" {if condition="!isset($cate_id) || !$cate_id"-->
+<!--                    }onclick="edit({$v.id|htmlspecialchars},this);" {else-->
+<!--            /}onclick="editpos({$v.id|htmlspecialchars},{$cate_id|htmlspecialchars},this);"{/if}><i class="fa fa-pencil"></i>&nbsp;编辑</button>&nbsp;&nbsp;&nbsp;&nbsp;-->
+            <button
+                type="button" class="btn btn-danger btn-xs" onclick='delone({$v.id|htmlspecialchars}, this,"{:lang(\"确定要删除么?\")}","{:lang(\"确认\")}","{:lang(\"取消\")}")'><i class="fa fa-close"></i>&nbsp;{:lang('删除')}
+            </button>
+        </td>
+    </tr>
+    {/foreach}
+    {else/}
+    <tr>
+        <td colspan="6" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td>
+    </tr>
+    {/if}
+    </tbody>
+</table>
+<div class="row">
+    <div class="pagination" style="float:right; margin-right:20px;">{$page}</div>
+</div>

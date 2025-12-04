@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+</head>
+
+<body class="gray-bg">
+    <style>
+        .gray-bg {
+        background-color: #fff;
+        }
+        .dialog-box {
+            height: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+        .ibox-head {
+            position: relative;
+        }
+        .close-btn {
+            position: absolute;
+            top: 8px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            z-index: calc(inherit + 1);
+            cursor: pointer;
+        }
+        .head-bar {
+            display: flex;
+            padding: 40px 48px 24px;
+            align-items: flex-start;
+        }
+        .head-bar .head-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            margin-right: 16px;
+        }
+        .head-info .title {
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 24px;
+            letter-spacing: 0;
+            color: #000000;
+            margin-bottom: 4px;
+        }
+        .head-info .sub-title {
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 20px;
+            letter-spacing: 0;
+            color: #737E84;
+        }
+
+        .ibox-content {
+            padding: 0;
+            flex-grow: 1;
+            
+        }
+        .ibox-content .my-form {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .ibox-content .form-group {
+            margin: 12px 33px;
+            display: flex;
+            
+        }
+        .ibox-content .form-group:first-child {
+            margin-top: 24px;
+        }
+        .ibox-content .form-group label {
+            width: 25%;
+            text-align: right;
+            margin-bottom: 0px;
+            font-weight: 600;
+            font-size: 12px;
+            line-height: 20px;
+            letter-spacing: 0%;
+            color: #000000;
+
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+        .ibox-content .form-group .value-bar{
+            flex-grow: 1;
+        }
+        /* .hr-line {
+            border: 1px solid #EAEAEA;
+        } */
+        .form-control {
+            border-radius: 5px;
+        }
+        input.error {
+            border: 1px solid red;
+        }
+
+        span.error {
+            padding-top: 10px;
+            color: #cc5965;
+            font-size: 12px;
+        }
+    </style>
+    <!-- <div class="wrapper wrapper-content"> -->
+    <div class="dialog-box">
+        <!-- <div class="row">
+            <div class="col-sm-12"> -->
+                <!-- <div class="ibox float-e-margins"> -->
+                    <!-- <div class="ibox-title">
+                        <h5>{:lang('收入支出详细')}</h5>
+                    </div> -->
+                    <div class="ibox-head">
+                        <div class="head-bar">
+                            <img class="head-icon" src="__PUBLIC__/images/dialog/detail_icon.png" alt="" />
+                            <div class="head-info">
+                                <div class="title">{:lang('详情')}:</div>
+                                <div class="sub-title">{:lang('收入支出详细')}</div>
+                            </div>
+                        </div>
+                        <img class="close-btn" src="__PUBLIC__/images/dialog/edit_close_icon.png" alt="" onclick="closeDialog()" />
+                    </div>
+                    <div class="ibox-content">
+                        <div class="form-horizontal my-form">
+
+                            {if condition="$details['de_type'] eq 1"}
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('明细类型')}：</label>
+                                <div class="col-sm-6 value-bar">
+                                    <!-- <p class="form-control" style="border:none;">{:lang('收入')}</p> -->
+                                    <input type="text" value="{:lang('收入')}" readonly class="form-control">
+                                </div>
+                            </div>
+                            <!-- <div class="hr-line-dashed"></div> -->
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('金额')}：</label>
+                                <div class="col-sm-6 value-bar">
+                                    <!-- <p class="form-control" style="border:none;">{$details.price|htmlspecialchars}</p> -->
+                                    <input type="text" value="{:display_currency_html($details.price)}" readonly class="form-control">
+                                </div>
+                            </div>
+                            <!-- <div class="hr-line-dashed"></div> -->
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('操作前金额')}：</label>
+                                <div class="col-sm-6 value-bar">
+                                    <!-- <p class="form-control" style="border:none;">{$details.before_price|htmlspecialchars}</p> -->
+                                    <input type="text" value="{:display_currency_html($details.before_price)}" readonly class="form-control">
+                                </div>
+                            </div>
+                            <!-- <div class="hr-line-dashed"></div> -->
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('操作后金额')}：</label>
+                                <div class="col-sm-6 value-bar">
+                                    <!-- <p class="form-control" style="border:none;">{$details.now_price|htmlspecialchars}</p> -->
+                                    <input type="text" value="{:display_currency_html($details.now_price)}" readonly class="form-control">
+                                </div>
+                            </div>
+                            <!-- <div class="hr-line-dashed"></div> -->
+
+<!--                            <div class="form-group">-->
+<!--                                <label class="col-sm-2 control-label">{:lang('商家余额')}：</label>-->
+<!--                                <div class="col-sm-6 value-bar">-->
+<!--                                    <input type="text" value="{:display_currency_html($details.balance)}" readonly class="form-control">-->
+<!--                                </div>-->
+<!--                            </div>-->
+                            <!-- <div class="hr-line-dashed"></div> -->
+
+                            <!-- <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('商家佣金')}：</label>
+                                <div class="col-sm-6 value-bar">
+                                    <p class="form-control" style="border:none;">{$details.commission|htmlspecialchars}</p>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div> -->
+
+                            {if condition="$details.sr_type eq 1"}
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('订单总额')}：</label>
+                                <div class="col-sm-6 value-bar">
+                                    <!-- <p class="form-control" style="border:none;">{$details.order.total_price|htmlspecialchars}</p> -->
+                                    <input type="text" value="{:display_currency_html($details.order.total_price)}" readonly class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('结算比例')}：</label>
+                                <div class="col-sm-6 value-bar">
+                                    <!-- <p class="form-control" style="border:none;">{$details.order.rate|htmlspecialchars}</p> -->
+                                    <input type="text" value="{$details.order.rate|htmlspecialchars}" readonly class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('结算金额')}：</label>
+                                <div class="col-sm-6 value-bar">
+                                    <!-- <p class="form-control" style="border:none;">{$details.order.amount|htmlspecialchars}</p> -->
+                                    <input type="text" value="{:display_currency_html($details.order.amount)}" readonly class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('服务费')}：</label>
+                                <div class="col-sm-6 value-bar">
+                                    <!-- <p class="form-control" style="border:none;">{$details.order.fee|htmlspecialchars}</p> -->
+                                    <input type="text" value="{:display_currency_html($details.order.fee)}" readonly class="form-control">
+                                </div>
+                            </div>
+                            <!-- <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('分享佣金')}：</label>
+                                <div class="col-sm-6 value-bar">
+                                    <p class="form-control" style="border:none;">{$details.order.invite_profit_amount|htmlspecialchars}</p>
+                                    <input type="text" value="{$details.order.invite_profit_amoun|htmlspecialchars}" readonly class="form-control">
+                                </div>
+                            </div> -->
+                            <!-- <div class="hr-line-dashed"></div> -->
+                            {/if}
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('时间')}：</label>
+                                <div class="col-sm-6 value-bar">
+                                    <!-- <p class="form-control" style="border:none;">{:date('Y-m-d H:i:s',$details['time'])}</p> -->
+                                    <input type="text" value="{:date('Y-m-d H:i:s',$details['time'])}" readonly class="form-control">
+                                </div>
+                            </div>
+                            <!-- <div class="hr-line-dashed"></div> -->
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('收入类型')}：</label>
+                                <div class="col-sm-6 value-bar">
+                                    {switch name="details.sr_type"}
+                                    {case value="1"}
+                                    <!-- <p class="form-control" style="border:none;">{:lang('订单收入')}</p> -->
+                                    <input type="text" value="{:lang('订单收入')}" readonly class="form-control">
+                                    {/case}
+                                    {case value="2"}
+                                    <!-- <p class="form-control" style="border:none;">{:lang('佣金')}</p> -->
+                                    <input type="text" value="{:lang('佣金')}" readonly class="form-control">
+                                    {/case}
+                                    {case value="3"}
+                                    <!-- <p class="form-control" style="border:none;">{:lang('采购退款')}</p> -->
+                                    <input type="text" value="{:lang('采购退款')}" readonly class="form-control">
+                                    {/case}
+                                    {case value="5"}
+                                    <!-- <p class="form-control" style="border:none;">{:lang('后台充值')}</p> -->
+                                    <input type="text" value="{:lang('后台充值')}" readonly class="form-control">
+                                    {/case}
+                                    {case value="6"}
+                                    <!-- <p class="form-control" style="border:none;">{:lang('提现驳回')}</p> -->
+                                    <input type="text" value="{:lang('提现驳回')}" readonly class="form-control">
+                                    {/case}
+                                    {case value="7"}
+                                    <!-- <p class="form-control" style="border:none;">{:lang('打款失败')}</p> -->
+                                    <input type="text" value="{:lang('打款失败')}" readonly class="form-control">
+                                    {/case}
+                                    {/switch}
+                                </div>
+                            </div>
+                            <!-- <div class="hr-line-dashed"></div> -->
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('订单号')}：</label>
+                                <div class="col-sm-6 value-bar">
+                                    <!-- <p class="form-control" style="border:none;">{$details.order_number|htmlspecialchars}</p> -->
+                                    <input type="text" value="{$details.order_numbe|htmlspecialchars}" readonly class="form-control">
+                                </div>
+                            </div>
+                            <!-- <div class="hr-line-dashed"></div> -->
+
+                            {elseif condition="$details['de_type'] eq 2"/}
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('明细类型')}：</label>
+                                <div class="col-sm-6 value-bar">
+                                    <!-- <p class="form-control" style="border:none;">{:lang('支出')}</p> -->
+                                    <input type="text" value="{:lang('支出')}" readonly class="form-control">
+                                </div>
+                            </div>
+                            <!-- <div class="hr-line-dashed"></div> -->
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('金额')}：</label>
+                                <div class="col-sm-6 value-bar">
+                                    <!-- <p class="form-control" style="border:none;">{$details.price|htmlspecialchars}</p> -->
+                                    <input type="text" value="{:display_currency_html($details.price)}" readonly class="form-control">
+                                </div>
+                            </div>
+                            <!-- <div class="hr-line-dashed"></div> -->
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('操作前金额')}：</label>
+                                <div class="col-sm-6 value-bar">
+                                    <!-- <p class="form-control" style="border:none;">{$details.before_price|htmlspecialchars}</p> -->
+                                    <input type="text" value="{:display_currency_html($details.before_price)}" readonly class="form-control">
+                                </div>
+                            </div>
+                            <!-- <div class="hr-line-dashed"></div> -->
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('操作后金额')}：</label>
+                                <div class="col-sm-6 value-bar">
+                                    <!-- <p class="form-control" style="border:none;">{$details.now_price|htmlspecialchars}</p> -->
+                                    <input type="text" value="{:display_currency_html($details.now_price)}" readonly class="form-control">
+                                </div>
+                            </div>
+                            <!-- <div class="hr-line-dashed"></div> -->
+
+<!--                            <div class="form-group">-->
+<!--                                <label class="col-sm-2 control-label">{:lang('商家余额')}：</label>-->
+<!--                                <div class="col-sm-6 value-bar">-->
+<!--                                    &lt;!&ndash; <p class="form-control" style="border:none;">{$details.balance|htmlspecialchars}</p> &ndash;&gt;-->
+<!--                                    <input type="text" value="{:display_currency_html($details.balance)}" readonly class="form-control">-->
+<!--                                </div>-->
+<!--                            </div>-->
+                            <!-- <div class="hr-line-dashed"></div> -->
+                            <!-- <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('商家佣金')}：</label>
+                                <div class="col-sm-6 value-bar">
+                                    <p class="form-control" style="border:none;">{$details.commission|htmlspecialchars}</p>
+                                    <input type="text" value="{$details.commission}" readonly class="form-control">
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div> -->
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('时间')}：</label>
+                                <div class="col-sm-6 value-bar">
+                                    <!-- <p class="form-control" style="border:none;">{:date('Y-m-d H:i:s',$details['time'])}</p> -->
+                                    <input type="text" value="{:date('Y-m-d H:i:s',$details['time'])}" readonly class="form-control">
+                                </div>
+                            </div>
+                            <!-- <div class="hr-line-dashed"></div> -->
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('支出类型')}：</label>
+                                {switch name="details.zc_type"}
+                                {case value="1"}
+                                <div class="col-sm-6 value-bar">
+                                    <!-- <p class="form-control" style="border:none;">{:lang('提现')}</p> -->
+                                    <input type="text" value="{:lang('提现')}" readonly class="form-control">
+                                </div>
+                                {/case}
+                                {case value="2"}
+                                <div class="col-sm-6 value-bar">
+                                    <!-- <p class="form-control" style="border:none;">{:lang('申请发货扣款')}</p> -->
+                                    <input type="text" value="{:lang('申请发货扣款')}" readonly class="form-control">
+                                </div>
+                                {/case}
+                                {case value="3"}
+                                <div class="col-sm-6 value-bar">
+                                    <!-- <p class="form-control" style="border:none;">{:lang('超时发货处罚金')}</p> -->
+                                    <input type="text" value="{:lang('超时发货处罚金')}" readonly class="form-control">
+                                </div>
+                                {/case}
+                                {/switch}
+                            </div>
+                            <!-- <div class="hr-line-dashed"></div> -->
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('订单编号')}：</label>
+                                <div class="col-sm-6 value-bar">
+                                    <!-- <p class="form-control" style="border:none;">{$details.order_number|htmlspecialchars}</p> -->
+                                    <input type="text" value="{$details.order_number|htmlspecialchars}" readonly class="form-control">
+                                </div>
+                            </div>
+                            <!-- <div class="hr-line-dashed"></div> -->
+                            {/if}
+                        </div>
+                    </div>
+                <!-- </div> -->
+            <!-- </div>
+        </div> -->
+    </div>
+
+    <script>
+        // 关闭弹窗
+        function closeDialog() {
+            // console.log('ddd', layer)
+            // layer.close('iframe')
+            var index = parent.layer.getFrameIndex(window.name); // 先得到当前 iframe 层的索引
+            parent.layer.close(index); // 再执行关闭
+        }
+    </script>
+
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <!-- 自定义js -->
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+    <!-- 引入多语言切换的js -->
+    <!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+    <!--    <script>-->
+    <!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+    <!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+    <!--    translate.selectLanguageTag.show = false;-->
+    <!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+    <!--    translate.language.setLocal('chinese_simplified');-->
+    <!--    // translate.changeLanguage('vietnamese');-->
+    <!--    translate.language.setDefaultTo('vietnamese');-->
+    <!--    //translate.execute();//进行翻译-->
+    <!--    </script>-->
+</body>
+
+</html>

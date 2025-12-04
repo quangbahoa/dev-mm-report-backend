@@ -1,0 +1,18 @@
+a:6:{i:2799790;a:2:{s:4:"name";s:8:"IMWorker";s:6:"listen";s:4:"none";}i:2799791;a:2:{s:4:"name";s:9:"IMGateway";s:6:"listen";s:24:"websocket://0.0.0.0:8273";}i:2799792;a:2:{s:4:"name";s:9:"IMGateway";s:6:"listen";s:24:"websocket://0.0.0.0:8273";}i:2799793;a:2:{s:4:"name";s:9:"IMGateway";s:6:"listen";s:24:"websocket://0.0.0.0:8273";}i:2799794;a:2:{s:4:"name";s:9:"IMGateway";s:6:"listen";s:24:"websocket://0.0.0.0:8273";}i:2799795;a:2:{s:4:"name";s:8:"Register";s:6:"listen";s:19:"text://0.0.0.0:1240";}}
+----------------------------------------------GLOBAL STATUS----------------------------------------------------
+Workerman version:4.1.13          PHP version:8.1.21
+start time:2024-08-12 02:19:09   run 0 days 0 hours   
+load average: 0.11, 0.12, 0.14   event-loop:\Workerman\Events\Select
+3 workers       6 processes
+worker_name  exit_status      exit_count
+IMWorker     0                0
+IMGateway    0                0
+Register     0                0
+----------------------------------------------PROCESS STATUS---------------------------------------------------
+pid	memory  listening                worker_name  connections send_fail timers  total_request qps    status
+2799790	2.07M   none                     IMWorker     7           0         2       1            
+2799794	1.34M   websocket://0.0.0.0:8273 IMGateway    2           0         1       1            
+2799791	1.34M   websocket://0.0.0.0:8273 IMGateway    2           0         1       1            
+2799792	1.34M   websocket://0.0.0.0:8273 IMGateway    2           0         1       1            
+2799793	1.34M   websocket://0.0.0.0:8273 IMGateway    2           0         1       1            
+2799795	1.29M   text://0.0.0.0:1240      Register     5           0         0       5            

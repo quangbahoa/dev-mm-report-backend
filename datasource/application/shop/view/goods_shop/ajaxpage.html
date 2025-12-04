@@ -1,0 +1,76 @@
+<script>
+	var pnum = {$pnum|htmlspecialchars};
+    var search = 0;
+    var cate_id = 0;
+	{if condition="(isset($filter)) AND ($filter)"}
+	var filter = {$filter|htmlspecialchars};
+	{/if}
+    $(function(){
+        $("#checkAll").click(function () {
+            $("input[class='text_id']:checkbox").prop("checked", this.checked);
+        });
+    });
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+<table class="table table-hover table-bordered">
+    <thead>
+        <tr>
+            <th style="width:3%"><input type="checkbox" id="checkAll"/></th>
+            <th style="width:5%">ID</th>
+            <th style="width:30%">{:lang('商品标题')}</th>
+            <th style="width:5%">{:lang('缩略图')}</th>
+            <th style="width:5%">{:lang('销售价格')}</th>
+            <th style="width:5%">{:lang('上架')}</th>
+            <th style="width:5%">{:lang('分销')}</th>
+            <th style="width:10%">{:lang('操作')}</th>
+        </tr>
+    </thead>
+    <tbody>
+    {if condition="$list->isEmpty() == false"}
+    {foreach name="list" item="v"}
+        <tr>
+            <td><input type="checkbox" id="goods_id" class="text_id" name="id[]" value="{$v.id|htmlspecialchars}" /></td>
+            <td>{$v.id|htmlspecialchars}</td>
+            <td>{$v.goods_name|htmlspecialchars}</td>
+            <td><img src="{$v.thumb_url|htmlspecialchars}" width="80px" height="80px"/></td>
+            <td>{:display_currency_html($v.price)}</td>
+            <td>
+                {if condition="$v['status'] eq 1"}
+                <button class="btn btn-primary btn-xs" type="button" onclick="goods_change({$v.id|htmlspecialchars},'status',this);"><i class="fa fa-check"></i></button>
+                {elseif condition="$v['status'] eq 2" /}
+                <button class="btn btn-danger btn-xs" type="button" onclick="goods_change({$v.id|htmlspecialchars},'status',this);"><i class="fa fa-times"></i></button>
+                {/if}
+            </td>
+            <td>
+                {if condition="$v['fenxiao'] eq 2"}
+                <button class="btn btn-primary btn-xs" type="button" onclick="goods_change({$v.id|htmlspecialchars},'fenxiao',this);"><i class="fa fa-check"></i></button>
+                {elseif condition="$v['fenxiao'] eq 1" /}
+                <button class="btn btn-danger btn-xs" type="button" onclick="goods_change({$v.id|htmlspecialchars},'fenxiao',this);"><i class="fa fa-times"></i></button>
+                {/if}
+            </td>
+            <td>
+                <button type="button" class="btn btn-primary btn-xs" onclick="editgoods({$v.goods_id|htmlspecialchars},this);"><i class="fa fa-pencil"></i>{:lang('编辑')}</button>
+                <button type="button" class="btn btn-danger btn-xs" onclick="delonecp({$v.goods_id|htmlspecialchars},this,'{:lang("确定要删除么?")}','{:lang("确定")}','{:lang("取消")}');"><i class="fa fa-close"></i>{:lang('删除')}</button>
+                {if condition="$v['has_discount'] != false"}
+                <button type="button" style="background-color: orange;" class="btn btn-danger btn-xs" onclick="stockUp({$v.goods_id|htmlspecialchars})">{:lang('优惠囤货')}</button>
+                {/if}
+            </td>
+        </tr>
+    {/foreach}
+    {else/}
+    <tr><td colspan="8" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+    {/if}
+    </tbody>
+</table>
+<div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

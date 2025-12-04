@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/double-date.css" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/double-date.js"></script>
+    <script src="__PUBLIC__/admin/js/jquery-ui-1.10.4.custom.min.js"></script>
+</head>
+
+<style>
+    tr {
+        cursor: pointer;
+    }
+
+    .radio {
+        height: 40px;
+        margin-left: -16px;
+    }
+
+    .radio-1 {
+        margin-left: -130px;
+    }
+</style>
+
+<body class="gray-bg">
+<div class="wrapper wrapper-content" id="server">
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{:lang('优惠券列表')}</h5>
+                </div>
+                <div class="ibox-content">
+                    <div>
+                        <table id="sort" class="table table-hover table-bordered">
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>{:lang('店铺名')}</th>
+                                <th>{:lang('满金额')}</th>
+                                <th>{:lang('满金额')}</th>
+                                <th>{:lang('开始日期')}</th>
+                                <th>{:lang('结束日期')}</th>
+                                <th>{:lang('操作')}</th>
+                            </tr>
+                            </thead>
+                            <tbody id="coupons_table">
+                            {if count($list) > 0}
+                            {foreach $list as $item}
+                            <tr>
+                                <td>{$item.id}</td>
+                                <td>
+                                    {$getShop($item->shop_id)? $getShop($item.shop_id)->shop_name:''}
+                                </td>
+                                <td>{:display_currency_html($item->man_price)}</td>
+                                <td>{:display_currency_html($item->dec_price)}</td>
+                                <td>{:date('Y-m-d', $item->start_time)}</td>
+                                <td>{:date('Y-m-d',$item->end_time)}</td>
+                                <td>
+                                    <button type="button" class="btn btn-danger btn-xs select" onclick="select(this)" data-id="{$item.id}" data-shop-name="{$getShop($item->shop_id)? $getShop($item.shop_id)->shop_name:''}" data-man-price="{$item.man_price}" data-dec-price="{$item.dec_price}" data-start-time="{:date('Y-m-d', $item->start_time)}" data-end-time="{:date('Y-m-d', $item->end_time)}">
+                                        <i class="fa fa-plus"></i> 选择
+                                    </button>
+                                </td>
+                            </tr>
+                            {/foreach}
+                            {else/}
+                            <tr>
+                                <td colspan="6" style="text-align:center; font-size:14px;">
+                                    {:lang('没有找到相关数据')}
+                                </td>
+                            </tr>
+                            {/if}
+                            </tbody>
+                        </table>
+                        <div class="row">
+                            <div class="pagination" style="float:right; margin-right:20px;">{$list->render()}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/admin.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+<script>
+    function select(obj) {
+        console.log($(obj))
+        window.parent.selectCoupon.select({
+            id: $(obj).attr('data-id'),
+            shop_name: $(obj).attr('data-shop-name'),
+            man_price: $(obj).attr('data-man-price'),
+            dec_price: $(obj).attr('data-dec-price'),
+            start_time: $(obj).attr('data-start-time'),
+            end_time: $(obj).attr('data-end-time'),
+        })
+    }
+</script>
+
+<!-- 引入多语言切换的js -->
+<script src="https://res.zvo.cn/translate/translate.js"></script>
+<script>
+    translate.setUseVersion2(); //设置使用v2.x 版本
+    translate.selectLanguageTag.show = false;
+    translate.execute();//进行翻译
+</script>
+</body>
+</html>

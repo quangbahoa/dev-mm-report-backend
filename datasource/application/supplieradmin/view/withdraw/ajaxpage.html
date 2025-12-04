@@ -1,0 +1,67 @@
+<table class="table table-hover table-bordered">
+    <thead>
+    <tr>
+        <th>提现订单号</th>
+        <th>申请时间</th>
+        <th>提现金额</th>
+        <th>银行名称</th>
+        <th>户名</th>
+        <th>银行卡号</th>
+        <th>状态</th>
+        <th>操作</th>
+    </tr>
+    </thead>
+    <tbody>
+    {if condition="$list->isEmpty() == false"}
+    {foreach name="list" item="v"}
+    <tr>
+        <td>{$v.tx_number|htmlspecialchars}</td>
+        <td>{:date('Y-m-d H:i:s',$v['create_time'])}</td>
+        <td>{$v.amount|htmlspecialchars}</td>
+        <td>{$v.bank_name|htmlspecialchars}</td>
+        <td>{$v.user_name|htmlspecialchars}</td>
+        <td>{$v.card_number|htmlspecialchars}</td>
+        <td>
+            {if condition="($v['checked'] eq 0)"}
+            <span>待审核</span>
+            {elseif condition="($v['checked'] eq 1)"/}
+            <span style="color: rgb(120, 188, 18);">审核通过</span>
+            {elseif condition="($v['checked'] eq 2)"/}
+            <span style="color:#ed5565;">审核拒绝</span>
+            {elseif condition="($v['checked'] eq 3)"/}
+            <span>已提交</span>
+            {/if}
+        </td>
+        <td>
+            <!-- 已提交的是只有批准 备注 查看备注（有备注才有） -->
+            {if condition="($v['checked'] eq 3)"}
+            <button type="button" class="btn btn-success btn-xs" onclick="confirmed({$v.id|htmlspecialchars});">
+                <i class="fa fa-paste"></i>&nbsp;批准
+            </button>
+            <!-- 批准完之后是待审核状态，有同意和拒绝 -->
+            {elseif condition="($v['checked'] eq 0)"/}
+            <button type="button" style="background-color: rgb(120, 188, 18);color:white"  class="btn btn-primary btn-xs" onclick="agree({$v.id|htmlspecialchars});">
+                &nbsp;同意
+            </button>
+            <button type="button" style="background-color: red;color:white" class="btn btn-primary btn-xs" onclick="refuse({$v.id|htmlspecialchars});">
+                &nbsp;拒绝
+            </button>
+
+            {/if}
+            <button type="button" class="btn btn-info btn-xs" onclick="remark({$v.id|htmlspecialchars});">
+                &nbsp;备注
+            </button>
+            {if condition="$v.note"}
+            <button type="button" class="btn btn-info btn-xs" onclick="viewRemark('{$v.note|htmlspecialchars}');">
+                &nbsp;查看备注
+            </button>
+            {/if}
+        </td>
+    </tr>
+    {/foreach}
+    {else/}
+    <tr><td colspan="8" style="text-align:center; font-size:14px;">没有找到相关数据</td></tr>
+    {/if}
+    </tbody>
+</table>
+<div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

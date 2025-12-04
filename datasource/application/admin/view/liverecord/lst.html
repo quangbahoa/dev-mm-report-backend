@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+</head>
+
+<body class="gray-bg">
+    <style>
+	.qiehuan{
+	    width:120px; height:40px; line-height:40px; font-size:14px; font-weight:bold; color:#333; background-color:#F5F5F6; float:left; margin-right:10px; text-align:center; cursor:pointer;
+	}
+	</style>
+    <div class="wrapper wrapper-content" id="server">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>直播记录</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <div class="row" style="margin-top:10px;margin-bottom:20px;">
+                            <form action="{:url('liverecord/lst')}" method="post" id="form_search">
+                            <div class="col-sm-3" style="float:right;">
+                                <div class="input-group">
+                                    <input type="text" name="keyword" placeholder="请输入房间名称/房间号/电话/用户名" value="{:input('param.keyword')}" class="input-sm form-control">
+                                    <span class="input-group-btn"><button type="submit" class="btn btn-sm btn-primary" id="submit_search2">{:lang('搜索')}</button></span>
+                                </div>
+                            </div>
+                           </form>
+
+                        </div>
+
+
+                        <div id="ajaxpagetest">
+                            <table class="table table-hover table-bordered">
+                                <thead>
+                                <tr>
+                                    <th style="width:6%">直播房间号</th>
+                                    <th style="width:10%">直播间名称</th>
+                                    <th style="width:6%">主播昵称</th>
+                                    <th style="width:10%">主播电话</th>
+                                    <th style="width:10%">直播开始时间</th>
+                                    <th style="width:10%">直播结束时间</th>
+                                    <th style="width:10%">直播时长</th>
+                                    <th style="width:10%">观看总人数</th>
+                                    <th style="width:6%">{:lang('状态')}</th>
+                                    <th style="width:6%">{:lang('操作')}</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {if condition="$list->isEmpty() == false"}
+                                {foreach name="list" item="v"}
+                                <tr>
+                                    <td>{$v.room|htmlspecialchars}</td>
+                                    <td>{$v.title|htmlspecialchars}</td>
+                                    <td>{notempty name="v.user_name"}{$v.user_name|htmlspecialchars}-{/notempty}{$v.phone|mix_phone|htmlspecialchars}</td>
+                                    <td>{$v.phone|htmlspecialchars}</td>
+                                    <td>{$v.starttime|date="Y-m-d H:i:s",###}</td>
+                                    <td>{$v.endtime|date="Y-m-d H:i:s",###}</td>
+                                    <td>
+                                        {if condition="$v['timedate']['day'] neq 0"}{$v['timedate']['day']|htmlspecialchars}天{/if}
+                                        {if condition="$v['timedate']['hour'] neq 0"}{$v['timedate']['hour']|htmlspecialchars}小时{/if}
+                                        {if condition="$v['timedate']['min'] neq 0"}{$v['timedate']['min']|htmlspecialchars}分钟{/if}
+                                        {if condition="$v['timedate']['sec'] neq 0"}{$v['timedate']['sec']|htmlspecialchars}秒{/if}
+                                    </td>
+                                    <td>{$v.watch_num|htmlspecialchars}</td>
+                                    <td>
+                                        {if condition="$v['is_play'] eq 1"}<span>播放中</span>{/if}
+                                        {if condition="$v['is_play'] eq 0"}<span>停止</span>{/if}
+                                    </td>
+                                    <td>
+                                        {if condition="$v['is_play'] eq 0"}
+                                        <button type="button" class="btn btn-primary btn-xs" onclick="setPlay('{$v.id|htmlspecialchars}',1);"><i class="fa fa-pencil"></i>&nbsp;播放</button>
+                                        {else /}
+                                        <button type="button" class="btn btn-primary" onclick="setPlay('{$v.id|htmlspecialchars}',2);"><i class="fa fa-pencil"></i>&nbsp;{:lang('关闭')}</button>
+                                        {/if}
+                                    </td>
+                                </tr>
+                                {/foreach}
+                                {else/}
+                                <tr><td colspan="8" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+                                {/if}
+                                </tbody>
+                            </table>
+                            <div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script type="text/javascript">
+        /**
+         * 筛选查询
+         */
+        $("ul li a").on("click",function (e) {
+            var url = $(this).attr("href");
+            var formdata = $("#form_search").serialize();
+            if(url.indexOf('?')<=-1){
+                url = url+"?"+formdata;
+            }else{
+                url = url+"&"+formdata;
+            }
+            e.preventDefault();
+            $(location).attr('href', url);
+        });
+
+
+        /*
+        显示隐藏
+         */
+        function setPlay(id, type) {
+            layer.load()
+            $.ajax({
+                url:"{:url('liverecord/setPlay')}",
+                type:'POST',
+                data:{id:id,type:type},
+                dataType:'json',
+                success:function(data) {
+                    layer.closeAll('loading');
+                    if(data.status == 200){
+                        layer.msg(data.mess, {icon: 1,time: 2000}, ()=>{
+                            location.reload();
+                        });
+                    }else{
+                        layer.msg(data.mess, {icon: 2,time: 1000})
+                    }
+                }
+
+            });
+        }
+    </script>
+
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

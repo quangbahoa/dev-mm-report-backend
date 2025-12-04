@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico"> 
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="__PUBLIC__/uploadify/uploadify.css"/>
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+</head>
+
+
+<body class="gray-bg">
+<style>
+input.error{
+	border:1px solid red;
+}
+span.error{
+	padding-top:10px;
+	color: #f00;
+	font-size:12px;
+}
+.shop_content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    margin-left: 20px;
+}
+.shop_content .col-sm-6 {
+    width: 100%;
+    text-align: left;
+}
+.admin_content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    padding-right: 30px;
+}
+.admin_content .col-sm-6 {
+    width: 100%;
+    text-align: right;
+}
+</style>
+
+    <div class="wrapper wrapper-content">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>工单详情</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <div class="form-horizontal">
+                            {foreach name="list" item="v"}
+                            {if condition="$v.type == 1"}
+                             <div class="form-group">
+                                 <div class="shop_content">
+                                     <label class="col-sm-2">{$shop_name|htmlspecialchars}</label>
+                                     <div class="col-sm-6">
+                                         <span style="line-height:35px;" >{$v.content|htmlspecialchars}</span>
+                                     </div>
+                                     <div class="col-sm-6">
+                                         <span style="line-height:35px;" >{:date('Y-m-d H:i:s',$v.time)}</span>
+                                     </div>
+                                 </div>
+
+                             </div>
+                             <div class="hr-line-dashed"></div>
+                            {else/}
+                            <div class="form-group">
+                                <div class="admin_content">
+                                    <label class="col-sm-2 control-label">平台回复</label>
+                                    <div class="col-sm-6">
+                                        <span style="line-height:35px;" >{$v.content|htmlspecialchars}</span>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <span style="line-height:35px;" >{:date('Y-m-d H:i:s',$v.time)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            {/if}
+                            {/foreach}
+                            <div class="adurl">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">回复:</label>
+                                    <div class="col-sm-6">
+                                        <textarea name="content" id="content" class="form-control"></textarea>
+                                    </div>
+                                </div>
+                                <div class="hr-line-dashed"></div>
+                            </div>
+                            <input type="hidden" name="id" value="{$id|htmlspecialchars}"/>
+
+                            <div class="form-group">
+                                <div class="col-sm-4 col-sm-offset-2">
+                                    <button class="btn btn-primary" type="button" id="doSubmit" style="margin-right:50px;">
+                                        Nộp回复
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <!-- 自定义js -->
+    <script type="text/javascript" src="__PUBLIC__/uploadify/jquery.uploadify.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>	
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+    <script>
+        $('#doSubmit').click(function () {
+            var content = $('#content').val();
+            if (!content) {
+                layer.msg('请填写回复内容', {icon: 2, time: 2000});
+                return false;
+            }
+            var id = $('input[name=id]').val();
+
+            layer.confirm("{:lang('确定操作吗?')}", {
+                skin: 'layui-layer-molv',
+                closeBtn: 0,
+                shadeClose: true,
+                btn: ["{:lang('确定')}", "{:lang('取消')}"] //按钮
+            }, function () {
+                layer.load(2);
+
+                $.ajax({
+                    url: "{:url('shop_work/reply')}",
+                    type: 'POST',
+                    data: {'id':id,'content':content},
+                    dataType: 'json',
+                    success: function (data) {
+                        if (data.status == 1) {
+                            layer.closeAll('loading');
+                            layer.msg(data.mess, {icon: 1, time: 1000}, function () {
+                                var index = parent.layer.getFrameIndex(window.name);
+                                parent.layer.close(index);
+                                parent.location.reload();
+                                cl();
+                            });
+                        } else if (data.status == 0) {
+                            layer.closeAll('loading');
+                            layer.msg(data.mess, {icon: 2, time: 1000});
+                        }
+                    },
+                    error: function () {
+                        layer.closeAll('loading');
+                        layer.msg('操作失败，请重试', {icon: 2, time: 2000});
+                    }
+                });
+            });
+        });
+
+        function cl() {
+            location.href = "/{$Request.module}/shop_work/lst";
+        }
+    </script>
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

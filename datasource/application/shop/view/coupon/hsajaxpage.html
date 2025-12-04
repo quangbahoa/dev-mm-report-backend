@@ -1,0 +1,64 @@
+<script>
+	var pnum = {$pnum||htmlspecialchars};
+	var goUrl = "/{$Request.module}/coupon/hslst.html?page="+pnum;
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+                        <table id="sort" class="table table-hover table-bordered">
+                            <thead>
+                                <tr>
+                                    <th style="width:11%">{:lang('过期状态')}</th>
+                                    <th style="width:8%">{:lang('审核')}</th>
+                                    <th style="width:10%">{:lang('满金额')}</th>
+                                    <th style="width:10%">{:lang('减金额')}</th>
+                                    <th style="width:12%">{:lang('开始时间')}</th>
+                                    <th style="width:12%">{:lang('结束时间')}</th>
+                                    <th style="width:12%">{:lang('添加时间')}</th>
+                                    <th style="width:12%">{:lang('上架/下架')}</th>
+                                    <th style="width:8%" class="index">{:lang('排序')}</th>
+                                    <th style="width:8%">{:lang('操作')}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {if condition="!empty($list)"}
+							{foreach name="list" item="v"}
+                                <tr>
+                                    <td>{switch name="v.zhuangtai"}{case value="1"}<font style="color:#1992FC;">{:lang('正常')}</font>{/case}{case value="2"}<font style="color:#F00;">{:lang('已过期')}</font>{/case}{/switch}</td>
+                                    <td>{switch name="v.checked"}{case value="1"}<font style="color:#1992FC;">{:lang('正常')}</font>{/case}{case value="2"}<font style="color:#F00;">{:lang('违规')}</font>{/case}{/switch}</td>
+                                    <td>{$v.man_price|htmlspecialchars}&nbsp;</td>
+                                    <td>{$v.dec_price|htmlspecialchars}&nbsp;</td>
+                                    <td>{:date('Y-m-d',$v['start_time'])}</td>
+                                    <td>{:date('Y-m-d',$v['end_time'])}</td>
+                                    <td>{:date('Y-m-d',$v['addtime'])}</td>
+                                    <td>
+                                    {switch name="v.onsale"}
+                                    {case value="1"}
+                                    <span style="color:#1992FC;">{:lang('上架')}</span>
+                                    {/case}
+                                    {case value="0"}
+                                    <span style="color:#1c84c6;">{:lang('下架')}</span>
+                                    {/case}
+                                    {/switch}
+                                    </td>
+                                    <td class="index" shuxing="{$v.id|htmlspecialchars}">{$v.sort|htmlspecialchars}</td>
+                                    <td>
+                                    <button type="button" class="btn btn-success btn-xs" onclick='recovery({$v.id|htmlspecialchars},this,"{:lang(\"确定恢复么?\")}","{:lang(\"确认\")}","{:lang(\"取消\")}");'><i class="fa fa-close"></i>&nbsp;{:lang('恢复代金券')}</button>
+                                    </td>
+                                </tr>
+							{/foreach}
+							{else/}
+							<tr><td colspan="10" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+							{/if}
+                            </tbody>
+                        </table>
+                        <div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

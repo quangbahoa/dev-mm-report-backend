@@ -1,0 +1,78 @@
+<script>
+	var pnum = {$pnum|htmlspecialchars};
+	{if condition="(isset($filter)) AND ($filter)"}
+	var filter = {$filter|htmlspecialchars};
+	{/if}
+	{if condition="(!isset($search)) OR (!$search)"}
+	var search = 0;
+	var goUrl = "/{$Request.module}/promotion/lst/filter/"+filter+".html?page="+pnum;
+	{else/}
+	var search = {$search|htmlspecialchars};
+	var goUrl = "/{$Request.module}/promotion/search.html?page="+pnum;
+	{/if}
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+                  
+                        <table class="table table-hover table-bordered">
+                            <thead>
+                                <tr>
+                                    <th style="width:5%">id</th>
+                                    <th style="width:10%">{:lang('状态')}</th>
+                                    <th style="width:15%">活动名称</th>                                    
+                                    <th style="width:10%">活动类型</th>
+                                    <th style="width:15%">{:lang('开始时间')}</th>
+                                    <th style="width:15%">{:lang('结束时间')}</th>
+                                    <th style="width:10%">推荐</th>
+                                    <th style="width:15%">{:lang('操作')}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {if condition="!empty($list)"}
+							{foreach name="list" item="v"}
+                                <tr>
+                                    <td>{$v.id|htmlspecialchars}</td>
+                                    <td>
+                                    {switch name="v.zhuangtai"}
+                                    {case value="1"}
+                                    <span style="color:#1c84c6;">即将开始</span>
+                                    {/case}
+                                    {case value="2"}
+                                    <span style="color:#1c84c6;">活动中</span>                                    
+                                    {/case}
+                                    {case value="3"}
+                                    <span style="color:#1992FC;">已结束</span>                                    
+                                    {/case}                                                                        
+                                    {/switch}
+                                    </td>
+                                    <td>{$v.activity_name|htmlspecialchars}</td>
+                                    <td>{switch name="v.type"}{case value="1"}直接打折{/case}{case value="2"}减价优惠{/case}{/switch}</td>
+                                    <td>{:date('Y-m-d H:i:s',$v['start_time'])}</td>
+                                    <td>{:date('Y-m-d H:i:s',$v['end_time'])}</td>
+                                    <td>
+                                    {switch name="v.recommend"}
+                                    {case value="1"}
+                                    <button class="btn btn-primary btn-xs" type="button" onclick="changeTableVal({$v.id|htmlspecialchars},'recommend',this);"><i class="fa fa-check"></i></button>
+                                    {/case}
+                                    {case value="0"}
+                                    <button class="btn btn-danger btn-xs" type="button" onclick="changeTableVal({$v.id|htmlspecialchars},'recommend',this);"><i class="fa fa-times"></i></button>
+                                    {/case}
+                                    {/switch}
+                                    </td>
+                                    <td> 
+                                    <button type="button" class="btn btn-primary btn-xs" onclick="editmatr({$v.id|htmlspecialchars},this);"><i class="fa fa-pencil"></i>&nbsp;{:lang('编辑')}</button>&nbsp;&nbsp;&nbsp;&nbsp;
+                                    <button type="button" class="btn btn-danger btn-xs" onclick="delone({$v.id|htmlspecialchars},this);"><i class="fa fa-close"></i>&nbsp;{:lang('删除')}</button>
+                                    </td>
+                                </tr>
+							{/foreach}
+							{else/}
+							<tr><td colspan="8" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+							{/if}				
+                            </tbody>
+                        </table>
+                        <div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

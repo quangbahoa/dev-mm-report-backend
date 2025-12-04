@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/double-date.css" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/double-date.js"></script>
+</head>
+
+<script>
+    var url = "/{$Request.module}/txmx";
+</script>
+
+<body class="gray-bg" >
+<div class="wrapper wrapper-content" id="server">
+    <style>
+        .qiehuan{
+            width:120px; height:40px; line-height:40px; font-size:14px; font-weight:bold; color:#333; background-color:#F5F5F6; float:left; margin-right:10px; text-align:center; cursor:pointer;
+        }
+    </style>
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>会员提现申请列表</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-sm-5 m-b-xs">
+                            <div style="width:1300px; height:40px; margin-bottom:25px;">
+                                <a href="{:url('txmx/lst',array('filter'=>10))}"><div class="qiehuan" {if condition="(isset($filter)) AND ($filter eq 10)"}style="background-color: #1992FC;color: #FFF;"{/if}>{:lang('全部')}</div></a>
+                            <a href="{:url('txmx/lst',array('filter'=>1))}"><div class="qiehuan" {if condition="(isset($filter)) AND ($filter eq 1)"}style="background-color: #1992FC;color: #FFF;"{/if}>{:lang('待审核')}</div></a>
+                        <a href="{:url('txmx/lst',array('filter'=>2))}"><div class="qiehuan" {if condition="(isset($filter)) AND ($filter eq 2)"}style="background-color: #1992FC;color: #FFF;"{/if}>待打款</div></a>
+                    <a href="{:url('txmx/lst',array('filter'=>3))}"><div class="qiehuan" {if condition="(isset($filter)) AND ($filter eq 3)"}style="background-color: #1992FC;color: #FFF;"{/if}>{:lang('已完成')}</div></a>
+                <a href="{:url('txmx/lst',array('filter'=>4))}"><div class="qiehuan" {if condition="(isset($filter)) AND ($filter eq 4)"}style="background-color: #1992FC;color: #FFF;"{/if}>打款异常</div></a>
+            <a href="{:url('txmx/lst',array('filter'=>5))}"><div class="qiehuan" {if condition="(isset($filter)) AND ($filter eq 5)"}style="background-color: #1992FC;color: #FFF;"{/if}>{:lang('审核未通过')}</div></a>
+
+    </div>
+    <a><button
+            type="button" style="transform: translateY(5px);"
+            class="btn btn-sm btn-primary"
+            id="exportList"><i class="fa fa-plus" style="color: #fff;"></i>&nbsp;导出提现申请列表</button></a>
+</div>
+</div>
+
+<div class="row">
+    <form action="{:url('txmx/search')}" method="post" id="form_search">
+        <div class="col-sm-3" style="float:right;transform: translateX(-200px);">
+            <div class="input-group">
+                <input type="text"  style="width: 200px;margin-right:10px;" name="user_id" placeholder="请输入提现人id" {if condition="(isset($user_id)) AND ($user_id)"}value="{$user_id|htmlspecialchars}"{/if} class="input-sm form-control" /><span class="input-group-btn"></span>
+                <input type="text"  style="width: 200px;margin-right: 10px;" name="keyword" placeholder="请输入提现流水单号" {if condition="(isset($keyword)) AND ($keyword)"}value="{$keyword|htmlspecialchars}"{/if} class="input-sm form-control" /><span class="input-group-btn">
+                                    <button type="submit" class="btn btn-sm btn-primary">{:lang('搜索')}</button></span>
+            </div>
+        </div>
+
+        <div style="float:right; font-size:15px; margin-right:10px;transform: translateX(-200px);">
+            <select style="height:30px; line-height:30px; border:1px solid #e5e6e7;" name="tx_zt">
+                <option value="0" {if condition="isset($tx_zt) && $tx_zt eq 0"}selected="selected"{/if}>{:lang('全部')}</option>
+                <option value="1" {if condition="isset($tx_zt) && $tx_zt eq 1"}selected="selected"{/if}>{:lang('待审核')}</option>
+                <option value="2" {if condition="isset($tx_zt) && $tx_zt eq 2"}selected="selected"{/if}>待打款</option>
+                <option value="3" {if condition="isset($tx_zt) && $tx_zt eq 3"}selected="selected"{/if}>{:lang('已完成')}</option>
+                <option value="4" {if condition="isset($tx_zt) && $tx_zt eq 4"}selected="selected"{/if}>打款异常</option>
+                <option value="5" {if condition="isset($tx_zt) && $tx_zt eq 5"}selected="selected"{/if}>{:lang('审核未通过')}</option>
+            </select>
+        </div>
+
+        <div class="date fr" id="to" style="float:right; font-size:15px; margin-right:10px;transform: translateX(-200px);">
+            <input type="text" name="endtime" readonly="readonly" placeholder={:lang('结束时间')} {if condition="(isset($endtime)) AND ($endtime)"}value="{:date('Y-m-d',$endtime)}"{/if} class="date-check">
+        </div>
+
+        <div class="date date1 fl" id="from" style="float:right; font-size:15px; margin-right:10px;transform: translateX(-200px);">
+            <input type="text" name="starttime" readonly="readonly" placeholder={:lang('开始时间')} {if condition="(isset($starttime)) AND ($starttime)"}value="{:date('Y-m-d',$starttime)}"{/if} class="date-check">
+        </div>
+
+    </form>
+</div>
+<div class="col-sm-8 m-b-xs">
+    <a>
+        <button type="button" id="review"
+                {if condition="(isset($filter)) AND ($filter eq 1)"}
+                class="btn btn-sm btn-success" style="margin-right:15px;" id="order"
+                {else /}
+        style="display: none;"
+        {/if}
+        >批量审核</button>
+    </a>
+    <a>
+        <button type="button" id="refuseReview"
+                {if condition="(isset($filter)) AND ($filter eq 1)"}
+                class="btn btn-sm btn-success" style="margin-right:15px;" id="order"
+                {else /}
+        style="display: none;"
+        {/if}
+        >批量拒绝审核</button>
+    </a>
+
+    <a>
+        <button type="button"  id="payment"
+                {if condition="(isset($filter)) AND ($filter eq 2)"}
+                class="btn btn-sm btn-success" style="margin-right:15px;" id="order"
+                {else /}
+        style="display: none;"
+        {/if}
+        >批量打款</button>
+    </a>
+    <a>
+        <button type="button"  id="refusePayment"
+                {if condition="(isset($filter)) AND ($filter eq 2)"}
+                class="btn btn-sm btn-success" style="margin-right:15px;" id="order"
+                {else /}
+        style="display: none;"
+        {/if}
+        >批量拒绝打款</button>
+    </a>
+
+</div>
+
+<div id="ajaxpagetest">
+    {include file="txmx/ajaxpage" /}
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/admin.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+<script>
+    $(function () {
+        $("#exportList").click(function () {
+            var daochu = "{:lang('确定导出会员提现申请列表吗?')}";
+
+            layer.confirm(
+                daochu,
+                {
+                    skin: "layui-layer-molv",
+                    closeBtn: 0,
+                    shadeClose: true,
+                    btn: ["{:lang('确定')}", "{:lang('取消')}"], //按钮
+                },
+                function (index) {
+                    layer.load(2); // 显示加载动画
+                    console.log("导出");
+
+                    $.ajax({
+                        url:"{:url('Txmx/export')}",
+                        type:'POST',
+                        data:$('#form_search').serialize(),
+                        dataType:'json',
+                        success:function(data){
+                            if(data.status == 1){
+                                layer.closeAll('loading');
+                                layer.msg(data.mess, {icon: 1,time: 1000});
+                            }else if(data.status == 0){
+                                layer.closeAll('loading');
+                                layer.msg(data.mess, {icon: 2,time: 1000});
+                            }
+                        },
+                        error:function(){
+                            layer.closeAll('loading');
+                            layer.msg('操作失败，请重试', {icon: 2,time: 2000});
+                        }
+                    });
+                }
+            );
+        });
+
+        $("#review").click(function () {
+            var review = "{:lang('通过批量审核吗?')}";
+
+            layer.confirm(
+                review,
+                {
+                    skin: "layui-layer-molv",
+                    closeBtn: 0,
+                    shadeClose: true,
+                    btn: ["{:lang('确定')}", "{:lang('取消')}"] // 按钮
+                },
+                function (index) { // 这是"通过"按钮的回调
+                    layer.load(2); // 显示加载动画
+                    let selectedIds = $('input[name="id[]"]:checked').map(function() {
+                        return $(this).val();
+                    }).get();
+                    $.ajax({
+                        url: "{:url('Txmx/approveBatch')}",
+                        type: 'POST',
+                        data: {ids: selectedIds},
+                        dataType: 'json',
+                        success: function (data) {
+                            if (data.status == 1) {
+                                layer.closeAll('loading');
+                                layer.msg(data.mess, { icon: 1, time: 1000 });
+                            } else if (data.status == 0) {
+                                layer.closeAll('loading');
+                                layer.msg(data.mess, { icon: 2, time: 1000 });
+                            }
+                            window.location.reload()
+                        },
+                        error: function () {
+                            layer.closeAll('loading');
+                            layer.msg('操作失败，请重试', { icon: 2, time: 2000 });
+                        }
+                    });
+                    layer.close(index);
+                },
+
+            );
+        });
+
+
+        $("#refuseReview").click(function () {
+            var refuseReview = "{:lang('拒绝批量审核吗?')}<br><input type='text' id='refuseReviewReason' placeholder='{:lang('请输入拒绝理由')}'>";
+
+            layer.confirm(
+                refuseReview,
+                {
+                    skin: "layui-layer-molv",
+                    closeBtn: 0,
+                    shadeClose: true,
+                    btn: ["{:lang('确定')}", "{:lang('取消')}"] // 按钮
+                },
+                function (index) { // 这是"通过"按钮的回调
+                    var refuseReviewReason = $('#refuseReviewReason').val(); // 获取拒绝理由
+                    if (!refuseReviewReason) {
+                        layer.msg("{:lang('请填写拒绝理由')}", { icon: 5, time: 2000 });
+                        return;
+                    }
+
+                    layer.load(2); // 显示加载动画
+                    let selectedIds = $('input[name="id[]"]:checked').map(function() {
+                        return $(this).val();
+                    }).get();
+
+                    $.ajax({
+                        url: "{:url('Txmx/rejectBatch')}",
+                        type: 'POST',
+                        data: { ids: selectedIds, reason: refuseReviewReason }, // 发送拒绝理由
+                        dataType: 'json',
+                        success: function (data) {
+                            layer.closeAll('loading');
+                            if (data.status == 1) {
+                                layer.msg(data.mess, { icon: 1, time: 1000 });
+                            } else if (data.status == 0) {
+                                layer.msg(data.mess, { icon: 2, time: 1000 });
+                            }
+                            window.location.reload()
+                        },
+                        error: function () {
+                            layer.closeAll('loading');
+                            layer.msg('操作失败，请重试', { icon: 2, time: 2000 });
+                        }
+                    });
+
+                    layer.close(index);
+                }
+            );
+        });
+
+        $("#payment").click(function () {
+            var payment = "{:lang('批量打款吗?')}";
+
+            layer.confirm(
+                payment,
+                {
+                    skin: "layui-layer-molv",
+                    closeBtn: 0,
+                    shadeClose: true,
+                    btn: ["{:lang('确定')}", "{:lang('取消')}"] // 按钮
+                },
+                function (index) { // 这是"通过"按钮的回调
+                    layer.load(2); // 显示加载动画
+                    let selectedIds = $('input[name="id[]"]:checked').map(function() {
+                        return $(this).val();
+                    }).get();
+                    $.ajax({
+                        url: "{:url('Txmx/dakuanApproveBatch')}",
+                        type: 'POST',
+                        data: {ids: selectedIds}, // 添加一个额外的参数来标识操作
+                        dataType: 'json',
+                        success: function (data) {
+                            if (data.status == 1) {
+                                layer.closeAll('loading');
+                                layer.msg(data.mess, { icon: 1, time: 1000 });
+                            } else if (data.status == 0) {
+                                layer.closeAll('loading');
+                                layer.msg(data.mess, { icon: 2, time: 1000 });
+                            }
+                            window.location.reload()
+                        },
+                        error: function () {
+                            layer.closeAll('loading');
+                            layer.msg('操作失败，请重试', { icon: 2, time: 2000 });
+                        }
+                    });
+                    layer.close(index);
+                },
+
+            );
+        });
+
+        $("#refusePayment").click(function () {
+            var payment = "{:lang('拒绝批量打款吗?')}<br><input type='text' id='refusePaymentReason' placeholder='{:lang('请输入拒绝理由')}'>";
+
+            layer.confirm(
+                payment,
+                {
+                    skin: "layui-layer-molv",
+                    closeBtn: 0,
+                    shadeClose: true,
+                    btn: ["{:lang('确定')}", "{:lang('取消')}"] // 按钮
+                },
+                function (index) { // 这是"通过"按钮的回调
+                    var refusePaymentReason = $('#refusePaymentReason').val(); // 获取拒绝理由
+                    if (!refusePaymentReason) {
+                        layer.msg("{:lang('请填写拒绝理由')}", { icon: 5, time: 2000 });
+                        return;
+                    }
+                    layer.load(2); // 显示加载动画
+                    let selectedIds = $('input[name="id[]"]:checked').map(function() {
+                        return $(this).val();
+                    }).get();
+                    $.ajax({
+                        url: "{:url('Txmx/dakuanRejectBatch')}",
+                        type: 'POST',
+                        data: {ids: selectedIds,reason:refusePaymentReason}, // 添加一个额外的参数来标识操作
+                        dataType: 'json',
+                        success: function (data) {
+                            if (data.status == 1) {
+                                layer.closeAll('loading');
+                                layer.msg(data.mess, { icon: 1, time: 1000 });
+                            } else if (data.status == 0) {
+                                layer.closeAll('loading');
+                                layer.msg(data.mess, { icon: 2, time: 1000 });
+                            }
+                            window.location.reload()
+                        },
+                        error: function () {
+                            layer.closeAll('loading');
+                            layer.msg('操作失败，请重试', { icon: 2, time: 2000 });
+                        }
+                    });
+                    layer.close(index);
+                },
+
+            );
+        });
+    });
+
+    function tixianchecked(id,obj){
+        if(search == 0){
+            var checkedUrl = url+'/checked/tx_id/'+id+'/page/'+pnum+'/filter/'+filter;
+        }else{
+            var checkedUrl = url+'/checked/tx_id/'+id+'/page/'+pnum+'/s/'+search+'/filter/'+filter;
+        }
+        layer.open({
+            type : 2,
+            title : "{:lang('审核')}",
+            shadeClose : true,
+            shade : 0.5,
+            area : ['1000px','650px'],
+            content : checkedUrl
+        });
+    }
+
+    function dakuan(id,obj){
+        if(search == 0){
+            var dakuanUrl = url+'/dakuan/tx_id/'+id+'/page/'+pnum+'/filter/'+filter;
+        }else{
+            var dakuanUrl = url+'/dakuan/tx_id/'+id+'/page/'+pnum+'/s/'+search+'/filter/'+filter;
+        }
+        layer.open({
+            type : 2,
+            title : '确认打款',
+            shadeClose : true,
+            shade : 0.5,
+            area : ['1000px','650px'],
+            content : dakuanUrl
+        });
+    }
+
+    function tixianinfo(id,obj){
+        var infoUrl = url+'/info/tx_id/'+id;
+        layer.open({
+            type : 2,
+            title : '{:lang("提现详细")}',
+            shadeClose : true,
+            shade : 0.5,
+            area : ['1000px','650px'],
+            content : infoUrl
+        });
+    }
+
+</script>
+
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+</body></html>

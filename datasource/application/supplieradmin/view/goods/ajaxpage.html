@@ -1,0 +1,127 @@
+
+<script>
+	var pnum = {$pnum|htmlspecialchars};
+	{if condition="(isset($filter)) AND ($filter)"}
+	var filter = {$filter|htmlspecialchars};
+	{/if}
+	{if condition="!isset($search) && !isset($cate_id)"}
+	var search = 0;
+	var cate_id = 0;
+	var goUrl = "/{$Request.module}/goods/lst/filter/"+filter+".html?page="+pnum;
+	{elseif condition="isset($search) && $search" /}
+	var search = {$search|htmlspecialchars};
+	var cate_id = 0;
+	var goUrl = "/{$Request.module}/goods/search.html?page="+pnum;
+	{elseif condition="isset($cate_id) && $cate_id" /}
+	var cate_id = {$cate_id|htmlspecialchars};
+	var search = 0;
+	var goUrl = "/{$Request.module}/goods/catelist/cate_id/"+cate_id+"/filter/"+filter+".html?page="+pnum;
+	{/if}
+
+    $(function(){
+        $("#checkAll").click(function () {
+            $("input[class='text_id']:checkbox").prop("checked", this.checked);
+        });
+    });
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.execute();//进行翻译-->
+<!--</script>-->
+                        <table class="table table-hover table-bordered">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox" id="checkAll"/></th>
+                                    <th>ID</th>
+                                    <th>商品标题</th>
+                                    <th>缩略图</th>
+                                    <th>所属分类</th>
+                                    <th>成本价格</th>
+                                    <th>最低销售价格</th>
+                                    <th>最高销售价格</th>
+                                    <th>上架数量</th>
+                                    <th>可用库存数</th>
+                                    <th>囤货数</th>
+                                    {if condition="isplugin('supplier')"}
+                                    <th>商品来源(供货商)</th>
+                                    <th>状态(供货商)</th>
+                                    {/if}
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {if condition="$list->isEmpty() == false"}
+                                {foreach name="list" item="v"}
+                                <tr>
+                                    <td><input type="checkbox" id="goods_id" class="text_id" name="id[]" value="{$v.id|htmlspecialchars}" /></td>
+                                    <td>{$v.id|htmlspecialchars}</td>
+                                    <td>
+                                            {if($v.integral_cate == 1)}
+                                            <div class="integral-box">
+                                                积分商品：积分抵扣金额
+                                            </div>
+                                            {elseif($v.integral_cate == 2)/}
+                                            <div class="integral-box">
+                                                积分商品：积分+商品金额
+                                            </div>
+                                            {elseif($v.integral_cate == 3)/}
+                                            <div class="integral-box">
+                                                积分商品：积分换购
+                                            </div>
+                                            {/if}
+                                        </div>
+                                        {:truncateString($v.goods_name, 30)}
+                                    </td>
+                                    <td>
+                                        <img src="{$v.thumb_url|htmlspecialchars}" width="80px" height="80px"/>
+                                    </td>
+                                    <td>{$v.cate_name|htmlspecialchars}</td>
+                                    <td>{:display_currency_html($v.cost_price)}</td>
+                                    <td>{:display_currency_html($v.min_price)}</td>
+                                    <td>{:display_currency_html($v.max_price)}</td>
+                                    <td>{$v.shelf_count|htmlspecialchars}</td>
+                                    <td>
+                                        {foreach name="v.sku" item="item"}
+                                        {if condition="$item.stock == 0"}
+                                        <div style="color: red">{$item.title|htmlspecialchars}: {$item.stock|htmlspecialchars}</div>
+                                        {else}
+                                        <div>{$item.title|htmlspecialchars}: {$item.stock|htmlspecialchars}</div>
+                                        {/if}
+                                        {/foreach}
+                                    </td>
+                                    <td>{$v.shop_stock|htmlspecialchars}</td>
+                                    {if condition="isplugin('supplier')"}
+                                    <td>{$v.supplier_name|htmlspecialchars}</td>
+                                    <td>
+                                        {if condition="$v['supplier_check'] eq 1"}
+                                        <span style="color:green">正常</span>
+                                        {elseif condition="$v['supplier_check'] eq 0" /}
+                                        <span style="color:blue">待审核</span>
+                                        {elseif condition="$v['supplier_check'] eq -1" /}
+                                        <span style="color:red">审核不通过</span>
+                                        {/if}
+                                    </td>
+                                    {/if}
+                                    <td>
+                                        {if condition="isplugin('supplier')"}
+                                        {if condition="$v['supplier_check'] eq 0 and $v['supplier_id'] neq 0"}
+                                        <button type="button" class="btn btn-primary btn-xs" onclick="checkSupplierGoods({$v.id|htmlspecialchars},this);"><i class="fa fa-lock"></i>&nbsp;审核商品</button>
+                                        {/if}
+                                        {/if}
+                                        <button type="button" class="btn btn-primary btn-xs" onclick="editgoods({$v.id|htmlspecialchars},this);"><i class="fa fa-pencil"></i>&nbsp;编辑</button>
+                                        <button type="button" class="btn btn-danger btn-xs" onclick="recycle({$v.id|htmlspecialchars},this);"><i class="fa fa-close"></i>&nbsp;删除</button>
+                                        {if condition="$v['discount'] != null"}
+                                        <button type="button" style="background-color: orange;" class="btn btn-danger btn-xs" onclick="stockDetail({$v.id|htmlspecialchars}, '{$v.discount|htmlspecialchars}');">查看囤货设置</button>
+                                        {/if}
+                                    </td>
+                                </tr>
+                                {/foreach}
+                                {else/}
+                                <tr><td colspan="9" style="text-align:center; font-size:14px;">没有找到相关数据</td></tr>
+                                {/if}
+                            </tbody>
+                        </table>
+                        <div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

@@ -1,0 +1,54 @@
+<script>
+	var pnum = {$pnum|htmlspecialchars};
+    var search = 0;
+    $(function(){
+        $("#checkAll").click(function () {
+            $("input[class='text_id']:checkbox").prop("checked", this.checked);
+        });
+    });
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+<table class="table table-hover table-bordered">
+    <thead>
+        <tr>
+            <th style="width:3%"><input type="checkbox" id="checkAll"/></th>
+            <th style="width:5%">{:lang('商品ID')}</th>
+            <th style="width:30%">Tiêu đề sản phẩm</th>
+            <th style="width:5%">Hình thu nhỏ</th>
+            <th style="width:15%">{:lang('店铺名')}</th>
+            <th style="width:5%">{:lang('店铺状态')}</th>
+            <th style="width:5%">{:lang('排序')}</th>
+            <th style="width:5%">{:lang('操作')}</th>
+        </tr>
+    </thead>
+    <tbody>
+    {if condition="$list->isEmpty() == false"}
+    {foreach name="list" item="v"}
+        <tr>
+            <td><input type="checkbox" id="goods_id" class="text_id" name="id[]" value="{$v.id|htmlspecialchars}" /></td>
+            <td>{$v.goods_id|htmlspecialchars}</td>
+            <td>{$v.goods_name|htmlspecialchars}</td>
+            <td><img src="{$v.thumb_url|htmlspecialchars}" width="80px" height="80px"/></td>
+            <td>{$v.shop_name|htmlspecialchars}</td>
+            <td>
+                {if $v.shop_open_status==1}<span class="label label-success">{:lang('正常')}</span>{/if}
+                {if $v.shop_open_status==0}<span class="label label-danger">{:lang('关闭')}</span>{/if}
+            </td>
+            <td><input name="{$v.id|htmlspecialchars}" type="text" value="{$v.rec_sort|htmlspecialchars}" class="sort" size="1"></td>
+            <td>
+                <button type="button" class="btn btn-danger btn-xs" onclick="quantityRemove(2,{$v.id|htmlspecialchars});"><i class="fa fa-close"></i>移除</button>
+            </td>
+        </tr>
+    {/foreach}
+    {else/}
+    <tr><td colspan="8" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+    {/if}
+    </tbody>
+</table>
+<div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

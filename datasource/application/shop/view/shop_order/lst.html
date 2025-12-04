@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/double-date.css" rel="stylesheet">
+    <!-- 引入 layui.css -->
+    <link href="//unpkg.com/layui@2.9.17/dist/css/layui.css" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/double-date-us.js"></script>
+</head>
+
+<script>
+    //删除url
+    var deleteUrl = "{:url('shop_order/delete')}";
+    var url = "/{$Request.module}/shop_order";
+</script>
+
+<style>
+    .fx-c-fs {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    .btn-groups {
+        width: 1300px;
+        display: flex;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+    .qiehuan {
+        min-width: 120px;
+        border-radius: 5px;
+        background-color: #F5F5F5;
+        color: #3A4651;
+        font-size: 13px;
+        padding: 4px 0;
+        margin-top: 15px;
+        margin-right: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .checked {
+        background-color: #9747FF;
+        color: #ffffff;
+    }
+</style>
+
+<body class="gray-bg">
+    <div class="wrapper wrapper-content" id="server">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>{:lang('订单列表')}</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <div class="row">
+                            <div class="col-sm-5 m-b-xs">
+                                <div class="btn-groups">
+                                    <a href="{:url('shop_order/lst',array('filter'=>10))}">
+                                        <div class="qiehuan{if $filter == 10} checked{/if}">{:lang('全部')}</div>
+                                    </a>
+                                    <a href="{:url('shop_order/lst',array('filter'=>1))}">
+                                        <div class="qiehuan{if $filter == 1} checked{/if}">{:lang('待支付')}</div>
+                                    </a>
+                                    <a href="{:url('shop_order/lst',array('filter'=>2))}">
+                                        <div class="qiehuan{if $filter == 2} checked{/if}">{:lang('待发货')}</div>
+                                    </a>
+                                    <a href="{:url('shop_order/lst',array('filter'=>3))}">
+                                        <div class="qiehuan{if $filter == 3} checked{/if}">{:lang('已发货')}</div>
+                                    </a>
+                                    <a href="{:url('shop_order/lst',array('filter'=>4))}">
+                                        <div class="qiehuan{if $filter == 4} checked{/if}">{:lang('已完成')}</div>
+                                    </a>
+                                    <a href="{:url('shop_order/lst',array('filter'=>5))}">
+                                        <div class="qiehuan{if $filter == 5} checked{/if}">{:lang('已取消')}</div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form action="{:url('shop_order/export')}" method="post" id="exportFile">
+                            <input type="hidden" name="filter" value="{$filter|htmlspecialchars}">
+                            <div class="row" style="margin-top:15px;">
+                                <div class="col-sm-5 m-b-xs">
+                                    <button type="button" onclick="openExportModal()"
+                                        class="btn btn-sm btn-primary m-l">{:lang('批量发货')}</button>&nbsp;&nbsp;
+                                    <button type="button" class="btn btn-sm btn-primary"
+                                        onclick="downLoadTemp();">{:lang('下载导入模板')}</button>
+                                    <button type="button" class="btn btn-sm btn-primary"
+                                        onclick="exportFile()">{:lang('导出')}</button>
+                                </div>
+
+                                <form action="{:url('shop_order/lst')}" method="post" id="form_search">
+                                    <div class="col-sm-2" style="float:right;width: 25%;">
+                                        <div class="input-group">
+                                            <input type="text" name="keyword" placeholder="{:lang('请输入订单号')}"
+                                                value="{$Request.param.keyword|htmlspecialchars}" class="input-sm form-control" />
+                                            <span class="input-group-btn"><a type="button" onclick="searchSubmit()"
+                                                    class="btn btn-sm btn-primary">{:lang('搜索')}</a></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="date fr" id="to"
+                                        style="float:right; font-size:15px; margin-right:10px;">
+                                        <input type="text" id="end_time" name="end" readonly="readonly"
+                                            placeholder="{:lang('结束时间')}" value="{$Request.param.end|htmlspecialchars}"
+                                            class="date-check">
+                                    </div>
+
+                                    <div class="date date1" id="from"
+                                        style="float:right; font-size:15px; margin-right:10px;">
+                                        <input type="text" id="start_time" name="start" readonly="readonly"
+                                            placeholder="{:lang('开始时间')}" value="{$Request.param.start|htmlspecialchars}"
+                                            class="date-check">
+                                    </div>
+                                </form>
+                            </div>
+                        </form>
+                        <div id="ajaxpagetest">
+                            {include file="shop_order/ajaxpage" /}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="uploadLayer" style="display: none;">
+        <div class="layui-upload-drag" style="display: block;" id="ID-upload-demo-drag" lay-options="{accept: 'file'}">
+            <i class="layui-icon layui-icon-upload"></i>
+            <div>{:lang('点击上传，或将文件拖拽到此处')}</div>
+            <!-- <div class="layui-hide" id="ID-upload-demo-preview">
+            <hr> <img src="" alt="上传成功后渲染" style="max-width: 100%">
+        </div> -->
+        </div>
+    </div>
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/layui-v2.9.16/layui.js"></script>
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/admin_vnm.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+    <script>
+        function getinfo(id, obj) {
+            var infoUrl = url + '/info/order_id/' + id;
+            location.href = infoUrl;
+        }
+
+        //自营发货
+        function self_send(id) {
+            var send_url = "/{$Request.module}/shop_order/self_send/id/" + id;
+            layer.open({
+                type: 2,
+                title: '',
+                shadeClose: true,
+                shade: 0.3,
+                area: ['70%', '80%'],
+                content: send_url,
+            });
+        }
+
+        //修改运单号
+        function edit_send(id) {
+            var edit_send_url = "/{$Request.module}/shop_order/edit_send/id/" + id;
+            layer.open({
+                type: 2,
+                title: '',
+                shadeClose: true,
+                shade: 0.3,
+                area: ['70%', '80%'],
+                content: edit_send_url,
+            });
+        }
+
+
+
+        function getExpressList(id) {
+            var url = "/{$Request.module}/order/express_list/id/" + id;
+            layer.open({
+                type: 2,
+                shadeClose: true,
+                shade: 0.3,
+                area: ['70%', '80%'],
+                content: url,
+                title: "{:lang('物流信息')}",
+            });
+        }
+
+        function openExportModal() {
+            layer.open({
+                type: 1,
+                title: '{:lang("上传文件")}',
+                content: $('#uploadLayer'),
+                area: ['500px', '200px'],
+                offset: 'auto'
+            });
+        }
+
+        layui.use(function () {
+            let upload = layui.upload;
+            let $ = layui.$;
+            // 渲染
+            upload.render({
+                elem: '#ID-upload-demo-drag',
+                url: 'https://seller.muamau.com/shop/shop_order/exportAndSelfSend',
+                done: function (res) {
+                    if (res.status != 200) {
+                        layer.msg(res.mess);
+                        return false;
+                    }
+                    layer.msg("{:lang('上传成功')}");
+                    window.location.reload()
+                }
+            });
+        });
+
+        function downLoadTemp() {
+            window.open("/shop/shop_order/downloadExcelTemplate", "_blank");
+        }
+
+        function searchSubmit() {
+            const formData = $('#exportFile').serialize();
+            let url = "{:url('shop_order/lst')}"
+
+            // 创建一个新的 form 元素
+            let form = document.createElement('form');
+            form.method = 'POST';
+            form.action = url;
+
+            // 处理序列化后的数据 (key=value&key2=value2)
+            formData.split('&').forEach(item => {
+                const [key, value] = item.split('=');
+
+                // 创建隐藏的 input 元素来存储数据
+                let input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = decodeURIComponent(key); // 参数名
+                input.value = decodeURIComponent(value); // 参数值
+                form.appendChild(input); // 添加到 form 中
+            });
+
+            // 将 form 添加到 body 中并提交
+            document.body.appendChild(form);
+            form.submit();
+
+            // 提交后可以移除该 form，防止污染 DOM
+            document.body.removeChild(form);
+        }
+
+        function exportFile() {
+            var daochu = "{:lang('确定导出吗?')}";
+            let start_time = $("#start_time").val();
+            let end_time = $("#end_time").val();
+
+            if (start_time == '' || end_time == '') {
+                layer.msg("{:lang('请选择时间')}");
+                return false;
+            }
+            if (start_time > end_time) {
+                layer.msg("{:lang('开始时间不能大于结束时间')}");
+                return false;
+            }
+            //判断时间不能为空，时间相差不能超过30天
+            let time_diff = (new Date(end_time).getTime() - new Date(start_time).getTime()) / (1000 * 60 * 60 * 24);
+            if (time_diff > 30) {
+                layer.msg("{:lang('时间间隔不能超过30天')}");
+                return false;
+            }
+
+            layer.confirm(
+                daochu,
+                {
+                    skin: "layui-layer-molv",
+                    closeBtn: 0,
+                    shadeClose: true,
+                    btn: ["{:lang('确定')}", "{:lang('取消')}"], //按钮
+                },
+                function (index) {
+                    layer.load(2); // 显示加载动画
+
+                    // 模拟异步操作（例如导出数据）
+                    setTimeout(function () {
+                        layer.closeAll("loading"); // 关闭加载动画
+                        layer.close(index); // 关闭确认对话框
+                    }, 500); // 假设导出操作需要2秒
+                    $("#exportFile").submit()
+                }
+            );
+        }
+    </script>
+
+    <!-- 引入多语言切换的js -->
+    <!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+    <!--<script>-->
+    <!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+    <!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+    <!--    translate.selectLanguageTag.show = false;-->
+    <!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+    <!--    translate.language.setLocal('chinese_simplified');-->
+    <!--    // translate.changeLanguage('vietnamese');-->
+    <!--    translate.language.setDefaultTo('vietnamese');-->
+    <!--    //translate.execute();//进行翻译-->
+    <!--</script>-->
+</body>
+
+</html>

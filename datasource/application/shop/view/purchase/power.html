@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/double-date.css" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/double-date-us.js"></script>
+</head>
+
+<script>
+    var url = "/{$Request.module}/shop_txmx";
+</script>
+
+<body class="gray-bg">
+<div class="wrapper wrapper-content" id="server">
+    <style>
+        .qiehuan {
+            width: 120px;
+            height: 40px;
+            line-height: 40px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            background-color: #F5F5F6;
+            float: left;
+            margin-right: 10px;
+            text-align: center;
+            cursor: pointer;
+        }
+    </style>
+</div>
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/admin_vnm.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+
+<script>
+    oneKeyGoods()
+
+    function oneKeyGoods() {
+        layer.confirm('{:lang("同意将跨境电商直播平台的以下信息授权给采购平台")}', {
+            title: '{:lang("确认授权")}',
+            skin: 'layui-layer-molv',
+            closeBtn: 0,
+            shadeClose: true,
+            btn: ['{:lang("确定")}', '{:lang("取消")}'] //按钮
+        }, function () {
+            layer.load(2);
+            $.ajax({
+                url: "{:url('purchase/power')}",
+                type: 'POST',
+                data: {},
+                dataType: 'json',
+                success: function (data) {
+                    if (data.status == 1) {
+                        layer.closeAll('loading');
+                        layer.msg(data.mess, {icon: 1, time: 1000}, function () {
+                            location.reload();
+                        });
+                    } else {
+                        layer.closeAll('loading');
+                        layer.msg(data.mess, {icon: 2, time: 2000});
+                    }
+                },
+                error: function () {
+                    layer.closeAll('loading');
+                    layer.msg('{:lang("操作失败或您没有权限，请重试")}', {icon: 2, time: 2000});
+                }
+            });
+        });
+    }
+</script>
+
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+</body>
+</html>

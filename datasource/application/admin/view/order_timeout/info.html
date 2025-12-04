@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="__PUBLIC__/uploadify/uploadify.css"/>
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script type="text/javascript" src="__PUBLIC__/admin/js/jquery.cityselect.js?1"></script>
+</head>
+
+<script>
+var url = "{:url('order_timeout/info')}";
+var infoUrl = "{:url('order_timeout/info')}";
+</script>
+
+<body class="gray-bg">
+<style>
+input.error{
+	border:1px solid red;
+}
+span.error{
+	padding-top:10px;
+	color: #f00;
+	font-size:12px;
+}
+</style>
+    <div class="wrapper wrapper-content">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>订单超时信息配置</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <form method="post" enctype="multipart/form-data" class="form-horizontal" id="form">
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">普通订单待支付关闭时间(小时)</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="normal_out_order" value="{$order_timeouts.normal_out_order|htmlspecialchars}" class="form-control">
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">商家最晚发货时间(小时)</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="shop_send_timeout" value="{$order_timeouts.shop_send_timeout|htmlspecialchars}" class="form-control">
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">订单自动确认收货时间(天)</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="order_confirm" value="{$order_timeouts.order_confirm|htmlspecialchars}" class="form-control">
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">售后订单商家处理时间(小时)</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="after_sale" value="{$order_timeouts.after_sale|htmlspecialchars}" class="form-control">
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+<!--                            <div class="form-group">-->
+<!--                                <label class="col-sm-2 control-label">售后订单商家退款过期时间(天)</label>-->
+<!--                                <div class="col-sm-6">-->
+<!--                                    <input type="text" name="shoptui_timeout" value="{$order_timeouts.shoptui_timeout|htmlspecialchars}" class="form-control">-->
+<!--                                </div>-->
+<!--                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>-->
+<!--                            </div>-->
+<!--                            <div class="hr-line-dashed"></div>-->
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">订单完成结算时间(天)</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="order_finish_time" value="{$order_timeouts.order_finish_time|htmlspecialchars}" class="form-control">
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">采购订单平台最晚发货时间(小时)</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="purchase_send_timeout" value="{$order_timeouts.purchase_send_timeout|htmlspecialchars}" class="form-control">
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">退货售后订单用户最晚寄回时间(天)</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="send_back_time" value="{$order_timeouts.send_back_time|htmlspecialchars}" class="form-control">
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">订单发货超时商家罚款比例</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="send_timeout" value="{$order_timeouts.send_timeout|htmlspecialchars}" class="form-control">
+                                    <label style="margin-top: 10px;color: #7C8994;font-size: 12px">百分比，填1则为1%</label>
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">订单发货超时商家罚款最大值</label>
+                                <div class="col-sm-6">
+                                    <div class='input-group'>
+                                        <div class="input-group-addon">₫</div>
+                                        <input type="text" name="send_timeout_max"
+                                               value="{$order_timeouts.send_timeout_max|htmlspecialchars}" class="form-control">
+                                    </div>
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">订单发货超时商家罚款最小值</label>
+                                <div class="col-sm-6">
+                                    <div class='input-group'>
+                                        <div class="input-group-addon">₫</div>
+                                        <input type="text" name="send_timeout_min"
+                                               value="{$order_timeouts.send_timeout_min|htmlspecialchars}" class="form-control">
+                                    </div>
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                           {if condition="!empty($order_timeouts['id'])"}
+                           <input type="hidden" name="id" value="{$order_timeouts.id|htmlspecialchars}">
+                           {/if}
+
+                            <div class="form-group">
+                                <div class="col-sm-4 col-sm-offset-2">
+                                    <button class="btn btn-primary" type="submit" id="doSubmit" style="margin-right:100px;">{:lang('保存')}</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <!-- 自定义js -->
+    <script type="text/javascript" src="__PUBLIC__/uploadify/jquery.uploadify.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+	<script>
+    	$(function(){
+    	    var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+        	$('#form').validate({
+	        	errorElement : 'span',
+	        	debug: true,//只验证不Nộp表单
+	        	//layer ajaxNộp表单
+	            submitHandler:function(){
+	               // 序列化 表单数据 后Nộp ，太简洁了
+	            	post(infoUrl,'POST',$('#form').serialize(),1);
+	                return false;
+	            },//这是关键的语句，配置这个参数后表单不会自动Nộp，验证通过之后会去调用的方法
+
+	        	rules:{
+	        		normal_out_order:{required:true,min:0},
+                    shop_send_timeout:{required:true,min:1},
+                    order_confirm:{required:true,min:1},
+                    after_sale:{required:true,min:1},
+                    order_finish_time:{required:true,min:1},
+                    purchase_send_timeout:{required:true,min:1},
+                    send_back_time:{required:true,min:1},
+	        	},
+
+	        	messages:{
+                    normal_out_order:{required:icon+'必填',min:'必须大于0'},
+                    shop_send_timeout:{required:icon+'必填',min:'必须大于0'},
+                    order_confirm:{required:icon+'必填',min:'必须大于0'},
+                    after_sale:{required:icon+'必填',min:'必须大于0'},
+                    order_finish_time:{required:icon+'必填',min:'必须大于0'},
+                    purchase_send_timeout:{required:icon+'必填',min:'必须大于0'},
+                    send_back_time:{required:icon+'必填',min:'必须大于0'},
+	        	}
+        	});
+      });
+
+	  function cl(){
+	     location.href = url;
+	  }
+    </script>
+
+
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

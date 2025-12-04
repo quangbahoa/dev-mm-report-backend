@@ -1,0 +1,41 @@
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+
+<table class="table table-hover table-bordered">
+    <thead>
+        <tr>
+            <th style="width:10%">{:lang('会员ID')}</th>
+            <th style="width:10%">{:lang('昵称')}</th>
+            <th style="width:10%">{:lang('联系人')}</th>
+            <th style="width:10%">{:lang('联系手机号')}</th>
+            <th style="width:10%">{:lang('国家')}</th>
+            <th style="width:10%">{:lang('省份')}</th>
+            <th style="width:30%">{:lang('详细地址')}</th>
+            <th style="width:10%">{:lang('添加时间')}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {if condition="$list->isEmpty() == false"}
+        {foreach name="list" item="v"}
+        <tr>
+            <td>{$v.user_id|htmlspecialchars}</td>
+            <td>{$v.user_name|htmlspecialchars}</td>
+            <td>{$v.contacts|htmlspecialchars}</td>
+            <td>{$v.phone|htmlspecialchars}</td>
+            <td>{$v.country|htmlspecialchars}</td>
+            <td>{$v.province|htmlspecialchars}</td>
+            <td>{$v.address|htmlspecialchars}</td>
+            <td>{:date('Y-m-d H:i:s', $v.addtime)}</td>
+        </tr>
+        {/foreach}
+        {else/}
+        <tr><td colspan="8" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+        {/if}						
+    </tbody>
+</table>
+<div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

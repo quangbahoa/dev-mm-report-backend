@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico"> 
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/double-date.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="__PUBLIC__/uploadify/uploadify.css"/>
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/double-date.js"></script>
+    <script type="text/javascript" charset="utf-8" src="__PUBLIC__/ueditor/ueditor.config.js"></script>
+    <script type="text/javascript" charset="utf-8" src="__PUBLIC__/ueditor/ueditor.all.js"> </script>
+    <script type="text/javascript" charset="utf-8" src="__PUBLIC__/ueditor/lang/zh-cn/zh-cn.js"></script>
+</head>
+
+<script>
+var filter = {$filter|htmlspecialchars};
+var pnum = {$pnum|htmlspecialchars};
+
+{if condition="(!isset($search)) OR (!$search)"}
+var url = "/{$Request.module}/manage_cate/lst/filter/"+filter+".html?page="+pnum;
+{else/}
+var url = "/{$Request.module}/manage_cate/search.html?page="+pnum;
+{/if}
+
+var checkedUrl = "{:url('manage_cate/checked')}";
+</script>
+
+<body class="gray-bg">
+<style>
+input.error{
+	border:1px solid red;
+}
+span.error{
+	padding-top:10px;
+	color: #f00;
+	font-size:12px;
+}
+</style>
+
+    <div class="wrapper wrapper-content">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>{:lang('审核商家经营类目')}</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('状态')}: </label>
+                                <div class="col-sm-6">
+                                    <div style="font-size:14px; width:500px; height:35px; line-height:35px;">
+                                    {switch name="manages.checked"}
+                                    {case value="0"}
+                                    <span style="color:#1c84c6;">{:lang('待审核')}</span>
+                                    {/case}
+                                    {case value="1"}
+                                    <span style="color:#1992FC;">{:lang('已通过')}</span>
+                                    {/case}
+                                    {case value="2"}
+                                    <span style="color:#ed5565;">{:lang('已拒绝')}</span>
+                                    {/case}                                                                        
+                                    {/switch}
+                                    </div>
+                                </div>     
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                        
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('申请类目')}: </label>
+                                <div class="col-sm-6">
+                                    <div style="font-size:14px; width:500px; height:35px; line-height:35px;">{$manages.cate_name|htmlspecialchars}</div>
+                                </div>     
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                                                    
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">Người bán：</label>
+                                <div class="col-sm-6">
+                                    <div style="font-size:14px; width:500px; height:35px; line-height:35px;">{$manages.shop_name|htmlspecialchars}</div>
+                                </div>     
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('申请时间')}: </label>
+                                <div class="col-sm-6">
+                                    <div style="font-size:14px; width:500px; height:35px; line-height:35px;">{:date('Y-m-d H:i:s',$manages['apply_time'])}</div>
+                                </div>     
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            
+                            {if condition="$manages['checked_time']"}
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('申请时间')}: </label>
+                                <div class="col-sm-6">
+                                    <div style="font-size:14px; width:500px; height:35px; line-height:35px;">{:date('Y-m-d H:i:s',$manages['checked_time'])}</div>
+                                </div>     
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            {/if}
+                            {if condition="$manages['refuse']"}
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('拒绝原因')}: </label>
+                                <div class="col-sm-6">
+                                    <div style="font-size:14px; width:500px; height:35px; line-height:35px;">{$manages['refuse']|htmlspecialchars}</div>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            {/if}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <!-- 自定义js -->
+    <script type="text/javascript" src="__PUBLIC__/uploadify/jquery.uploadify.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>	
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

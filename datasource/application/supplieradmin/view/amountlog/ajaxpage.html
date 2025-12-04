@@ -1,0 +1,39 @@
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); // 设置使用v2.x版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.execute(); // 进行翻译-->
+<!--</script>-->
+
+<table class="table table-hover table-bordered">
+    <thead>
+    <tr>
+        <th style="width:25%">用户昵称</th>
+        <th style="width:25%">邮箱</th>
+        <th style="width:25%">金额</th>
+        <th style="width:25%">来源</th>
+        <th style="width:25%">创建时间</th>
+    </tr>
+    </thead>
+    <tbody>
+    {if condition="$list->isEmpty() == false"}
+    {foreach name="list" item="v"}
+    <tr>
+        <td>{$v.user_name|htmlspecialchars}</td>
+        <td>{$v.email|htmlspecialchars}</td>
+        <td>{:display_currency_html($v.amount)}</td>
+        <td>{$v.source|htmlspecialchars}</td>
+        <td>{$v.created_at|htmlspecialchars}</td>
+    </tr>
+    {/foreach}
+    {else/}
+    <tr>
+        <td colspan="4" style="text-align:center; font-size:14px;">没有找到相关数据</td>
+    </tr>
+    {/if}
+    </tbody>
+</table>
+<div class="row">
+    <div class="pagination" style="float:right; margin-right:20px;">{$page}</div>
+</div>

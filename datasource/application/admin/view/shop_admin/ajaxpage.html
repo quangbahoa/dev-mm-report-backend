@@ -1,0 +1,76 @@
+<script>
+	var pnum = {$pnum|htmlspecialchars};
+	{if condition="(!isset($search)) AND (!isset($shop_id))"}
+	var search = 0;
+	var shop_id = 0;
+	var goUrl = "/{$Request.module}/shop_admin/lst.html?page="+pnum;
+	{elseif condition="(isset($search)) AND ($search)"/}
+	var search = {$search|htmlspecialchars};
+	var shop_id = 0;
+	var goUrl = "/{$Request.module}/shop_admin/search.html?page="+pnum;
+	{elseif condition="(isset($shop_id)) AND ($shop_id)"/}
+	var shop_id = {$shop_id|htmlspecialchars};
+	var search = 0;
+	var goUrl = "/{$Request.module}/shop_admin/shoplist/shop_id/"+shop_id+".html?page="+pnum;
+	{/if}
+	$(function(){
+		$("#checkAll").click(function () {
+	        $("input[class='text_id']:checkbox").prop("checked", this.checked);
+	    });
+	});
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+                        <table class="table table-hover table-bordered">
+                            <thead>
+                                <tr>
+                                    <th style="width:15%">{:lang('登录账号')}</th>
+                                    <th style="width:20%">{:lang('店铺名称')}</th>
+                                    <th style="width:15%">{:lang('注册时间')}</th>
+                                    <th style="width:15%">{:lang('登录IP')}</th>
+                                    <th style="width:15%">{:lang('登录时间')}</th>
+                                    <th style="width:10%">{:lang('正常/关闭')}</th>
+                                    <th style="width:10%">{:lang('操作')}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {if condition="$list->isEmpty() == false"}
+							{foreach name="list" item="v"}
+                                <tr>
+                                    {if condition='$v.phone'}
+<!--                                    <td>{$v.phone|mix_phone|htmlspecialchars}</td>-->
+                                    <td>{$v.phone|htmlspecialchars}</td>
+                                    {else/}
+<!--                                    <td>{$v.user_name|mix_phone|htmlspecialchars}</td>-->
+                                    <td>{$v.user_name|htmlspecialchars}</td>
+                                    {/if}
+                                    <td>{$v.shop_name|htmlspecialchars}</td>
+                                    <td>{:date('Y-m-d H:i:s',$v['addtime'])}</td>
+                                    <td>{$v.login_ip|htmlspecialchars}</td>
+                                    <td>{$v['login_time']? date('Y-m-d H:i:s',$v['login_time']) : ''}</td>
+                                    <td>
+                                    {switch name="v.open_status"}
+                                    {case value="1"}
+                                    <button class="btn btn-primary btn-xs" type="button" onclick="changeTableVal({$v.id|htmlspecialchars},'open_status',this);"><i class="fa fa-check"></i></button>
+                                    {/case}
+                                    {case value="0"}
+                                    <button class="btn btn-danger btn-xs" type="button" onclick="changeTableVal({$v.id|htmlspecialchars},'open_status',this);"><i class="fa fa-times"></i></button>
+                                    {/case}
+                                    {/switch}
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn btn-primary btn-xs" onclick="edit({$v.id|htmlspecialchars},this);"><i class="fa fa-pencil"></i>&nbsp;{:lang('编辑')}</button>
+                                    </td>
+                                </tr>
+							{/foreach}
+							{else/}
+							<tr><td colspan="8" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+							{/if}
+                            </tbody>
+                        </table>
+                        <div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

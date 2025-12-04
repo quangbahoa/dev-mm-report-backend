@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico"> 
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/admin.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+    <script src="https://lf26-cdn-tos.bytecdntp.com/cdn/expire-1-M/layui/2.9.21/layui.js" type="application/javascript"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/layui/2.9.20/css/layui.css" rel="stylesheet"/>
+</head>
+
+<script>
+//删除url
+var url = "/{$Request.module}/goods";
+var recycleUrl = "{:url('goods/recycle')}";
+var batchRecycleUrl = "{:url('goods/batchRecycle')}";
+</script>
+
+<body class="gray-bg">
+<style>
+    .qiehuan{
+        width:120px; height:40px; line-height:40px; font-size:14px; font-weight:bold; color:#333; background-color:#F5F5F6; float:left; margin-right:10px; text-align:center; cursor:pointer;
+    }
+    .integral-box{
+        text-align: center;
+        color: #ff0000;
+        border: 1px solid #ff0000;
+        border-radius: 3px;
+        padding: 3px;
+        width: 180px;
+        line-height: normal;
+        margin-bottom: 3px;
+    }
+</style>
+    <div class="wrapper wrapper-content" id="server">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>{if condition="isset($cate_name) && $cate_name"}{$cate_name|htmlspecialchars}{/if}商品列表</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <div class="row" style="margin-top:10px;margin-bottom:20px;">  
+                        	<div class="col-sm-6 m-b-xs">
+                                <button type="button" class="btn btn-sm btn-primary" id="addgoods"><i class="fa fa-plus" style="color:#FFF;"></i>&nbsp;增加商品</button>
+                                <a href="{:url('goods/hslst')}" class="btn btn-sm btn-success m-l"><i class="fa fa-paste"></i>&nbsp;回收站</a>
+                                <button type="button" class="btn btn-sm btn-primary m-l" onclick="selectGoods(0);">批量修改分类</button>
+                                <button type="button" class="btn btn-sm btn-primary m-l" onclick="setBatchStock(0);">批量设置库存</button>
+                                <button type="button" class="btn btn-sm btn-primary m-l" onclick="selectGoods(1);">批量放入回收站</button>
+                                <button type="button" class="btn btn-sm btn-primary m-l" onclick="selectGoods(2);">批量设置囤货优惠</button>
+                            </div>
+                        
+                            <form action="{:url('goods/lst_new')}" method="post" id="form_search">
+                            <div class="col-sm-3" style="float:right;">
+                                <div class="input-group">
+                                    <input type="text" name="keyword" placeholder="请输入商品名称" value="{$Request.param.keyword|htmlspecialchars}" class="input-sm form-control">
+                                    <input type="text" name="id" placeholder="{:lang('请输入商品id')}" value="{$Request.param.id|htmlspecialchars}" class="input-sm form-control">
+                                    <input type="text" name="stock_min" placeholder="请输入商品最小库存" value="{$Request.param.stock_min|htmlspecialchars}" class="input-sm form-control">
+                                    <input type="text" name="stock_max" placeholder="请输入商品最大库存" value="{$Request.param.stock_max|htmlspecialchars}" class="input-sm form-control">
+                                    <span class="input-group-btn">
+                                        <button type="submit" class="btn btn-sm btn-primary" id="submit_search2">{:lang('搜索')}</button>
+                                    </span>
+                                </div>
+                            </div>
+
+                            
+                            <div style="float:right; margin-right:10px; font-size:15px;">
+                                <select style="height:30px; line-height:30px; border:1px solid #e5e6e7;" name="brand_id">
+                                    <option value="0">所有品牌</option>
+                                    {foreach name="brandres" item="v"}
+                                    <option value="{$v.id|htmlspecialchars}" {if condition="$Request.param.brand_id eq $v['id']"}selected="selected"{/if}>{$v.brand_name|htmlspecialchars}</option>
+                                    {/foreach}
+                                </select>
+                            </div> 
+                            
+                            <div style="float:right; margin-right:10px; font-size:15px;">
+                                <select style="height:30px; line-height:30px; border:1px solid #e5e6e7;" name="cate_id">
+                                    <option value="0">所有分类</option>
+                                    {foreach name="cateres" item="v"}
+                                    <option value="{$v.id|htmlspecialchars}" {if condition="$Request.param.cate_id eq $v['id']"}selected="selected"{/if}>{:str_repeat('&nbsp;&nbsp;&nbsp;&nbsp;', $v['level'])}{if condition='$v["level"] gt 0'}|{/if}{$v.html|htmlspecialchars}{$v.cate_name|htmlspecialchars}</option>
+                                    {/foreach}
+                                </select>
+                            </div>                         
+                           </form>
+                        </div>  
+                        
+                        
+                        <div id="ajaxpagetest">
+                        {include file="goods/ajaxpage" /}
+                        </div>                        
+                        
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+	<script type="text/javascript">
+    $(function(){
+        $('.i-checks').iCheck({
+            checkboxClass: 'icheckbox_square-green',
+            radioClass: 'iradio_square-green',
+        });
+        
+        $('#addgoods').click(function(){
+        	if(cate_id == 0){        		
+        		location.href=url+'/add';
+        	}else{
+        		location.href=url+'/add/cate_id/'+cate_id;
+        	}
+        }); 
+          	
+    });
+    //获取选择的值
+    function selectGoods(type){
+        var ids=[];
+        var r = document.getElementsByName("id[]");
+        for (var i = 0; i < r.length; i++) {
+            if(r[i].checked){
+                ids[i]=r[i].value;
+            }
+        }
+        if(ids == ''){
+            layer.msg("{:lang('请选择商品')}", {icon: 2,time: 1000});
+            return false;
+        }
+        if(type == 0){
+            var goodsurl="{:url('goods/setcate')}";
+            layer.open({
+                type: 2,
+                title: "{:lang('批量修改分类')}",
+                shadeClose: true,
+                shade: 0.3,
+                area: ['70%', '80%'],
+                content: goodsurl,
+                success: function (layero, index) {
+                    //找到它的子窗口的body
+                    var body = layer.getChildFrame('body', index);  //巧妙的地方在这里哦
+                    //为子窗口元素赋值
+                    body.contents().find("#ids").val(ids);
+                }
+            });
+        }else if(type == 1){
+            layer.confirm('确定放进回收站么?', {
+                skin: 'layui-layer-molv',
+                closeBtn: 0,
+                shadeClose : true,
+                btn: ["{:lang('确定')}", "{:lang('取消')}"] //按钮
+            },function(){
+                post(batchRecycleUrl,'GET',{'ids':ids},1);
+                return false;
+            });
+        }else if(type == 2){
+            // var goodsurl="{:url('goods/setstock')}";
+            layer.open({
+                type: 1,
+                title: "{:lang('批量设置囤货优惠')}",
+                shadeClose: true,
+                shade: 0.3,
+                area: ['50%', '70%'],
+                content: `<form
+                    method="post"
+                    enctype="multipart/form-data"
+                    class="form-horizontal"  style="margin: 20px 40px;"
+                    id="form"
+                  >
+                    <div class="form-group" id="entry1">
+                      <label class="col-sm-2 control-label"></label>
+                      <div class="col-sm-6" style="display: flex">
+                        <input
+                          type="text"
+                          name="number[]"
+                          class="form-control"
+                          placeholder="{:lang('囤货件数')}"
+                          style="width: 100px; margin-right: 20px"
+                        />
+                        <div class="layui-input-group">
+                          <input
+                            type="text"
+                            name="discount[]"
+                            class="layui-input form-control"
+                            placeholder="{:lang('折扣比例')}"
+                            style="width: 100px"
+                          />
+
+                          <div
+                            class="layui-input-split layui-input-suffix layui-btn layui-btn-disabled"
+                          >
+                            %
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group" id="entry2">
+                      <label class="col-sm-2 control-label"></label>
+                      <div class="col-sm-6" style="display: flex">
+                        <input
+                          type="text"
+                          name="number[]"
+                          class="form-control"
+                          placeholder="{:lang('囤货件数')}"
+                          style="width: 100px; margin-right: 20px"
+                        />
+                        <div class="layui-input-group">
+                          <input
+                            type="text"
+                            name="discount[]"
+                            class="layui-input form-control"
+                         placeholder="{:lang('折扣比例')}"
+                            style="width: 100px"
+                          />
+
+                          <div
+                            class="layui-input-split layui-input-suffix layui-btn layui-btn-disabled"
+                          >
+                            %
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          style="margin-left: 20px"
+                          class="btn btn-danger remove-entry"
+                        >
+                          {:lang('删除')}
+                        </button>
+                      </div>
+                    </div>
+                    <div class="form-group" id="entry3">
+                      <label class="col-sm-2 control-label"></label>
+                      <div class="col-sm-6" style="display: flex">
+                        <input
+                          type="text"
+                          name="number[]"
+                          class="form-control"
+                          placeholder="{:lang('囤货件数')}"
+                          style="width: 100px; margin-right: 20px"
+                        />
+                        <div class="layui-input-group">
+                          <input
+                            type="text"
+                            name="discount[]"
+                            class="layui-input form-control"
+                            placeholder="{:lang('折扣比例')}"
+                            style="width: 100px"
+                          />
+
+                          <div
+                            class="layui-input-split layui-input-suffix layui-btn layui-btn-disabled"
+                          >
+                            %
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          style="margin-left: 20px"
+                          class="btn btn-danger remove-entry"
+                        >
+                          {:lang('删除')}
+                        </button>
+                      </div>
+                    </div>
+                    <!-- Add button -->
+                    <div class="form-group">
+                      <div class="col-sm-6 col-sm-offset-2">
+                        <button type="button" class="btn btn-primary add-entry">
+                          {:lang('增加')}
+                        </button>
+                      </div>
+                    </div>
+                    <!-- 模板元素，用于克隆生成新的行 -->
+                    <div id="entry-template" style="display: none">
+                      <div class="form-group">
+                        <label class="col-sm-2 control-label"></label>
+                        <div class="col-sm-6" style="display: flex">
+                          <input
+                            type="text"
+                            name="number[]"
+                            class="form-control"
+                            placeholder="{:lang('囤货件数')}"
+                            style="width: 100px; margin-right: 20px"
+                          />
+                          <div class="layui-input-group">
+                            <input
+                              type="text"
+                              name="discount[]"
+                              class="layui-input form-control"
+                              placeholder="{:lang('折扣比例')}"
+                              style="width: 100px"
+                            />
+
+                            <div
+                              class="layui-input-split layui-input-suffix layui-btn layui-btn-disabled"
+                            >
+                              %
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            style="margin-left: 20px"
+                            class="btn btn-danger remove-entry"
+                          >
+                           {:lang('删除')}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label class="col-sm-2 control-label">{:lang('回收比例')}: </label>
+                      <div class="layui-input-group">
+                        <input
+                          type="text"
+                          name="recyclingRate"
+                          class="layui-input form-control"
+                          placeholder="{:lang('请输入百分比')}"
+                          style="width: 200px"
+                        />
+
+                        <div
+                          class="layui-input-split layui-input-suffix layui-btn layui-btn-disabled"
+                        >
+                          %
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <div class="col-sm-4 col-sm-offset-2">
+                        <button
+                          class="btn btn-primary demo-submit"
+                          type="button"
+                        >
+                          {:lang('保存内容')}
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+          `,
+                success: function () {
+                    $(document).ready(function () {
+                        // 添加按钮事件
+                        $(document).on("click", ".add-entry", function () {
+                            // 克隆模板元素
+                            var newEntry = $("#entry-template")
+                                .clone()
+                                .removeAttr("id")
+                                .css("display", "block");
+
+                            // 插入到表单中 "增加" 按钮之前
+                            $(this).closest(".form-group").before(newEntry);
+                        });
+
+                        // 删除按钮事件
+                        $(document).on("click", ".remove-entry", function () {
+                            // 删除当前行
+                            $(this).closest(".form-group").remove();
+                        });
+                        // 提交按钮事件
+                        $(document).on("click", ".demo-submit", function () {
+                            var formData = $(":input").serialize();
+                            // 使用 URLSearchParams 解析
+                            const params = new URLSearchParams(formData);
+
+                            // 获取 id[] 数组
+                            const ids = params.getAll("id[]");
+                            // 获取表单字段值
+                            // 初始化目标数据结构
+                            var result = {
+                                keyword: $("input[name='keyword']").val() || "",
+                                brand_id: $("input[name='brand_id']").val() || "0",
+                                cate_id: $("input[name='cate_id']").val() || "0",
+                                id: ids,
+                                rules: [],
+                                recovery_rate:   $("input[name='recyclingRate']").val() || "0",
+                            };
+
+                            // 提取 stockSetting
+                            $("[name='number[]']").each(function (index, element) {
+                                var number = $(element).val(); // 获取当前的囤货件数
+                                var discount = $("[name='discount[]']").eq(index).val(); // 获取对应的折扣比例
+
+                                // 仅在 number 和 discount 都有值时才加入数组
+                                if (number && discount) {
+                                    result.rules.push({
+                                        number: number,
+                                        discount: discount,
+                                    });
+                                }
+                            });
+
+                            // 打印结果，仅用于调试
+                            console.log("result", result);
+                            // 提交表单数据
+                            $.ajax({
+                                type: "POST",
+                                url: "{:url('goods/setBatchGoodsDiscount')}",
+                                data: result,
+                                success: function (data) {
+                                    if (data.status == 200){
+                                        layer.msg('设置成功', {
+                                            icon: 1,
+                                            time: 2000 //2秒关闭（如果不配置，默认是3秒）
+                                        }, function(){
+                                            layer.closeAll();
+                                        });
+                                    }else{
+                                        layer.msg(data.mess, {
+                                            icon: 2,
+                                            time: 2000 //2秒关闭（如果不配置，默认是3秒）
+                                        })
+                                    }
+                                },
+                            });
+                        })
+                    });
+                },
+            });
+        }
+
+    }
+
+    function setBatchStock(){
+        // var goodsurl="{:url('goods/setstock')}";
+        layer.open({
+            type: 1,
+            title: '批量设置',
+            shadeClose: true,
+            shade: 0.3,
+            area: ['50%', '70%'],
+            content: `<form
+                    method="post"
+                    enctype="multipart/form-data"
+                    class="form-horizontal"  style="margin: 20px 40px;"
+                    id="form"
+                  >
+                  <div class="form-group">
+                      <label class="col-sm-2 control-label">库存数量：</label>
+                      <div class="layui-input-group">
+                        <input
+                          type="text"
+                          name="number"
+                          class="layui-input form-control"
+                          placeholder="请输入"
+                          style="width: 200px"
+                        />
+
+                      </div>
+                    </div>
+                    <div class="form-group" >
+                      <label class="col-sm-2 control-label"></label>
+                      <div class="col-sm-6" style="display: flex;width:300px;justify-content: space-between;"  >
+                       <label><input type="radio" name="setting" value="1" />{:lang('增加')}</label>
+                       <label><input type="radio" name="setting" value="2" />减少</label>
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <div class="col-sm-4 col-sm-offset-2">
+                        <button
+                          class="btn btn-primary demo-submit"
+                          type="button"
+                        >
+                          保存内容
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+          `,
+            success: function () {
+                $(document).ready(function () {
+                    // 提交按钮事件
+                    $(document).on("click", ".demo-submit", function () {
+                        var formData = $(":input").serialize();
+
+                        var formObject = formData.split("&").reduce((obj, pair) => {
+                            let [key, value] = pair.split("=");
+                            obj[decodeURIComponent(key)] = decodeURIComponent(value || "");
+                            return obj;
+                        }, {});
+
+                        var ids=[];
+                        var r = document.getElementsByName("id[]");
+                        for (var i = 0; i < r.length; i++) {
+                            if(r[i].checked){
+                                ids[i]=r[i].value;
+                            }
+                        }
+                        if(ids == ''){
+                            layer.msg('请选择商品', {icon: 2,time: 1000});
+                            return false;
+                        }
+
+                        // 提交表单数据
+                        $.ajax({
+                            type: "POST",
+                            url: "{:url('goods/setBatchStock')}",
+                            data: {ids: ids, stock: formObject.number, setting: formObject.setting},
+                            success: function (data) {
+                                if (data.status == 200){
+                                    layer.msg(data.message, {
+                                        icon: 1,
+                                        time: 2000 //2秒关闭（如果不配置，默认是3秒）
+                                    }, function(){
+                                        // 回调函数
+                                        window.location.reload()
+                                        layer.closeAll();
+                                    });
+                                }else{
+                                    layer.msg(data.mess, {icon: 2,time: 1000});
+                                }
+                            },
+                        });
+                    })
+                });
+            },
+        });
+    }
+
+    function checkSupplierGoods(id){
+        var check_supplier_url = "{:url('goods/checksuppliergoods')}"+"?id="+id;
+        layer.open({
+            type: 2,
+            title: '审核供应商商品',
+            shadeClose: true,
+            shade: 0.3,
+            area: ['70%', '80%'],
+            content: check_supplier_url,
+        });
+    }
+
+
+    function call_backcate(){
+        location.href = url+'/lst?page='+pnum;
+    }
+    //库存
+    function product(id,obj){
+    	location.href=url+'/product/id/'+id;
+    }
+
+
+    function stockDetail(id){
+        $.ajax({
+            url: "{:url('goods/getGoodsDiscount')}",
+            data: { goods_id: id },
+            success: function (data) {
+                let str = '';
+                data.data.rules.forEach(function (item) {
+                    str += `<li style="margin:5px 0;">${item.number}/${item.discount}%</li>`;
+                });
+                str = `<div  style="margin: 20px;">
+                            <div>{:lang('囤货件数')}/{:lang('折扣比例')}: </div>
+                            <ul style="margin: 0; padding: 0; list-style: none;color:#9499A1;">
+                                ${str}
+                            </ul>
+                            <strong>{:lang('回收比例')}: </strong>${data.data.recovery_rate}%
+                        </div>`;
+                layer.open({
+                    type: 1,
+                    shade: true, // 不显示遮罩
+                    shadeClose: true,
+                    title:[`{:lang('查看囤货优惠')}`,'background: #ac5edf;color:#fff;'],
+                    shade: 0.3,
+                    area: ['30%', '40%'],
+                    btn: ['关闭'],
+                    // 按钮1 的回调
+                    btn1: function(index, layero, that){
+                        layer.closeAll()
+                    },
+                    content:  str
+                });
+            },
+        });
+
+
+
+    }
+    </script>
+	
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

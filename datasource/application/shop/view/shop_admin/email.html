@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+</head>
+
+<body class="gray-bg">
+<style>
+    input.error{
+        border:1px solid red;
+    }
+    span.error{
+        padding-top:10px;
+        color: #f00;
+        font-size:12px;
+    }
+</style>
+<div class="wrapper wrapper-content">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{:lang('更换绑定邮箱')}</h5>
+                </div>
+                <div class="ibox-content">
+                    <form method="post" class="form-horizontal" id="form">
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">{:lang('原邮箱')}：</label>
+                            <div class="col-sm-6">
+                                <div style="font-size:14px; width:200px; height:35px; line-height:35px;">{$admin_email|htmlspecialchars}</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">{:lang('新邮箱')}：</label>
+                            <div class="col-sm-6">
+                                <input type="text" style="width:61%;" class="form-control" name="email" placeholder="">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">{:lang('原邮箱验证码')}：</label>
+                            <div class="col-sm-6">
+                                <input type="text" class="form-control" name="code" style="width:61%; float:left;">
+                                <button type="button" class="btn btn-primary btn-primary" id="sendCode" style="float:left;margin-left:10px;">{:lang('发送验证码')}</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">{:lang('新邮箱验证码')}：</label>
+                            <div class="col-sm-6">
+                                <input type="text" class="form-control" name="email_code" style="width:61%; float:left; margin-bottom:15px;">
+                                <button type="button" class="btn btn-primary btn-primary" id="btnSendCode" style="float:left;margin-left:10px;">{:lang('发送验证码')}</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit" id="doSubmit" style="margin-right:100px;">{:lang('保存')}</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<!-- 自定义js -->
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+<script>
+    var url = "{:url('shop_admin/email')}";
+    var send = "{:url('api/EmailCode/send')}";
+
+    var iterValObj; //timer变量，控制时间
+    var Count = {$messtime|htmlspecialchars}; //间隔函数，1秒执行
+    var cur_count;//当前剩余秒数
+
+    var InterValObj; //timer变量，控制时间
+    var count = {$messtime|htmlspecialchars}; //间隔函数，1秒执行
+    var curCount;//当前剩余秒数
+
+    $(function(){
+        $('#sendCode').click(function(){
+            $(this).attr("disabled", "true");
+
+            var email = "{$admin_email|htmlspecialchars}";
+            if(email == ''){
+                layer.msg("{:lang('请输入邮箱')}", {icon: 2,time: 2000});
+                $(this).removeAttr("disabled");//启用按钮
+                return false;
+            }
+
+            layer.load(2);
+
+            //向后台发送处理数据
+            $.ajax({
+                url:send,
+                type:'POST',
+                data:{'type':11,'email': email,'client_id':1,'api_token':'1a5f561481748c6a0fb62e4531984358'},
+                dataType:'json',
+                success:function(data){
+                    if(data.status == 200){
+                        layer.closeAll('loading');
+                        layer.msg(data.mess, {icon: 1,time: 1000});
+                        cur_count = Count;
+                        $("#sendCode").css({backgroundColor:'#f5f5f5',color:'#333'});
+                        //设置button效果，开始计时
+                        $("#sendCode").text("{:lang('重发')}("+cur_count+")s");
+                        interValObj = window.setInterval(RemainTime, 1000); //启动计时器，1秒执行一次
+                    }else{
+                        layer.closeAll('loading');
+                        $("#sendCode").removeAttr("disabled");//启用按钮
+                        layer.msg(data.mess, {icon: 2,time: 2000});
+                    }
+                },
+                error:function(xhr, status, error){
+                    console.error("Ajax请求失败:", status, error);
+                    layer.closeAll('loading');
+                    $("#sendCode").removeAttr("disabled");//启用按钮
+                    layer.msg("{:lang('操作失败，请重试')}", {icon: 2,time: 2000});
+                }
+            });
+        });
+
+        $('#btnSendCode').click(function(){
+            $(this).attr("disabled", "true");
+
+            var email = $('input[name=email]').val();
+            if(email == ''){
+                layer.msg("{:lang('请输入邮箱')}", {icon: 2,time: 2000});
+                $(this).removeAttr("disabled");//启用按钮
+                return false;
+            }
+
+            layer.load(2);
+
+            //向后台发送处理数据
+            $.ajax({
+                url:send,
+                type:'POST',
+                data:{'type':8,'email': email,'client_id':1,'api_token':'1a5f561481748c6a0fb62e4531984358'},
+                dataType:'json',
+                success:function(data){
+                    if(data.status == 200){
+                        layer.closeAll('loading');
+                        layer.msg(data.mess, {icon: 1,time: 1000});
+                        curCount = count;
+                        $("#btnSendCode").css({backgroundColor:'#f5f5f5',color:'#333'});
+                        //设置button效果，开始计时
+                        $("#btnSendCode").text("{:lang('重发')}("+curCount+")s");
+                        InterValObj = window.setInterval(SetRemainTime, 1000); //启动计时器，1秒执行一次
+                    }else{
+                        layer.closeAll('loading');
+                        $("#btnSendCode").removeAttr("disabled");//启用按钮
+                        layer.msg(data.mess, {icon: 2,time: 2000});
+                    }
+                },
+                error:function(xhr, status, error){
+                    console.error("Ajax请求失败:", status, error);
+                    layer.closeAll('loading');
+                    $("#btnSendCode").removeAttr("disabled");//启用按钮
+                    layer.msg("{:lang('操作失败，请重试')}", {icon: 2,time: 2000});
+                }
+            });
+        });
+
+        var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+        $('#form').validate({
+            errorElement : 'span',
+            debug: true,//只验证不提交表单
+            //layer ajax提交表单
+            submitHandler:function(){
+                // 序列化 表单数据 后提交 ，太简洁了
+                post(url,'POST',$('#form').serialize(),1);
+                return false;
+            },//这是关键的语句，配置这个参数后表单不会自动提交，验证通过之后会去调用的方法
+
+            rules:{
+                email:{required:true,},
+                code:{required:true},
+                email_code:{required:true},
+            },
+
+            messages:{
+                email:{required:icon+"{:lang('必填')}",},
+                code:{required:icon+"{:lang('必填')}"},
+                email_code:{required:icon+"{:lang('必填')}"},
+            }
+        });
+    });
+
+    function cl(){
+        location.href="{:url('login/loginout')}";
+    }
+
+    //timer处理函数
+    function RemainTime() {
+        if (cur_count == 0) {
+            window.clearInterval(interValObj);//停止计时器
+            $("#sendCode").removeAttr("disabled");//启用按钮
+            $("#sendCode").css({backgroundColor:'#1992FC',color:'#FFF'});
+            $("#sendCode").text("{:lang('重发')}");
+        }
+        else {
+            cur_count--;
+            $("#sendCode").text("{:lang('重发')}("+cur_count+")s");
+        }
+    }
+
+    //timer处理函数
+    function SetRemainTime() {
+        if (curCount == 0) {
+            window.clearInterval(InterValObj);//停止计时器
+            $("#btnSendCode").removeAttr("disabled");//启用按钮
+            $("#btnSendCode").css({backgroundColor:'#1992FC',color:'#FFF'});
+            $("#btnSendCode").text("{:lang('重发')}");
+        }
+        else {
+            curCount--;
+            $("#btnSendCode").text("{:lang('重发')}("+curCount+")s");
+        }
+    }
+
+</script>
+
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+</body></html>

@@ -1,0 +1,53 @@
+<script>
+    var pnum = {$pnum};
+    var search = 0;
+    $(function(){
+        $("#checkAll").click(function () {
+            $("input[class='text_id']:checkbox").prop("checked", this.checked);
+        });
+    });
+</script>
+<table class="table table-hover table-bordered">
+    <thead>
+    <tr>
+        <th style="width:3%"><input type="checkbox" id="checkAll"/></th>
+        <th style="width:5%">{:lang('商品ID')}</th>
+        <th style="width:30%">{:lang('商品名称')}</th>
+        <th style="width:5%">{:lang('商品图片')}</th>
+        <th style="width:15%">{:lang('店铺名')}</th>
+        <th style="width:5%">{:lang('店铺状态')}</th>
+        <th style="width:5%">{:lang('排序')}</th>
+        <th style="width:5%">{:lang('操作')}</th>
+    </tr>
+    </thead>
+    <tbody>
+    {if condition="$list->isEmpty() == false"}
+    {foreach name="list" item="v"}
+    <tr>
+        <td><input type="checkbox" id="goods_id" class="text_id" name="id[]" value="{$v.id}"/></td>
+        <td>{$v.goods_shop_id|htmlspecialchars}</td>
+        <td>{$v.goods_name ? htmlspecialchars($v.goods_name) : '-'}</td>
+        <td>
+            <img src="{$v.thumb_url? htmlspecialchars($v.thumb_url) : '__PUBLIC__/images/nopic100.jpg'}" width="80px" height="80px"/>
+        </td>
+        <td>{$v.shop_name ? htmlspecialchars($v.shop_name) : '-'}</td>
+        <td>
+            {if $v.shop_open_status==1}<span class="label label-success">{:lang('正常')}</span>{/if}
+            {if $v.shop_open_status==0}<span class="label label-danger">{:lang('关闭')}</span>{/if}
+        </td>
+        <td><input name="{$v.id|htmlspecialchars}" type="text" value="{$v.sort|htmlspecialchars}" class="sort" size="3"></td>
+        <td>
+            <button type="button" class="btn btn-danger btn-xs" onclick="quantityRemove(2,{$v.id|htmlspecialchars});">
+                <i class="fa fa-close"></i>移除
+            </button>
+        </td>
+    </tr>
+    {/foreach}
+    {else/}
+    <tr><td colspan="8" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+    {/if}
+    </tbody>
+</table>
+<div class="row">
+    <div class="pagination" style="float:right; margin-right:20px;">{$list->render()}</div>
+</div>

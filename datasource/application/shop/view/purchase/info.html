@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico"> 
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="__PUBLIC__/admin/Huploadify/Huploadify.css"/>
+</head>
+
+<script>
+var url = "{:url('purchase/info')}";
+var infoUrl = "{:url('purchase/info')}";
+</script>
+
+<body class="gray-bg">
+<style>
+input.error{
+	border:1px solid red;
+}
+span.error{
+	padding-top:10px;
+	color: #f00;
+	font-size:12px;
+}
+</style>
+    <div class="wrapper wrapper-content">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>{:lang('账户基本信息')}</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <form method="post" enctype="multipart/form-data" class="form-horizontal" id="form">
+                            <div class="form-group">
+                                <label  class="col-sm-2 control-label">{:lang('头像')}:</label>
+                                <div class="col-sm-6">
+                                    <div style="margin-bottom:7px; margin-top:5px;">
+                                        <img id="imageinfo" {if condition="$info.headimgurl"}src="{$info.headimgurl|htmlspecialchars}"{else/}src="__PUBLIC__/admin/img/nopic.jpg"{/if} width="100" height="100" border="0" />
+                                        <br/><button type="button" class="btn btn-danger btn-xs del" style="display:none;">{:lang('删除')}</button>
+                                    </div>
+                                    <div id="uploaderInput"></div>
+                                    <input type="hidden" name="pic_id" value="" >
+                                    <div class="repicm" style="display:none;">{$info.headimgurl|htmlspecialchars}</div>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('用户昵称')}：</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="user_name" value="{$info.user_name|htmlspecialchars}" class="form-control">
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('邮箱')}：</label>
+                                <div class="col-sm-6">
+                                    <label class="control-label">{$info.email|htmlspecialchars}</label>
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('手机号')}：</label>
+                                <div class="col-sm-6">
+                                    <label class="control-label">{$info.phone|htmlspecialchars}</label>
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('货款余额')}：</label>
+                                <div class="col-sm-6">
+                                    <label class="control-label">{:display_currency_html($info.balance)}</label>
+                                    <span onclick="recharge()" class="btn btn-primary btn-sm" style="margin-left: 50px">{:lang('充值')}</span>
+                                    <a href="{:url('purchase/bbcb')}" target="_blank" class="btn btn-primary btn-sm">{:lang('第三方平台')}</a>
+                                    <a href="{:url('purchase/paypwd')}" class="btn btn-primary btn-sm">{:lang('修改支付密码')}</a>
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('注册时间')}：</label>
+                                <div class="col-sm-6">
+                                    <label class="control-label">{:date('Y-m-d',$info.regtime)}</label>
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <div class="col-sm-4 col-sm-offset-2">
+                                    <button class="btn btn-primary" type="submit" id="doSubmit">{:lang('保存内容')}</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <!-- 自定义js -->
+    <script type="text/javascript" src="__PUBLIC__/admin/Huploadify/jquery.Huploadify.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>	
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>      
+
+	<script>
+    	$(function(){
+    		//上传图片
+	        $('#uploaderInput').Huploadify({
+	            uploader : '{:url("Common/Upload/uploadPic")}',
+		        method:'post',
+		        formData: {name:'shop_logo'},//发送给服务端的参数，格式：{key1:value1,key2:value2}
+		        // buttonText : '上传图像',
+		        buttonText : 'Tải lên hình ảnh',
+		        removeTimeout: 2000,
+		        fileTypeDesc:'*.jpg;*.jpeg;*.gif;*.png;*.JPG;*.JPEG;*.GIF;*.PNG;',  
+		        fileTypeExts:'*.jpg;*.jpeg;*.gif;*.png;*.JPG;*.JPEG;*.GIF;*.PNG;', 
+		        fileObjName: 'file', //上传附件$_FILE标识
+		        fileSizeLimit : 2048,
+		        //showUploadedPercent:false,//是否实时显示上传的百分比，如20%
+		        auto : true, //开启,自动上传
+		        multi : false, //开启,多选文件
+		        //开始上传
+				onUploadStart:function(file){
+					layer.load(2);
+				},
+		        onUploadSuccess : function(file, data, response) {
+		        	//解析成json对象
+		        	eval('var data='+data);
+		        	if(data.status == 200){
+		        		var picpath = data.data.path;
+	    	        	$('#imageinfo').attr('src',picpath);
+	    	        	$('.del').show();
+	    	        	$('input[name=pic_id]').val(picpath);
+		        	}else{
+		        		layer.msg(data.msg, {icon: 2,time: 2000});
+		        	}
+		        },
+		        //上传完成后执行的操作
+		        onUploadComplete:function(file){
+		        	layer.closeAll('loading');
+		        },
+		        //上传错误  
+		        onUploadError : function(file, errorCode, errorMsg, errorString) { 
+		        	layer.msg('{:lang("文件")}' + file.name + '{:lang("上传失败")}:' + errorString, {icon: 2,time: 2000});
+		        }
+		    }); 
+    	    
+    		
+    		$('.del').click(function(){
+                $('input[name=pic_id]').val('');
+                var picval = $('.repicm').text();
+                if(picval != ''){
+                    $('#imageinfo').attr('src', picval);
+                }else{
+                    $('#imageinfo').attr('src','__PUBLIC__/admin/img/nopic.jpg');
+                }
+                $('.del').hide();
+    		});
+
+    	    var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+        	$('#form').validate({
+	        	errorElement : 'span',
+	        	debug: true,//只验证不提交表单
+	        	//layer ajax提交表单
+	            submitHandler:function(){
+	               // 序列化 表单数据 后提交 ，太简洁了
+	            	post(infoUrl,'POST',$('#form').serialize(),1);
+	                return false;
+	            },//这是关键的语句，配置这个参数后表单不会自动提交，验证通过之后会去调用的方法
+	                
+	        	rules:{
+	        	},
+	        		
+	        	messages:{
+	        	}
+        	});
+        });
+    	
+	    function cl(){
+	       location.href = url;
+	    }
+
+        //充值
+        function recharge() {
+            var recharge_url = "/{$Request.module}/recharge/info";
+            // layer.open({
+            //     type: 2,
+            //     title: '{:lang("充值")}',
+            //     shadeClose: true,
+            //     shade: 0.3,
+            //     area: ['70%', '80%'],
+            //     content: recharge_url,
+            // });
+            layer.open({
+            type: 2,      // 0 dialog 信息框（默认）; 1 page 页面层; 2 iframe 内联框架层; 3 loading 加载层; 4 tips 贴士层;
+            title: false, // 字符串类型&bollean类型&array类型（可设置标题文本和标题栏 CSS 样式  title: ['标题', 'font-size: 18px;']）
+            closeBtn: 0,  // 0 不显示关闭图标;1 图标默认风格;2 图标风格二
+            shadeClose : true, // 点阴影关弹窗
+            shade: 0.5,        // 不透明度 0：不显示遮罩；0.x 不透明度；[0.x, '#fff'] 设置透明度与颜色值
+            content : recharge_url,  // 自定义html
+            scrollbar: false, // 不出现滚动条
+            area: ['60%', '96%'], // array & string  值为px或auto
+            success: function(layero, index, that){
+                console.log(layero, index, that);
+                // 重新给对应层设定 css
+                layer.style(index, {
+                    minWidth: '500px',
+                    borderRadius: '11px',
+                    overflow: 'hidden'
+                });
+            }
+        });
+        }
+    </script>
+
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

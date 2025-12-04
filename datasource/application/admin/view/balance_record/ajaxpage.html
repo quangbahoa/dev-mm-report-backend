@@ -1,0 +1,47 @@
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+
+<table class="table table-hover table-bordered">
+    <thead>
+        <tr>
+            <th style="width:5%">ID</th>
+            <th style="width:10%">{:lang('用户名')}:</th>
+            <th style="width:10%">{:lang('状态')}</th>
+            <th style="width:15%">{:lang('类型')}</th>
+            <th style="width:15%">变更金额</th>
+            <th style="width:15%">变更前余额</th>
+            <th style="width:15%">变更后余额</th>
+            <th style="width:15%">变更时间</th>
+        </tr>
+    </thead>
+    <tbody>
+        {if condition="$list->isEmpty() == false"}
+        {foreach name="list" item="v"}
+        <tr>
+            <td>{$v.id|htmlspecialchars}</td>
+            <td>{$v.user_name|htmlspecialchars}</td>
+            <td>{$v.status|htmlspecialchars}</td>
+            <td>
+                {if condition="$v.type == 后台"}
+                {$v.type|htmlspecialchars}<br>操作员:{$v.username|htmlspecialchars}<br>IP:{$v.ip|htmlspecialchars}
+                {else/}
+                {$v.type|htmlspecialchars}
+                {/if}
+            </td>
+            <td>{:display_currency_html($v.amount)}</td>
+            <td>{:display_currency_html($v.old_balance)}</td>
+            <td>{:display_currency_html($v.new_balance)}</td>
+            <td>{$v.create_time|date="Y-m-d H:i:s",###}</td>
+        </tr>
+        {/foreach}
+        {else/}
+        <tr><td colspan="8" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+        {/if}						
+    </tbody>
+</table>
+<div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

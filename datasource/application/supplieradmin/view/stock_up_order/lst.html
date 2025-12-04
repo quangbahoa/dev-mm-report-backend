@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/layui/2.9.20/css/layui.css" rel="stylesheet"/>
+</head>
+
+<script>
+    //删除url
+    var url = "/{$Request.module}/stock_up_order";
+    var gurl = "/{$Request.module}";
+    var deletecpUrl = "{:url('stock_up_order/del')}";
+    var batchOnsaleUrl = "{:url('stock_up_order/batchOnsale')}";
+</script>
+<script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+
+<body class="gray-bg">
+<style>
+    .qiehuan{
+        width:120px; height:40px; line-height:40px; font-size:14px; font-weight:bold; color:#333; background-color:#F5F5F6; float:left; margin-right:10px; text-align:center; cursor:pointer;
+    }
+    .table{
+        width: 95%;
+        margin-left:20px;
+    }
+</style>
+<div class="wrapper wrapper-content" id="server" style="margin: 20px;padding:20px;background-color: #fff;">
+    <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <h3>{:lang('商家囤货管理')}</h3>
+                </div>
+            </div>
+
+
+        <form action="{:url('stock_up_order/lst')}" method="post" id="form_search">
+            <div class="col-sm-3"  style="display: flex;margin-bottom: 20px;">
+                <div class="input-group" style="display: flex;">
+                    <div style="margin-right: 20px">
+                        <div style="margin: 10px 0;">{:lang('商家id')}</div>
+                        <input type="text" style="width: 200px;" name="shop_id" id="shop_id"  {if condition="(isset($query.shop_id)) AND ($query.shop_id)"}value="{$query.shop_id|htmlspecialchars}"{/if} class="input-sm form-control" />
+                    </div>
+                    <div style="margin-right: 20px;">
+                        <div style="margin: 10px 0;">{:lang('商家名称')}</div>
+                        <input type="text"  style="width: 200px;" name="shop_name"  {if condition="(isset($query.shop_name)) AND ($query.shop_name)"}value="{$query.shop_name|htmlspecialchars}"{/if} class="input-sm form-control" />
+                    </div>
+                    <div style="margin-right: 20px;">
+                        <div style="margin: 10px 0;">{:lang('商品id')}</div>
+                        <input type="text"  style="width: 200px;" name="goods_id" {if condition="(isset($query.goods_id)) AND ($query.goods_id)"}value="{$query.goods_id|htmlspecialchars}"{/if} class="input-sm form-control" />
+                    </div>
+                </div>
+                    <div class="input-group"  id="ID-laydate-range"  >
+                        <div style="text-wrap: nowrap;margin: 10px">{:lang('囤货日期')}</div>
+                       <div style="display: flex;">
+                            <div class="layui-input-inline">
+
+                                <input class="input-sm form-control"  style="width: 200px;" type="text" name="start" value="{$query.start|htmlspecialchars}" autocomplete="off" id="ID-laydate-start-date"  placeholder="{:lang('开始日期')}">
+                            </div>
+                             <div  style="margin: 0  5px;">-</div>
+                            <div class="layui-input-inline"  style="margin-right: 20px;">
+                                <input class="input-sm form-control"  style="width: 200px;" type="text" name="end" value="{$query.end|htmlspecialchars}" autocomplete="off" id="ID-laydate-end-date"  placeholder="{:lang('结束日期')}">
+                            </div>
+
+                       </div>
+                    </div>
+                <button type="submit" style="margin-right: 20px;height: 35px;transform: translateY(100%);" class="btn btn-sm btn-primary">{:lang('搜索')}</button>
+                <button  id="reSet" style="height: 35px;transform: translateY(100%);" class="btn btn-sm btn-primary">{:lang('重置')}</button>
+            </div>
+        </form>
+
+        <div id="ajaxpagetest">
+            {include file="stock_up_order/ajaxpage" /}
+        </div>
+    </div>
+</div>
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/admin_vnm.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/layui/2.9.21-rc/css/layui.css">
+<script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/layui/2.9.21-rc/layui.js"></script>
+<script type="text/javascript">
+    $('#reSet').click(function(){
+        window.location.href = window.location.href
+    })
+
+    var laydate = layui.laydate;
+    // 日期范围 - 左右面板独立选择模式
+    laydate.render({
+        elem: '#ID-laydate-range',
+        range: ['#ID-laydate-start-date', '#ID-laydate-end-date'],
+         lang: 'en'
+    });
+
+    function info(id) {
+        window.location.href = "/{$Request.module}/stock_up_order/info/id/" + id;
+    }
+
+    function cl(){
+        location.href = "/{$Request.module}/stock_up_order/lst";
+    }
+
+</script>
+
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    translate.execute();//进行翻译-->
+<!--    translate.request.listener.start();-->
+<!--</script>-->
+</body></html>

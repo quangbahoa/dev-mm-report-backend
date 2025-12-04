@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico"> 
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="__PUBLIC__/admin/Huploadify/Huploadify.css"/>
+
+    <script src="//unpkg.com/layui@2.9.21-rc/dist/layui.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/layui/2.9.20/css/layui.css" rel="stylesheet"/>
+</head>
+
+<script>
+var url = "{:url('goods_discount/lst')}";
+var insertUrl = "{:url('goods_discount/add')}";
+</script>
+
+<body class="gray-bg">
+<style>
+input.error{
+	border:1px solid red;
+}
+span.error{
+	padding-top:10px;
+	color: #f00;
+	font-size:12px;
+}
+</style>
+    <div class="wrapper wrapper-content">
+        <div class="form-group">
+            <h3 style="margin:10px">{:lang('编辑')} </h3>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <!-- <div class="ibox-title">
+                        <h5>{:lang('编辑')}</h5>
+                    </div> -->
+                    <div class="ibox-content" style="padding-left: 20px;">
+                        <div id="addNew">
+                            <div class="ibox-content" >
+                                <form
+                                        method="post"
+                                        enctype="multipart/form-data"
+                                        class="form-horizontal"
+                                        id="form"
+                                >
+                                    <div class="form-group">
+                                        <h3 >{:lang('编辑囤货预设规则')}</h3>
+                                    </div>
+                                    <div class="form-group">
+                                        <div style="margin: 10px 0;">{:lang('规则名称')}: </div>
+                                        <div>
+                                            <input
+                                                    type="text"
+                                                    name="name"
+                                                    class="form-control"
+                                                    value="{$data.name|htmlspecialchars}"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <h4  class="col-sm-2 control-label"
+                                                style="text-wrap: nowrap;padding: 5px 400px 5px 5px;" >
+                                                {:lang('囤货优惠设置')}
+                                        </h4>
+                                    </div>
+                                    <!-- 遍历显示已有的囤货优惠设置 -->
+                                    {foreach name="data.rules" item="item"}
+                                    <div class="form-group">
+                                        <div  style="display: flex" >
+                                            <div  style="width: 300px; margin-right: 20px">
+                                                <div style="margin: 10px 0;">{:lang('囤货件数')}</div>
+                                                <input
+                                                type="text"
+                                                name="number[]"
+                                                class="form-control"
+                                                 style="width: 300px; margin-right: 20px"
+                                                 value="{$item.number|htmlspecialchars}"
+                                              
+                                        />
+                                            </div>
+                                            <div style="margin-right: 20px">
+                                                <div style="margin: 10px 0;">{:lang('折扣比例')}</div>
+                                                <div class="layui-input-group"  style="display: flex;">
+                                                        <input
+                                                        type="text"
+                                                        name="discount[]"
+                                                        class="form-control"
+                                                        style="width: 300px; margin-right: 20px"
+                                                        value="{$item.discount|htmlspecialchars}"
+                                                />
+                                                <span >
+                                                    %
+                                                </span>
+                                                </div> 
+                                            </div>
+                                            <button
+                                            type="button"
+                                            style="height: 34px;margin-top: 40px;"
+                                            class="btn btn-danger remove-entry"
+                                    >
+                                        {:lang('删除')}
+                                    </button>
+                                        </div> 
+                                        </div>
+                                    {/foreach}
+                                    <!-- 模板元素，用于克隆生成新的行 -->
+                                    <div id="entry-template" style="display: none">
+                                        <div class="form-group">
+                                            <div style="display: flex">
+                                                <div  style="width: 300px; margin-right: 20px">
+                                                    <div style="margin: 10px 0;">{:lang('囤货件数')}</div>
+                                                    <input
+                                                    type="text"
+                                                    name="number[]"
+                                                    class="form-control"
+                                                     style="width: 300px; margin-right: 20px"
+                                                  
+                                            />
+                                                </div>
+                                                <div style="margin-right: 20px">
+                                                    <div style="margin: 10px 0;">{:lang('折扣比例')}</div>
+                                                    <div class="layui-input-group"  style="display: flex;">
+                                                            <input
+                                                            type="text"
+                                                            name="discount[]"
+                                                            class="form-control"
+                                                            style="width: 300px; margin-right: 20px"
+                                                    />
+                                                    <span >
+                                                        %
+                                                    </span>
+                                                    </div> 
+                                                </div>
+                                                <button
+                                                        type="button"
+                                                        style="height: 34px;margin-top: 40px;"
+                                                        class="btn btn-danger remove-entry"
+                                                >
+                                                    {:lang('删除')}
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Add button -->
+                                    <div class="form-group">
+                                            <button type="button" class="btn btn-primary add-entry">
+                                                {:lang('增加')}
+                                            </button>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class=" control-label" style="margin: 10px 0;">{:lang('回收比例')}</label>
+                                        <div class="layui-input-group" style="display: flex;">
+                                            <input
+                                                    type="number"
+                                                    step="0.01"
+                                                    name="recyclingRate[]"
+                                                    class="layui-input form-control"
+                                                    style="width: 300px; margin-right: 20px"
+                                                    value="{$data.recovery_rate|htmlspecialchars}"
+                                            />
+                                            <span class="layui-input-split layui-input-suffix">%
+                                            </span>
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="form-group">
+                                            <button
+                                                    class="btn btn-primary"
+                                                    type="submit"
+                                                    id="doSubmit"
+                                            >
+                                                {:lang('保存内容')}
+                                            </button>
+                                    </div>
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <!-- 自定义js -->
+    <script type="text/javascript" src="__PUBLIC__/admin/Huploadify/jquery.Huploadify.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>	
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>      
+
+	<script>
+    	$(function(){
+    		//上传图片
+	        $('#uploaderInput').Huploadify({
+	            uploader : '{:url("goods_discount/uploadify")}',
+		        method:'post',
+		        formData:null,//发送给服务端的参数，格式：{key1:value1,key2:value2}
+		        buttonText : '上传图像', 
+		        removeTimeout: 2000,
+		        fileTypeDesc:'*.jpg;*.jpeg;*.gif;*.png;*.JPG;*.JPEG;*.GIF;*.PNG;',  
+		        fileTypeExts:'*.jpg;*.jpeg;*.gif;*.png;*.JPG;*.JPEG;*.GIF;*.PNG;', 
+		        fileObjName: 'filedata', //上传附件$_FILE标识  
+		        fileSizeLimit : 2048,
+		        //showUploadedPercent:false,//是否实时显示上传的百分比，如20%
+		        auto : true, //开启,自动上传
+		        multi : false, //开启,多选文件
+		        //开始上传
+				onUploadStart:function(file){
+					layer.load(2);
+				},
+		        onUploadSuccess : function(file, data, response) {
+		        	//解析成json对象
+		        	eval('var data='+data);
+		        	if(data.status == 1){
+		        		var picpath = data.path;
+	    	        	$('#imageinfo').attr('src','/'+picpath.img_url);
+	    	        	$('.del').show();
+	    	        	$('input[name=headimgurl]').val(picpath.img_url);
+		        	}else{
+		        		layer.msg(data.msg, {icon: 2,time: 2000});
+		        	}
+		        },
+		        //上传完成后执行的操作
+		        onUploadComplete:function(file){
+		        	layer.closeAll('loading');
+		        },
+		        //上传错误  
+		        onUploadError : function(file, errorCode, errorMsg, errorString) { 
+		        	layer.msg('文件' + file.name + '上传失败:' + errorString, {icon: 2,time: 2000}); 
+		        }
+		    }); 
+    		
+    		$('.del').click(function(){
+    			layer.load(2);
+    			$.ajax({
+    				url:'{:url("goods_discount/delfile")}',
+    				type:'POST',
+    				data:{'zspic_id':$('input[name=headimgurl]').val()},
+    				dataType:'json',
+    				success:function(data){
+    					if(data == 1){
+    						layer.closeAll('loading');
+    						$('input[name=headimgurl]').val('');
+    						$('#imageinfo').attr('src','__PUBLIC__/admin/img/nopic.jpg');
+    						$('.del').hide();
+    					}else{
+    						layer.closeAll('loading');
+    						layer.msg('删除临时图片失败', {icon: 2,time: 1000});
+    					}
+    				},
+    		        error:function(){
+    		        	layer.closeAll('loading');
+    		        	layer.msg('操作失败，请重试', {icon: 2,time: 2000});
+    		        }
+    			});
+    		});
+                                    
+    	    var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+        	$('#form').validate({
+	        	errorElement : 'span',
+	        	debug: true,//只验证不提交表单
+	        	//layer ajax提交表单
+	            submitHandler:function(){
+	               // 序列化 表单数据 后提交 ，太简洁了
+	            	post(insertUrl,'POST',$('#form').serialize(),1);
+	                return false;
+	            },//这是关键的语句，配置这个参数后表单不会自动提交，验证通过之后会去调用的方法
+	                
+	        	rules:{
+	        		phone:{required:true},
+                    username:{required:true},
+                    password:{required:true},
+                    headimgurl:{required:true}
+	        	},
+	        		
+	        	messages:{
+                    phone:{required:icon+'必填'},
+                    username:{required:icon+'必填'},
+                    password:{required:icon+'必填'},
+                    headimgurl:{required:icon+'请上传图片'}
+	        	}
+        	});
+      });
+    	
+	  function cl(){
+	     location.href = url;
+	  }	  
+    </script>
+        
+
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.execute();//进行翻译-->
+<!--    </script>-->
+
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+
+        // 获取增加按钮
+        const addEntryButton = document.querySelector(".add-entry");
+        // 获取隐藏的模板
+        const entryTemplate = document.querySelector("#entry-template");
+        // 表单容器
+        const form = document.querySelector("#form");
+
+        document.querySelectorAll(".edit-info").forEach((button) => {
+            button.addEventListener("click", function () {
+                // 获取按钮中的数据
+                const id = this.getAttribute("data-id");
+                const detail = {
+                    name: "毛衣女冬装",
+                    rules: [
+                        { number: 50, discount: 5 },
+                        { number: 100, discount: 8 },
+                        { number: 200, discount: 10 },
+                        { number: 300, discount: 11 },
+                    ],
+                    recycling: "8",
+                };
+
+                // 填充规则名称
+                const nameInput = form.querySelector('input[name="name"]');
+                nameInput.value = detail.name || "";
+
+                // 填充隐藏 ID 字段（如不存在则创建）
+                let idInput = {}
+                idInput.value = null
+                if (!idInput) {
+                    idInput = document.createElement("input");
+                    idInput.type = "hidden";
+                    idInput.name = "id";
+                    form.appendChild(idInput);
+                }
+                idInput.value = id;
+                console.log(" idInput.value", idInput.value);
+
+                // 清空所有现有规则条目
+                document
+                    .querySelectorAll(".form-group.dynamic-entry")
+                    .forEach((entry) => entry.remove());
+
+                // 动态生成并填充规则数据
+                detail.rules.forEach((rule) => {
+                    // 克隆模板生成新行
+                    const newEntry = entryTemplate.firstElementChild.cloneNode(true);
+                    newEntry.style.display = "flex";
+                    newEntry.classList.add("dynamic-entry"); // 标记为动态行
+                    // 填充数据
+                    newEntry.querySelector('input[name="number[]"]').value =
+                        rule.number || "";
+                    newEntry.querySelector('input[name="discount[]"]').value =
+                        rule.discount || "";
+                    // 插入到表单中
+                    form.insertBefore(
+                        newEntry,
+                        addEntryButton.closest(".form-group")
+                    );
+                    // 绑定删除事件
+                    bindRemoveEvent(newEntry.querySelector(".remove-entry"));
+                });
+
+                // 填充回收比例
+                const recyclingInput = form.querySelector(
+                    'input[name="recyclingRate[]"]'
+                );
+                recyclingInput.value = detail.recycling || "";
+
+                // 显示表单
+                document.getElementById("addNew").style.display = "block";
+            });
+        });
+
+        // 增加按钮点击事件
+        addEntryButton.addEventListener("click", function () {
+            // 克隆模板节点
+            const newEntry = entryTemplate.firstElementChild.cloneNode(true);
+            // 显示模板（移除 `display:none` 样式）
+            newEntry.style.display = "flex";
+            // 插入到增加按钮之前
+            form.insertBefore(newEntry, addEntryButton.closest(".form-group"));
+            // 为新添加的删除按钮绑定事件
+            bindRemoveEvent(newEntry.querySelector(".remove-entry"));
+        });
+
+        // 删除按钮绑定事件
+        function bindRemoveEvent(removeButton) {
+            removeButton.addEventListener("click", function () {
+                const entryGroup = removeButton.closest(".form-group");
+                entryGroup.remove(); // 移除当前行
+            });
+        }
+
+        // 初始化已有的删除按钮
+        document.querySelectorAll(".remove-entry").forEach(bindRemoveEvent);
+    });
+
+    const form = document.querySelector("#form");
+    const submitButton = document.querySelector("#doSubmit");
+
+    // 提交按钮点击事件
+    submitButton.addEventListener("click", function (event) {
+        event.preventDefault(); // 阻止默认提交行为
+        // 获取规则名称
+        const nameInput = document.querySelector('input[name="name"]');
+        const name = nameInput ? nameInput.value : "";
+        let idInput = form.querySelector('input[name="id"]');
+        // 获取所有囤货件数和折扣比例的输入框
+        const numbers = document.querySelectorAll('input[name="number[]"]');
+        const discounts = document.querySelectorAll('input[name="discount[]"]');
+
+        const recycling = document.querySelector(
+            'input[name="recyclingRate[]"]'
+        ).value;
+
+        // 组装数据
+        const array = [];
+        numbers.forEach((numberInput, index) => {
+            const discountInput = discounts[index];
+            if (numberInput.value && discountInput.value) {
+                array.push({
+                    number: parseInt(numberInput.value, 10), // 将囤货件数转换为整数
+                    discount: parseFloat(discountInput.value), // 将折扣比例转换为浮点数
+                });
+            }
+        });
+
+        // 创建数据对象
+        const data = {
+            name: name,
+            rules: array,
+            recovery_rate: recycling,
+            id: "{$data.id|htmlspecialchars}"
+        };
+
+
+        // 打印数据到控制台
+        console.log("提交的表单数据：", data);
+
+        $.ajax({
+            url: "{:url('goods_discount/edit')}",
+            type: "POST",
+            data: data,
+            dataType: "json",
+            success: function (data) {
+                if (data.status == 200) {
+                    layer.msg('操作成功', {icon: 2,time: 2000});
+                    setTimeout(function () {
+                        window.history.go(-1);
+                    }, 2000);
+                }else{
+                    layer.msg(data.mess, {icon: 2,time: 2000});
+                }
+            },
+            error: function () {
+                layer.msg("操作失败，请重试", { icon: 2, time: 2000 });
+            },
+        });
+    });
+</script>
+</body></html>

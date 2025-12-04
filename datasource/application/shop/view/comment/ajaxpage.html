@@ -1,0 +1,104 @@
+<script>
+	var pnum = {$pnum|htmlspecialchars};
+	{if condition="(isset($filter)) AND ($filter)"}
+	var filter = {$filter|htmlspecialchars};
+	{/if}
+	{if condition="(!isset($search)) OR (!$search)"}
+	var search = 0;
+	var goUrl = "/{$Request.module}/comment/lst/filter/"+filter+".html?page="+pnum;
+	{else/}
+	var search = {$search|htmlspecialchars};
+	var goUrl = "/{$Request.module}/comment/search.html?page="+pnum;
+	{/if}
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+
+                        <table class="table table-hover table-bordered">
+                            <thead>
+                                <tr>
+                                    <th style="width:8%">{:lang('商品名称')}</th>
+                                    <th style="width:8%">{:lang('手机号')}</th>
+                                    <th style="width:8%">{:lang('昵称')}</th>
+                                    <th style="width:8%">{:lang('评分')}</th>
+                                    <th style="width:12%">{:lang('评论内容')}</th>
+                                    <th style="width:12%">{:lang('评论图片')}</th>
+                                    <th style="width:12%">{:lang('评论时间')}</th>
+                                    <th style="width:6%">{:lang('显示')}</th>
+                                    <th style="width:8%">{:lang('申诉')}</th>
+                                    <th style="width:8%">{:lang('操作')}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {if condition="$list->isEmpty() == false"}
+							{foreach name="list" item="v"}
+                                <tr>
+                                    <td>{$v.goods_name|htmlspecialchars}&nbsp;&nbsp;{$v.goods_attr_str|htmlspecialchars}</td>
+                                    <td>
+                                        {if condition="$v['anonymous'] eq 1"}
+                                        *********
+                                        {else/}
+                                        {$v.phone|htmlspecialchars}
+                                        {/if}
+                                    </td>
+                                    <td>
+                                        {if condition="$v['anonymous'] eq 1"}
+                                        {:lang('匿名用户')}
+                                        {else/}
+                                        {$v.user_name|htmlspecialchars}
+                                        {/if}
+                                    </td>
+                                    <td>{:lang('商品')}：{$v.goods_star|htmlspecialchars}{:lang('星')}<br>{:lang('物流')}：{$v.logistics_star|htmlspecialchars}{:lang('星')}<br>{:lang('服务')}：{$v.service_star|htmlspecialchars}{:lang('星')}</td>
+                                    <td>
+                                        {if condition="empty($v['content'])"}
+                                        {:lang('此用户未填写评价内容')}
+                                        {else/}
+                                        {$v['content']|htmlspecialchars}
+                                        {/if}
+                                    </td>
+                                    <td>
+                                        {volist name="v.images" id="data"}
+                                        <a class="fancybox" href="{$data|htmlspecialchars}" title="{$v.goods_name|htmlspecialchars}">
+                                            <img class="image comment_pic" src="{$data|htmlspecialchars}">
+                                        </a>
+                                        {/volist}
+                                    </td>
+                                    <td>{:date('Y-m-d H:i:s',$v['time'])}</td>
+                                    <td>
+                                        {if condition="$v['checked'] eq 1"}{:lang('正常')}
+                                        {elseif condition="$v['checked'] eq 2"/}{:lang('违规')}
+                                        {else/}{:lang('未审核')}
+                                        {/if}
+                                    </td>
+                                    <td>
+                                        {if condition="isset($v['status']) && $v['status'] eq 0"}{:lang('待审核')}
+                                        {elseif condition="$v['status'] eq 1"/}{:lang('已通过')}
+                                        {elseif condition="$v['status'] eq 2"/}{:lang('已拒绝')}
+                                        {/if}
+                                    </td>
+                                    <td>
+                                    <button type="button" class="btn btn-success btn-xs" onclick="infopinglun({$v.id|htmlspecialchars},this);"><i class="fa fa-paste"></i>&nbsp;{:lang('详情')}</button>
+                                    {if condition="empty($v['status'])"}
+                                        <button type="button" class="btn btn-primary btn-xs" onclick="appeal({$v.id|htmlspecialchars},{$v.status|htmlspecialchars});">
+                                            <i class="fa fa-pencil"></i>&nbsp;{:lang('申诉')}
+                                        </button>
+                                    {/if}
+                                    </td>
+                                </tr>
+							{/foreach}
+							{else/}
+							<tr><td colspan="8" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+							{/if}
+                            </tbody>
+                        </table>
+                        <div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

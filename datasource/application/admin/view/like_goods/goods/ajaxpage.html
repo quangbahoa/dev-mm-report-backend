@@ -1,0 +1,130 @@
+<script>
+    var pnum = {$pnum|htmlspecialchars};
+
+    {if condition="(!isset($search)) OR (!$search)"}
+    var search = 0;
+    var goUrl = "/{$Request.module}/getgoods/lst.html?page="+pnum;
+    {else/}
+        var search = {$search|htmlspecialchars};
+        var goUrl = "/{$Request.module}/getgoods/search.html?page="+pnum;
+        {/if}
+            $(function(){
+                $("#checkAll").click(function () {
+                    $("input[class='text_id']:checkbox").prop("checked", this.checked);
+                });
+            });
+
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+
+<table id="sort" class="table table-hover table-bordered">
+    <thead>
+    <tr>
+        <th style="width:5%"><input type="checkbox" id="checkAll"/></th>
+        <th style="width:8%">{:lang('商品ID')}</th>
+        <th style="width:40%">{:lang('商品名称')}</th>
+        <th style="width:10%">Hình thu nhỏ</th>
+        <th style="width:15%">分类</th>
+        <th style="width:15%">{:lang('店铺名')}</th>
+        <th style="width:7%">{:lang('操作')}</th>
+    </tr>
+    </thead>
+    <tbody id="goods_table">
+    {if condition="$list->isEmpty() == false"}
+    {foreach name="list" item="v"}
+    <tr>
+        <td><input type="checkbox" class="text_id" name="goods_shop_id[]" value="{$v.id|htmlspecialchars}" /></td>
+        <td>{$v.goods_id|htmlspecialchars}</td>
+        <td>{$v.goods_name|htmlspecialchars}</td>
+        <td><img src="{$v.thumb_url|htmlspecialchars}" width="80px" height="80px"/></td>
+        <td>{$v.cate_name|htmlspecialchars}</td>
+        <td>{$v.shop_name|htmlspecialchars}</td>
+        <td>
+            <button type="button" class="btn btn-danger btn-xs" onclick="add_one('{$v.goods_id|htmlspecialchars}');"><i class="fa fa-plus"></i>&nbsp;{:lang('添加')}</button>
+        </td>
+    </tr>
+    {/foreach}
+    {else/}
+    <tr><td colspan="6" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+    {/if}
+    </tbody>
+</table>
+<div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>
+
+<script>
+    $(function () {
+        $('#scale').show();
+        $('#regular').hide();
+    });
+    function set_type(e){
+        if(e.value == 1){
+            $('#scale').show();
+            $('#regular').hide();
+        }else if(e.value == 0){
+            $('#scale').hide();
+            $('#regular').show();
+        }
+    }
+
+    function checkDuplicates(arr) {
+        var set = new Set(arr);
+        return set.size !== arr.length;
+    }
+
+    function add_one(goods_id){
+        let arr = [];
+        arr.push(goods_id)
+        if (checkDuplicates(arr)){
+            layer.msg('商品重复', {icon: 2,time: 2000});
+            return false;
+        }
+        $('input[class=text_id]:checkbox').each(function(){
+            var checked = $(this).prop('checked');
+            if($(this).parent().next().text()==goods_id){
+                $(this).parent().css('display','none');
+                $(this).attr("checked","checked");
+            }else{
+                $(this).parent().parent().remove();
+            }
+        });
+        javascript:window.parent.call_backgoods($('#goods_table').html());
+    }
+
+    //批量新增
+    function add_all(){
+        if($('input[class=text_id]:checked').length == 0){
+            layer.msg('请选择商品', {icon: 2,time: 1000});
+            return false;
+        }
+
+        let arr = [];
+        //将没选中的复选框所在的  tr  remove  然后隐藏复选框
+        $('input[class=text_id]:checkbox').each(function(){
+            var checked = $(this).prop('checked');
+            var goods_id = $(this).parent().next().text();
+            if(checked){
+                arr.push(goods_id)
+            }
+        });
+        if (checkDuplicates(arr)){
+            layer.msg('商品重复', {icon: 2,time: 2000});
+            return false;
+        }
+        $('input[class=text_id]:checkbox').each(function(){
+            var checked = $(this).prop('checked');
+            if(!checked){
+                $(this).parent().parent().remove();
+            }else{
+                $(this).parent().css('display','none');
+                $(this).attr("checked","checked");
+            }
+        });
+        javascript:window.parent.call_backgoods($('#goods_table').html());
+    }
+</script>

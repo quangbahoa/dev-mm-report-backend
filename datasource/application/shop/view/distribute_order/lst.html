@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/double-date.css" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/double-date-us.js"></script>
+</head>
+
+<script>
+//删除url
+var deleteUrl = "{:url('distribute_order/delete')}";
+var url = "/{$Request.module}/distribute_order";
+</script>
+
+<style>
+    .btn-group {
+        width: 1300px;
+        display: flex;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+    .qiehuan {
+        min-width: 120px;
+        border-radius: 5px;
+        background-color: #F5F5F5;
+        color: #3A4651;
+        font-size: 13px;
+        padding: 4px 0;
+        margin-top: 15px; 
+        margin-right: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .checked {
+        background-color: #9747FF;
+        color: #ffffff;
+    }
+</style>
+
+<body class="gray-bg" >
+    <div class="wrapper wrapper-content" id="server">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>{:lang('联盟订单列表')}</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <div class="row">
+						   <div class="col-sm-5 m-b-xs">
+                               <div class="btn-group">
+                                <a href="{:url('distribute_order/lst',array('filter'=>10))}"><div class="qiehuan{if $filter == 10} checked{/if}">{:lang('全部')}</div></a>
+                                <a href="{:url('distribute_order/lst',array('filter'=>1))}"><div class="qiehuan{if $filter == 1} checked{/if}">{:lang('已结算佣金')}</div></a>
+                                <a href="{:url('distribute_order/lst',array('filter'=>2))}"><div class="qiehuan{if $filter == 2} checked{/if}">{:lang('未结算佣金')}</div></a>
+                                <a href="{:url('distribute_order/lst',array('filter'=>3))}"><div class="qiehuan{if $filter == 3} checked{/if}">{:lang('无效佣金')}</div></a>
+                            </div>
+                            </div>
+                        </div>
+
+						<div class="row" style="margin-top:15px;">
+                            <form action="{:url('distribute_order/lst')}" method="post" id="form_search">
+                                <div class="col-sm-2" style="float:right;width: 25%;">
+                                    <div class="input-group">
+                                        <input type="text" name="keyword" placeholder="{:lang('请输入订单号')}" value="{$Request.param.keyword|htmlspecialchars}" class="input-sm form-control"/><span class="input-group-btn">
+                                    <button type="submit" class="btn btn-sm btn-primary" style="height: 30px;">{:lang('搜索')}</button></span>
+                                    </div>
+                                </div>
+
+                                <div class="date fr" id="to" style="float:right; font-size:15px; margin-right:10px;">
+                                    <input type="text" name="end" readonly="readonly" placeholder="{:lang('结束时间')}" value="{$Request.param.end|htmlspecialchars}" class="date-check">
+                                </div>
+
+                                <div class="date date1 fl" id="from" style="float:right; font-size:15px; margin-right:10px;">
+                                    <input type="text" name="start" readonly="readonly" placeholder="{:lang('开始时间')}" value="{$Request.param.start|htmlspecialchars}" class="date-check">
+                                </div>
+                            </form>
+                        </div>
+                        <div id="ajaxpagetest">
+                        {include file="distribute_order/ajaxpage" /}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/admin_vnm.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+    <script>
+        function getinfo(id,obj){
+            var infoUrl = url+'/info/order_id/'+id;
+            location.href=infoUrl;
+        }
+	</script>
+
+    <!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

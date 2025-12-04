@@ -1,0 +1,48 @@
+<div class="tabs-container">
+    <ul class="nav nav-tabs">
+        {foreach name="langs" item="v"}
+        <li {if condition="$key eq 0"}class="active" {else} class="" {/if}>
+            <a data-toggle="tab" onclick="set_privacy_lang({$v.id|htmlspecialchars});" aria-expanded="true">{$v.remark|htmlspecialchars}</a>
+        </li>
+        {/foreach}
+    </ul>
+</div>
+
+{foreach name="langs" item="v"}
+<div class="panel-body" id="privacy_{$v.id|htmlspecialchars}">
+    <div class="form-group">
+        <div class="col-sm-10">
+            {if condition="!empty($privacy)"}
+                {foreach name="privacy" item="v1"}
+                    {if condition="$v1.lang_id eq $v.id"}
+                        <textarea id="privacy{$v.id|htmlspecialchars}" name="privacy_{$v.lang_code|htmlspecialchars}">{$v1.content|htmlspecialchars}</textarea>
+                    {/if}
+                {/foreach}
+            {else}
+                <textarea id="privacy{$v.id|htmlspecialchars}" name="privacy_{$v.lang_code|htmlspecialchars}"></textarea>
+            {/if}
+        </div>
+    </div>
+</div>
+{/foreach}
+
+<script>
+    $(function () {
+        {foreach name="langs" item="v"}
+            if({$key|htmlspecialchars} == 0){
+                $('#privacy_'+{$v.id|htmlspecialchars}).show();
+            }else{
+                $('#privacy_'+{$v.id|htmlspecialchars}).hide();
+            }
+        {/foreach}
+    });
+
+    function set_privacy_lang(langId){
+        $('#privacy_'+langId).show();
+        {foreach name="langs" item="v"}
+            if(langId != {$v.id|htmlspecialchars}){
+                $('#privacy_'+{$v.id|htmlspecialchars}).hide();
+            }
+        {/foreach}
+    }
+</script>

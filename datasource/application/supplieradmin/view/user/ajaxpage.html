@@ -1,0 +1,62 @@
+<!--
+ * @Descripttion: 
+ * @Author: cbing
+ * @Date: 2019-03-01 23:21:00
+ * @LastEditors: cbing
+ * @LastEditTime: 2019-09-05 21:32:27
+ -->
+<script>
+    var pnum = {$pnum|htmlspecialchars};
+    var filter = {$filter|htmlspecialchars};
+    var goUrl = "/{$Request.module}/apply_prove/lst/filter/" + filter + ".html?page=" + pnum;
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.execute();//进行翻译-->
+<!--</script>-->
+<table class="table table-hover table-bordered">
+    <thead>
+    <tr>
+        <th style="width:5%">User ID</th>
+        <th style="width:10%">昵称</th>
+        <th style="width:10%">头像</th>
+        <th style="width:15%">手机号</th>
+        <th style="width:15%">邮箱</th>
+        <th style="width:10%">余额</th>
+        <th style="width:20%">关联店铺</th>
+        <th style="width:10%">注册时间</th>
+        <th style="width:10%">操作</th>
+    </tr>
+    </thead>
+    <tbody>
+    {if condition="$list->isEmpty() == false"}
+    {foreach name="list" item="v"}
+    <tr>
+        <td>{$v.id|htmlspecialchars}</td>
+        <td>{$v.user_name|htmlspecialchars}</td>
+        <td><img src="{$v.headimgurl|htmlspecialchars}" width="80px" height="80px"/></td>
+        <td>{$v.phone|htmlspecialchars}</td>
+        <td>{$v.email|htmlspecialchars}</td>
+        <td>{:display_currency_html($v.balance)}</td>
+        <td>{$v.shop_name|htmlspecialchars}</td>
+        <td>{:date('Y-m-d H:i:s',$v['regtime'])}</td>
+        <td>
+            <button type="button" class="btn btn-info btn-xs" onclick="balance({$v.id|htmlspecialchars});">
+                <i class="fa fa-paste"></i>&nbsp;余额充值
+            </button>
+        </td>
+    </tr>
+    {/foreach}
+    {else/}
+    <tr>
+        <td colspan="8" style="text-align:center; font-size:14px;">没有找到相关数据</td>
+    </tr>
+    {/if}
+    </tbody>
+</table>
+<div class="row">
+    <div class="pagination" style="float:right; margin-right:20px;">{$page}</div>
+</div>

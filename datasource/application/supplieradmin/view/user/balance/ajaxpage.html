@@ -1,0 +1,73 @@
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.execute();//进行翻译-->
+<!--</script>-->
+
+<table class="table table-hover table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>用户名</th>
+            <th>用户ID</th>
+            <th>状态</th>
+            <th>类型</th>
+            <th>变更金额</th>
+            <th>变更前余额</th>
+            <th>变更后余额</th>
+            <th>变更时间</th>
+        </tr>
+    </thead>
+    <tbody>
+        {if condition="$list->isEmpty() == false"}
+        {foreach name="list" item="v"}
+        <tr>
+            <td>{$v.id|htmlspecialchars}</td>
+            <td>{$v.user_name|htmlspecialchars}</td>
+            <td>{$v.user_id|htmlspecialchars}</td>
+            <td>
+                {switch name="$v.status"}
+                {case value="1"}
+                    收入
+                {/case}
+                {case value="2"}
+                    支出
+                {/case}
+                {/switch}
+            </td>
+            <td>
+                {switch name="$v.type"}
+                {case value="1"}
+                    支付
+                {/case}
+                {case value="2"}
+                    退款
+                {/case}
+                {case value="3"}
+                    线下充值
+                {/case}
+                {case value="4"}
+                    线上充值
+                {/case}
+                {case value="5"}
+                    提现
+                {/case}
+                {case value="6"}
+                    后台<br>操作员:{$v.phone|htmlspecialchars}<br>IP:{$v.ip|htmlspecialchars}
+                {/case}
+                {/switch}
+            </td>
+            <td>{:display_currency_html($v.amount)}</td>
+            <td>{:display_currency_html($v.old_balance)}</td>
+            <td>{:display_currency_html($v.new_balance)}</td>
+            <td>{$v.create_time|date="Y-m-d H:i:s",###}</td>
+        </tr>
+        {/foreach}
+        {else/}
+        <tr><td colspan="8" style="text-align:center; font-size:14px;">没有找到相关数据</td></tr>
+        {/if}						
+    </tbody>
+</table>
+<div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

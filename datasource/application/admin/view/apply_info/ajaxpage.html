@@ -1,0 +1,86 @@
+<!--
+ * @Descripttion: 
+ * @Author: cbing
+ * @Date: 2019-03-01 23:21:00
+ * @LastEditors: cbing
+ * @LastEditTime: 2019-09-05 21:32:27
+ -->
+<script>
+	var pnum = {$pnum|htmlspecialchars};
+    var filter = {$filter|htmlspecialchars};
+    var goUrl = "/{$Request.module}/apply_info/lst/filter/"+filter+".html?page="+pnum;
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+<table class="table table-hover table-bordered">
+    <thead>
+    <tr>
+        <th style="width:5%">ID</th>
+        <th style="width:15%">{:lang('店铺名称')}</th>
+        <th style="width:10%">{:lang('店铺Logo')}</th>
+        <th style="width:15%">{:lang('经营类目')}</th>
+        <th style="width:10%">{:lang('申请类型')}</th>
+        <th style="width:15%">{:lang('申请时间')}</th>
+        <th style="width:15%">{:lang('审核时间')}</th>
+        <th style="width:10%">{:lang('状态')}</th>
+        <th style="width:10%">{:lang('操作')}</th>
+    </tr>
+    </thead>
+    <tbody>
+    {if condition="$list->isEmpty() == false"}
+    {foreach name="list" item="v"}
+    <tr>
+        <td>{$v.id|htmlspecialchars}</td>
+        <td>{$v.shop_name|htmlspecialchars}</td>
+        <td><img src="{$v.logo|htmlspecialchars}" width="80px" height="80px"/></td>
+        <td>{$v.cate_name|htmlspecialchars}</td>
+        <td>
+            {if condition="$v['apply_type'] == 1"}
+            {:lang('个人入驻')}
+            {elseif condition="$v['apply_type'] == 2"/}
+            {:lang('企业入驻')}
+            {/if}
+        </td>
+        <td>{:date('Y-m-d H:i:s',$v['apply_time'])}</td>
+        <td>
+            {if condition="$v['checked_time'] > 0"}
+            {:date('Y-m-d H:i:s',$v['checked_time'])}
+            {/if}
+        </td>
+        <td>
+            {if condition="$v['checked'] == 0"}
+            <span style="color:#1c84c6;">{:lang('待审核')}</span>
+            {elseif condition="$v['checked'] == 1"/}
+            <span style="color:#3AEA06FF;">{:lang('已审核')}</span>
+            {elseif condition="$v['checked'] == 2"/}
+            <span style="color:#ed5565;">{:lang('已拒绝')}</span>
+            {/if}
+        </td>
+        <td>
+            {if condition="$v['checked'] == 0"}
+            <button type="button" class="btn btn-success btn-xs" onclick="apply_detail({$v.id|htmlspecialchars});"><i
+                    class="fa fa-paste"></i>&nbsp;{:lang('审核')}
+            </button>
+            {else/}
+            <button type="button" class="btn btn-info btn-xs" onclick="apply_detail({$v.id|htmlspecialchars});"><i
+                    class="fa fa-paste"></i>&nbsp;{:lang('详细')}
+            </button>
+            {/if}
+        </td>
+    </tr>
+    {/foreach}
+    {else/}
+    <tr>
+        <td colspan="8" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td>
+    </tr>
+    {/if}
+    </tbody>
+</table>
+<div class="row">
+    <div class="pagination" style="float:right; margin-right:20px;">{$page}</div>
+</div>

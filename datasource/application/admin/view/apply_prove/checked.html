@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="__PUBLIC__/uploadify/uploadify.css"/>
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+</head>
+
+<body class="gray-bg">
+<style>
+    .table1 .xinxiinfo1 {
+        width: 13%;
+        height: 50px;
+        text-align: right;
+        background-color: #F5F5F6;
+    }
+
+    .table1 .xinxiinfo2 {
+        width: 87%;
+        height: 50px;
+        text-align: left;
+    }
+
+    input.error {
+        border: 1px solid red;
+    }
+
+    span.error {
+        padding-top: 10px;
+        color: #f00;
+        font-size: 12px;
+    }
+</style>
+{if condition="$applys['type'] == 1"}
+<div class="wrapper wrapper-content" style="padding:0px 20px 0px 20px;">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-content">
+                    <table class="table table-bordered table1">
+                        <tbody>
+                        <tr>
+                            <td class="xinxiinfo1">入驻类型：</td>
+                            <td class="xinxiinfo2">
+                                {switch name="applys.apply_type"}
+                                {case value="1"}
+                                {:lang('个人入驻')}
+                                {/case}
+                                {case value="2"}
+                                {:lang('企业入驻')}
+                                {/case}
+                                {/switch}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('审核状态')}: </td>
+                            <td class="xinxiinfo2">
+                                {switch name="applys.checked"}
+                                {case value="0"}
+                                <span style="color:#1c84c6;">{:lang('待审核')}</span>
+                                {/case}
+                                {case value="1"}
+                                <span style="color:#3AEA06FF;">{:lang('已审核')}</span>
+                                {/case}
+                                {case value="2"}
+                                <span style="color:#ed5565;">{:lang('已拒绝')}</span>
+                                {/case}
+                                {/switch}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('申请时间')}: </td>
+                            <td class="xinxiinfo2">{:date('Y-m-d H:i:s',$applys['apply_time'])}</td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('申请时间')}: </td>
+                            {if condition="$applys['checked_time'] > 0"}
+                            <td class="xinxiinfo2">{:date('Y-m-d H:i:s',$applys['checked_time'])}</td>
+                            {else/}
+                            <td class="xinxiinfo2"></td>
+                            {/if}
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{/if}
+<div class="wrapper wrapper-content" style="padding:0px 20px 0px 20px;">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    {if condition="$applys['type'] == 1"}
+                    <h5>入驻保证金</h5>
+                    {else/}
+                    <h5>自营保证金</h5>
+                    {/if}
+                </div>
+                <div class="ibox-content">
+                    <table class="table table-bordered table1">
+                        <tbody>
+                        <tr>
+                            <td class="xinxiinfo1">保证金金额：</td>
+                            <td class="xinxiinfo2">{$applys.price|htmlspecialchars}</td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">支付凭证：</td>
+                            <td onclick="showimage('{$applys.url|htmlspecialchars}')" class="xinxiinfo2"><img src="{$applys.url|htmlspecialchars}" width="100px" height="100px"/></td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">支付审核状态:</td>
+                            <td class="xinxiinfo2">
+                                {switch name="applys.rz_checked"}
+                                {case value="0"}
+                                <span style="color:#1c84c6;">{:lang('待审核')}</span>
+                                {/case}
+                                {case value="1"}
+                                <span style="color:#3AEA06FF;">{:lang('已审核')}</span>
+                                {/case}
+                                {case value="2"}
+                                <span style="color:#ed5565;">{:lang('已拒绝')}</span>
+                                {/case}
+                                {/switch}
+                            </td>
+                        </tr>
+                        {if condition="$applys['rz_checked'] == 2"}
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('拒绝原因')}: </td>
+                            <td class="xinxiinfo2">{$applys.rz_remarks|htmlspecialchars}</td>
+                        </tr>
+                        {/if}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="wrapper wrapper-content" style="padding:0px 20px 0px 20px;">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{:lang('店铺信息')}</h5>
+                </div>
+                <div class="ibox-content">
+                    <table class="table table-bordered table1">
+                        <tbody>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('店铺名称')}: </td>
+                            <td class="xinxiinfo2">{$applys.shop_name|htmlspecialchars}</td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('店铺Logo')}: </td>
+                            <td class="xinxiinfo2"><img src="{$applys.logo|htmlspecialchars}" width="100px" height="100px"/></td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('经营类目')}: </td>
+                            <td class="xinxiinfo2">
+                                {foreach name="cateres" item="v"}
+                                {$v.cate_name|htmlspecialchars}&nbsp;&nbsp;
+                                {/foreach}
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{switch name="applys.apply_type"}
+{case value="1"}
+<div class="wrapper wrapper-content" style="padding:0px 20px 0px 20px;">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{:lang('联系人')}</h5>
+                </div>
+                <div class="ibox-content">
+                    <table class="table table-bordered table1">
+                        <tbody>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('姓名')}: </td>
+                            <td class="xinxiinfo2">{$applys.contacts|htmlspecialchars}</td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('电话')}: </td>
+                            <td class="xinxiinfo2">{$applys.telephone|htmlspecialchars}</td>
+                        </tr>
+                        <!--<tr>
+                            <td class="xinxiinfo1">身份证号：</td>
+                            <td class="xinxiinfo2">{$applys.sfz_num|htmlspecialchars}</td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('身份证正面照片')}: </td>
+                            <td class="xinxiinfo2"><img src="{$applys.sfzz_pic|htmlspecialchars}" width="150px" height="100px"/></td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('身份证反面照片')}: </td>
+                            <td class="xinxiinfo2"><img src="{$applys.sfzb_pic|htmlspecialchars}" width="150px" height="100px"/></td>
+                        </tr>-->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{/case}
+
+{case value="2"}
+<div class="wrapper wrapper-content" style="padding:0px 20px 0px 20px;">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>公司信息</h5>
+                </div>
+                <div class="ibox-content">
+                    <table class="table table-bordered table1">
+                        <tbody>
+                        <tr>
+                            <td class="xinxiinfo1">公司名称：</td>
+                            <td class="xinxiinfo2">{$applys.com_name|htmlspecialchars}</td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">公司电话：</td>
+                            <td class="xinxiinfo2">{$applys.fixed_phone|htmlspecialchars}</td>
+                        </tr>
+                        <!--<tr>
+                            <td class="xinxiinfo1">{:lang('姓名')}: </td>
+                            <td class="xinxiinfo2">{$applys.faren_name|htmlspecialchars}</td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">ERC照片：</td>
+                            <td class="xinxiinfo2"><img src="{$applys.zhizhao|htmlspecialchars}" width="150px" height="100px"/></td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">ERC照片：</td>
+                            <td class="xinxiinfo2"><img src="{$applys.zhizhao_two|htmlspecialchars}" width="150px" height="100px"/></td>
+                        </tr>-->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{/case}
+{/switch}
+
+
+{if condition="$applys['rz_checked'] == 0"}
+<div class="wrapper wrapper-content">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    {if condition="$applys['type'] == 1"}
+                    <h5>入驻保证金</h5>
+                    {else/}
+                    <h5>自营保证金</h5>
+                    {/if}
+                </div>
+                <div class="ibox-content">
+                    <form method="post" class="form-horizontal" id="form">
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">{:lang('是否通过审核')}：</label>
+                            <div class="col-sm-6" id="atype">
+                                <label class="radio-inline"><input type="radio" name="checked" value="1">{:lang('是')}</label>
+                                <label class="radio-inline"><input type="radio" name="checked" value="2">{:lang('否')}</label>
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+
+                        <div class="adurl1" style="display:none">
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">支付金额:</label>
+                                <div class="col-sm-6">
+                                    <input id="price" type="text" name="price" class="form-control">
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                        </div>
+
+                        <div class="adurl2" style="display:none">
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('原因')}: </label>
+                                <div class="col-sm-6">
+                                    <textarea name="remarks" id="remarks" class="form-control"></textarea>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                        </div>
+
+                        <input type="hidden" name="id" value="{$applys.rz_id|htmlspecialchars}"/>
+
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="button" id="doSubmit" style="margin-right:50px;">
+                                    {:lang('保存')}
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{/if}
+
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<!-- 自定义js -->
+<script type="text/javascript" src="__PUBLIC__/uploadify/jquery.uploadify.min.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+<script>
+    $(function () {
+        $('#atype .radio-inline').click(function () {
+            var i = $('input:radio[name=checked]:checked').val();
+            if (i == 1){
+                $('.adurl1').show();
+                $('.adurl2').hide();
+            }else if(i == 2){
+                $('.adurl1').hide();
+                $('.adurl2').show();
+            }
+        });
+
+        $('#doSubmit').click(function () {
+            var shcanshu = $('input:radio[name=checked]:checked').val();
+            if (shcanshu == null) {
+                layer.msg('请选择审核通过或不通过', {icon: 2, time: 2000});
+                return false;
+            }
+
+            if ('1,2'.indexOf(shcanshu) == -1) {
+                layer.msg('参数错误', {icon: 2, time: 2000});
+                return false;
+            }
+
+            if (shcanshu == 1) {
+                var shuoming = "{:lang('确定操作吗?')}";
+                var price = $('#price').val();
+                if (price == '') {
+                    layer.msg('请填写支付金额', {icon: 2, time: 2000});
+                    return false;
+                }
+            }
+
+            if (shcanshu == 2) {
+                var shuoming = "{:lang('确定操作吗?')}";
+                var remarks = $('#remarks').val();
+                if (remarks == '') {
+                    layer.msg('请填写审核不通过的原因', {icon: 2, time: 2000});
+                    return false;
+                }
+            }
+
+            layer.confirm(shuoming, {
+                skin: 'layui-layer-molv',
+                closeBtn: 0,
+                shadeClose: true,
+                btn: ["{:lang('确定')}", "{:lang('取消')}"] //按钮
+            }, function () {
+                layer.load(2);
+
+                $.ajax({
+                    url: "{:url('apply_prove/checked')}",
+                    type: 'POST',
+                    data: $('#form').serialize(),
+                    dataType: 'json',
+                    success: function (data) {
+                        if (data.status == 1) {
+                            layer.closeAll('loading');
+                            layer.msg(data.mess, {icon: 1, time: 1000}, function () {
+                                var index = parent.layer.getFrameIndex(window.name);
+                                parent.layer.close(index);
+                                parent.location.reload();
+                                cl();
+                            });
+                        } else if (data.status == 0) {
+                            layer.closeAll('loading');
+                            layer.msg(data.mess, {icon: 2, time: 1000});
+                        }
+                    },
+                    error: function () {
+                        layer.closeAll('loading');
+                        layer.msg('操作失败，请重试', {icon: 2, time: 2000});
+                    }
+                });
+            });
+        });
+    });
+
+    function cl() {
+        location.href = "/{$Request.module}/apply_prove/lst";
+    }
+</script>
+
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+<div class="modal fade" id="ShowImage_Form" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+                </button>
+                <h4  class="modal-title" id="myModalLabel">图片详情</h4>
+            </div>
+            <div class="modal-body">
+                <div id="img_show">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    function showimage(source) {
+        $("#ShowImage_Form #img_show").html("<image src='" + source + "' class='carousel-inner img-responsive img-rounded' style='cursor: pointer;'/>");
+        $("#ShowImage_Form").modal("show");
+    }
+</script>
+</body>
+</html>

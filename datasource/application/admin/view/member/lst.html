@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <meta name="keywords" content="" />
+    <meta name="description" content="" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet"/>
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet"/>
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet" />
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet" />
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+</head>
+
+<script>
+    //删除url
+    var deleteUrl = "{:url('member/delete')}";
+    var url = "/{$Request.module}/member";
+</script>
+
+<body class="gray-bg">
+<div class="wrapper wrapper-content" id="server">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    （{:lang('共计会员')}: {$count|htmlspecialchars}）
+                </div>
+                <div class="ibox-content">
+                    <div class="row" style="margin-bottom: 20px">
+<!--                        <div class="col-sm-5 m-b-xs">-->
+<!--                            <a href="{:url('member/add')}"><button type="button" class="btn btn-sm btn-primary" id="add">-->
+<!--                                <i class="fa fa-plus" style="color: #fff"></i>&nbsp;增加用户</button>-->
+<!--                            </a>-->
+<!--                            <a><button type="button" class="btn btn-sm btn-primary" id="exportList">-->
+<!--                                <i class="fa fa-plus" style="color: #fff"></i>&nbsp;导出-->
+<!--                            </button></a>-->
+<!--                        </div>-->
+                        <form action="{:url('member/lst')}" method="post" id="form_search">
+                            <div style="float: right; display: flex; margin-right: 20px">
+                                <input type="text" style="width: 200px;margin-right: 20px;" name="phone" placeholder="请输入用户手机号" value="{$Request.param.phone|htmlspecialchars}" class="input-sm form-control"/>
+                                <input type="text" style="width: 200px;margin-right: 20px;" name="email" placeholder="请输入用户邮箱" value="{$Request.param.email|htmlspecialchars}" class="input-sm form-control"/>
+                                <input type="text" style="width: 200px;margin-right: 20px;" name="username" placeholder="请输入用户名" value="{$Request.param.username|htmlspecialchars}" class="input-sm form-control"/>
+                                <input type="text" style="width: 100px;margin-right: 20px;" name="id" placeholder="id" value="{$Request.param.id|htmlspecialchars}" class="input-sm form-control"/>
+                                <span class="input-group-btn">
+                                    <button type="submit" class="btn btn-sm btn-primary">{:lang('搜索')}</button>
+                                </span>
+                            </div>
+                        </form>
+                    </div>
+                    <div id="ajaxpagetest">{include file="member/ajaxpage" /}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/admin.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+<script>
+    $(function () {
+        $("#exportList").click(function () {
+            var daochu = "{:lang('确定导出吗?')}";
+
+            layer.confirm(
+                daochu,
+                {
+                    skin: "layui-layer-molv",
+                    closeBtn: 0,
+                    shadeClose: true,
+                    btn: ["{:lang('确定')}", "{:lang('取消')}"], //按钮
+                },
+                function (index) {
+                    layer.load(2); // 显示加载动画
+                    console.log("导出");
+
+                    // 模拟异步操作（例如导出数据）
+                    setTimeout(function () {
+                        layer.closeAll("loading"); // 关闭加载动画
+                        layer.close(index); // 关闭确认对话框
+                    }, 500); // 假设导出操作需要2秒
+                    $.ajax({
+                        url:"{:url('Member/export')}",
+                        type:'POST',
+                        data:$('#form_search').serialize(),
+                        dataType:'json',
+                        success:function(data){
+                            if(data.status == 1){
+                                layer.closeAll('loading');
+                                layer.msg(data.mess, {icon: 1,time: 1000});
+                            }else if(data.status == 0){
+                                layer.closeAll('loading');
+                                layer.msg(data.mess, {icon: 2,time: 1000});
+                            }
+                        },
+                        error:function(){
+                            layer.closeAll('loading');
+                            layer.msg('操作失败，请重试', {icon: 2,time: 2000});
+                        }
+                    });
+                }
+            );
+        });
+    });
+
+    function qianbaomx(id, obj) {
+        var qbmxUrl = "/{$Request.module}/balance_record/lst?user_id=" + id;
+        location.href = qbmxUrl;
+    }
+
+    function addbalance(id, obj) {
+        //过滤选择重复信息
+        var add_balance_rl =
+            "/{$Request.module}/detail/addbalance/user_id/" + id;
+        layer.open({
+            type: 2,
+            title: "余额充值",
+            shadeClose: true,
+            shade: 0.3,
+            area: ["70%", "80%"],
+            content: add_balance_rl,
+        });
+    }
+
+    function getyhorder(id, obj) {
+        var getorderyyUrl = "/{$Request.module}/yhorder/lst/user_id/" + id;
+        location.href = getorderyyUrl;
+    }
+
+    function address(id, obj) {
+        //过滤选择重复信息
+        var add_balance_rl = "/{$Request.module}/member/address/user_id/" + id;
+        layer.open({
+            type: 2,
+            title: "收货地址",
+            shadeClose: true,
+            shade: 0.3,
+            area: ["70%", "80%"],
+            content: add_balance_rl,
+        });
+    }
+
+    function address_lst(id, obj) {
+        location.href = "/{$Request.module}/member/address_lst?user_id=" + id;
+    }
+</script>
+
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute(); //进行翻译-->
+<!--</script>-->
+</body>
+</html>

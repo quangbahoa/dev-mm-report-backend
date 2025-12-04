@@ -1,0 +1,67 @@
+<table class="table table-hover table-bordered">
+    <thead>
+        <tr>
+            <th><input type="checkbox" id="checkAll"/></th>
+            <th>ID</th>
+            <th>{:lang('国家')}</th>
+            <th>{:lang('省份')}</th>
+            <th>{:lang('分类')}</th>
+
+            <th>{:lang('首重3kg价格')}</th>
+            <th>{:lang('续重每kg价格')}</th>
+            <th>{:lang('操作')}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {if condition="$list->isEmpty() == false"}
+        {foreach name="list" item="v"}
+        <tr>
+            <td><input type="checkbox" class="text_id" name="id[]" value="{$v.id|htmlspecialchars}" /></td>
+            <td>{$v.id|htmlspecialchars}</td>
+            <td>{$v.cname|htmlspecialchars}</td>
+            <td>{$v.province_name|htmlspecialchars}</td>
+            <td>{$v.pathShow|htmlspecialchars}</td>
+            <td>{:display_currency_html($v.first_price)}</td>
+            <td>{:display_currency_html($v.next_price)}</td>
+            <td>
+                <a href="{:url('delivery/edit',['id'=>htmlspecialchars($v['id'])])}" class="btn btn-primary btn-xs edit_delivery"><i class="fa fa-pencil"></i>&nbsp;{:lang('编辑')}</a>&nbsp;
+                <button type="button" class="btn btn-danger btn-xs" onclick='delone({$v.id|htmlspecialchars}, this,"{:lang(\"确定要删除么?\")}","{:lang(\"确认\")}","{:lang(\"取消\")}")'><i class="fa fa-close"></i>&nbsp;{:lang('删除')}</button></td>
+            </td>
+        </tr>
+        {/foreach}
+        {else/}
+        <tr><td colspan="12" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+        {/if}
+    </tbody>
+</table>
+<div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>
+<script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--    let lang_edit = translate.language.getCurrent();-->
+<!--    $('.edit_delivery').each(function (){-->
+<!--        let url = $(this).attr('href')+'?lang='+lang_edit-->
+<!--        $(this).attr('href',url)-->
+<!--    })-->
+<!--    let lang = translate.language.getCurrent();-->
+<!--</script>-->
+
+
+<script type="text/javascript">
+    $(function(){
+        $("#checkAll").click(function () {
+            $("input[class='text_id']:checkbox").prop("checked", this.checked);
+        });
+    });
+    function cl(){
+        location.href = "{:url('delivery/lst')}?page={$admin_page|htmlspecialchars}";
+    }
+</script>

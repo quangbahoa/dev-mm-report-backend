@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+</head>
+
+<body class="gray-bg">
+<style>
+input.error{
+	border:1px solid red;
+}
+span.error{
+	padding-top:10px;
+	color: #f00;
+	font-size:12px;
+}
+</style>
+    <div class="wrapper wrapper-content">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>{:lang('收入支出详细')}</h5>
+                    </div>
+                    <div class="ibox-content">
+                    <div class="form-horizontal">
+
+                        {if condition="$details['de_type'] eq 1"}
+                            <div class="form-group">
+                            <label class="col-sm-2 control-label">{:lang('明细类型')}：</label>
+                            <div class="col-sm-6">
+                            <p class="form-control" style="border:none;">{:lang('收入')}</p>
+                            </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                            <label class="col-sm-2 control-label">{:lang('金额')}：</label>
+                            <div class="col-sm-6">
+                            <p class="form-control" style="border:none;">￥{$details.price|htmlspecialchars}</p>
+                            </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                            <label class="col-sm-2 control-label">{:lang('时间')}：</label>
+                            <div class="col-sm-6">
+                            <p class="form-control" style="border:none;">{:date('Y-m-d H:i:s',$details['time'])}</p>
+                            </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('收入类型')}：</label>
+                                <div class="col-sm-6">
+                                    {switch name="details.sr_type"}
+                                        {case value="1"}
+                                            <p class="form-control" style="border:none;">{:lang('订单结算')}</p>
+                                        {/case}
+                                        {case value="2"}
+                                            <p class="form-control" style="border:none;">{:lang('佣金')}</p>
+                                        {/case}
+                                        {case value="3"}
+                                            <p class="form-control" style="border:none;">{:lang('采购退款')}</p>
+                                        {/case}
+                                        {case value="5"}
+                                            <p class="form-control" style="border:none;">{:lang('后台充值')}</p>
+                                        {/case}
+                                        {case value="6"}
+                                            <p class="form-control" style="border:none;">{:lang('提现驳回')}</p>
+                                        {/case}
+                                        {case value="7"}
+                                            <p class="form-control" style="border:none;">{:lang('打款失败')}</p>
+                                        {/case}
+                                    {/switch}
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('订单号')}：</label>
+                                <div class="col-sm-6"><p class="form-control" style="border:none;">{$details.order_number|htmlspecialchars}</p></div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                        {elseif condition="$details['de_type'] eq 2"/}
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('明细类型')}：</label>
+                                <div class="col-sm-6"><p class="form-control" style="border:none;">{:lang('支出')}</p></div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('金额')}：</label>
+                                <div class="col-sm-6"><p class="form-control" style="border:none;">￥{$details.price|htmlspecialchars}</p></div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('时间')}：</label>
+                                <div class="col-sm-6"><p class="form-control" style="border:none;">{:date('Y-m-d H:i:s',$details['time'])}</p></div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('支出类型')}：</label>
+                                {switch name="details.zc_type"}
+                                    {case value="1"}
+                                        <div class="col-sm-6"><p class="form-control" style="border:none;">{:lang('提现')}</p></div>
+                                    {/case}
+                                    {case value="2"}
+                                        <div class="col-sm-6"><p class="form-control" style="border:none;">{:lang('申请发货扣款')}</p></div>
+                                    {/case}
+                                    {case value="3"}
+                                        <div class="col-sm-6"><p class="form-control" style="border:none;">{:lang('超时发货处罚金')}</p></div>
+                                    {/case}
+                                {/switch}
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('订单编号')}：</label>
+                                <div class="col-sm-6"><p class="form-control" style="border:none;">{$details.order_number|htmlspecialchars}</p></div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                        {/if}
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <!-- 自定义js -->
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

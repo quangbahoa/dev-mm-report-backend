@@ -1,0 +1,57 @@
+<script>
+    var pnum = {$pnum};
+    var goUrl = "/{$Request.module}/nav/lst.html?page=" + pnum;
+    $(function () {
+        $("#checkAll").click(function () {
+            $("input[class='text_id']:checkbox").prop("checked", this.checked);
+        });
+    });
+    var search = '';
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.execute();//进行翻译-->
+<!--</script>-->
+
+<table class="table table-hover table-bordered">
+    <thead>
+    <tr>
+        <th style="width:40%">导航位名称</th>
+        <th style="width:10%">id</th>
+        <th style="width:10%">类型</th>
+        <th style="width:10%">排序</th>
+        <th style="width:20%">操作</th>
+    </tr>
+    </thead>
+    <tbody>
+    {if condition="$list->isEmpty() == false"}
+    {foreach name="list" item="v"}
+    <tr>
+        <td><a style="color:#676a6c;" href="{:url('nav_menu/navlist',['nav_id'=>htmlspecialchars($v['id'])])}">{$v.nav_name|htmlspecialchars}</a></td>
+        <td>{$v.id|htmlspecialchars}</td>
+        <td>{if($v.type == 1)}文本{elseif($v.type == 2)}图片{/if}</td>
+        <td>{$v.sort|htmlspecialchars}</td>
+        <td>
+            <button type="button" class="btn btn-success btn-xs" onclick="navmenu({$v.id|htmlspecialchars},this);">
+                <i class="fa fa-paste"></i>&nbsp;菜单信息
+            </button>&nbsp;&nbsp;&nbsp;&nbsp;
+            <button type="button" class="btn btn-primary btn-xs" onclick="edit({$v.id|htmlspecialchars},this);">
+                <i class="fa fa-pencil"></i>&nbsp;编辑
+            </button>&nbsp;&nbsp;&nbsp;&nbsp;
+            <!--                                        <button type="button" class="btn btn-danger btn-xs" onclick="delone({$v.id|htmlspecialchars},this);"><i class="fa fa-close"></i>&nbsp;删除</button>-->
+        </td>
+    </tr>
+    {/foreach}
+    {else/}
+    <tr>
+        <td colspan="3" style="text-align:center; font-size:14px;">没有找到相关数据</td>
+    </tr>
+    {/if}
+    </tbody>
+</table>
+<div class="row">
+    <div class="pagination" style="float:right; margin-right:20px;">{$page}</div>
+</div>

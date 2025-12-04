@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="__PUBLIC__/admin/Huploadify/Huploadify.css"/>
+    <!-- 请勿在项目正式环境中引用该 layui.css 地址 -->
+    <link href="//unpkg.com/layui@2.9.21-rc/dist/css/layui.css" rel="stylesheet">
+</head>
+
+<script>
+    var url = "{:url('brand/lst')}";
+    var checkBrandname = "{:url('brand/checkBrandname')}";
+    var insertUrl = "{:url('brand/add')}";
+</script>
+
+<body class="gray-bg">
+<style>
+    input.error{
+        border:1px solid red;
+    }
+    span.error{
+        padding-top:10px;
+        color: #f00;
+        font-size:12px;
+    }
+
+</style>
+<div class="wrapper wrapper-content">
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{:lang('囤货库存')}</h5>
+                    <div class="hr-line-dashed"></div>
+                </div>
+                <div class="ibox-content">
+                    <table  class="layui-table" style="width: 100%;">
+                        <colgroup>
+                            <col>
+                            <col>
+                            <col>
+                        </colgroup>
+                        <thead>
+                        <tr style="background-color: #EFF4FA;">
+                            <th>SKU</th>
+                            <th>{:lang('囤货数量')}</th>
+                            <th>{:lang('库存数量')}</th>
+                        </tr>
+                        </thead>
+                        <tbody id="stockTableBody">
+                        {foreach name="info" item="v"}
+                        <tr>
+                            <td>{$v.title|htmlspecialchars}</td>
+                            <td>{$v.total|htmlspecialchars}</td>
+                            <td>{$v.stock|htmlspecialchars}</td>
+                        </tr>
+                        {/foreach}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="ibox-title">
+                    <h5>{:lang('库存明细')}</h5>
+                    <div class="hr-line-dashed"></div>
+                </div>
+                <div class="ibox-content"><table  class="layui-table" style="width: 100%">
+                    <colgroup>
+                        <col>
+                        <col>
+                        <col>
+                    </colgroup>
+                    <thead>
+                    <tr style="background-color: #EFF4FA;">
+                        <th>{:lang('时间')}</th>
+                        <th>SKU</th>
+                        <th>{:lang('类型')}</th>
+                        <th>{:lang('数量')}</th>
+                        <th>{:lang('当前数量')}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {foreach name="logs" item="log"}
+                    <tr>
+                        <td>{$log.created_at|htmlspecialchars}</td>
+                        <td>{$log.title|htmlspecialchars}</td>
+                        <td>{$log.source|htmlspecialchars}</td>
+                        <td>{$log.num|htmlspecialchars}</td>
+                        <td>{$log.after|htmlspecialchars}</td>
+                    </tr>
+                    {/foreach}
+                    </tbody>
+                </table>
+                    <div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<!-- 自定义js -->
+<script type="text/javascript" src="__PUBLIC__/admin/Huploadify/jquery.Huploadify.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/layui/2.9.21-rc/css/layui.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/layui/2.9.21-rc/layui.js"></script>
+
+<script>
+
+    $(function(){
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+    });
+
+
+    function cl(){
+        location.href = url;
+    }
+</script>
+
+
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.execute();//进行翻译-->
+<!--</script>-->
+</body></html>

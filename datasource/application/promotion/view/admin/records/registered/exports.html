@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/double-date.css" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/double-date.js"></script>
+</head>
+
+<body class="gray-bg">
+<div class="wrapper wrapper-content" id="server">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>导出文件列表</h5>
+                </div>
+
+                <div class="ibox-content">
+                    <div>
+                        <table class="table table-hover table-bordered">
+                            <thead>
+                            <tr>
+                                <th>{:lang('ID')}</th>
+                                <th>{:lang('文件名')}</th>
+                                <th>{:lang('时间段')}</th>
+                                <th>{:lang('创建时间')}</th>
+                                <th>{:lang('操作')}</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {if $list->isEmpty() == false}
+                            {foreach $list as $item}
+                            <tr>
+                                <td>{$item.id}</td>
+                                <td>{:file_exists($item.file) ? basename($item.file) : '文件不存在'}</td>
+                                <td>{$item.period_of_time}</td>
+                                <td>{$item.created_at}</td>
+                                <td>
+                                    {if file_exists($item.file)}
+                                    <a href="{:url('promotion/admin.file_download/download')}?filename={$item.file}">
+                                    <button type="button" class="btn btn-info btn-xs">
+                                        <i class="fa fa-download"></i>下载
+                                    </button>
+                                    </a>
+                                    {/if}
+                                </td>
+                            </tr>
+                            {/foreach}
+                            {else/}
+                            <tr>
+                                <td colspan="5" style="text-align:center; font-size:14px;">
+                                    {:lang('没有找到相关数据')}
+                                </td>
+                            </tr>
+                            {/if}
+                            </tbody>
+                        </table>
+                        <div class="row">
+                            <div class="pagination" style="float:right; margin-right:20px;">{$list->render()}</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/admin.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+<!-- 引入多语言切换的js -->
+<script src="https://res.zvo.cn/translate/translate.js"></script>
+<script>
+    translate.setUseVersion2(); //设置使用v2.x 版本
+    translate.selectLanguageTag.show = false;
+    translate.execute();//进行翻译
+</script>
+</body>
+</html>

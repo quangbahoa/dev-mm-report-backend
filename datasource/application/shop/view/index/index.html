@@ -1,0 +1,620 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="renderer" content="webkit">
+    <title>{:lang('商家管理')}-{$webconfig.webtitle|htmlspecialchars}</title>
+    <meta name="keywords" content="{$webconfig.keywords|htmlspecialchars}">
+    <meta name="description" content="{$webconfig.description|htmlspecialchars}">
+    <!--[if lt IE 9]>
+    <meta http-equiv="refresh" content="0;ie.html" />
+    <![endif]-->
+    <link rel="shortcut icon" href="__PUBLIC__/favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.min.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/animate.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/js/layui/css/layui.css" rel="stylesheet">
+    <script>
+        // document.cookie = "think_var=vnm; path=/";
+    </script>
+    <style>
+        body{touch-action: none;}
+        body.fixed-sidebar .navbar-static-side, body.canvas-menu .navbar-static-side{width: 220px;}
+        #page-wrapper{margin-left: 220px;}
+        .content-tabs{border: none;}
+        .navbar-fixed-top, .navbar-static-top{/* display: none; */ }
+        #content-main {/* height: calc(100% - 80px); */}
+        .navbar-form-custom{width: 250px;}
+        .fa-sign-out{font-size: 16px;font-weight: bold;color: ;}
+        .roll-right.btn-group{right: 0;}
+        .roll-right.J_tabRight {right: 40px;}
+        .roll-right.btn-group,.roll-right.btn-group button {width: 40px;}
+        .nav.nav-second-level{
+            font-size: 13px;
+        }
+        .navbar-default .nav.nav-second-level>li{
+            padding-left: 1px;
+        }
+        .nav > li > a{
+            padding-left: 10px;
+        }
+        .ibox-content {
+            padding-left: 10px;
+        }
+    </style>
+    <style>
+        .translateSelectLanguage{ width: 120px;height: 24px;font-size: 13px;border-color: #d7d7d7;border-radius: 4px;}
+    </style>
+</head>
+<body class="fixed-sidebar full-height-layout gray-bg" style="overflow:hidden">
+<div id="wrapper">
+    <!--左侧导航开始-->
+    <nav class="navbar-default navbar-static-side" role="navigation">
+        <div class="nav-close"><i class="fa fa-times-circle"></i>
+        </div>
+        <div class="sidebar-collapse">
+            <ul class="nav" id="side-menu">
+                <li class="nav-header">
+                    <div class="dropdown profile-element">
+<!--                        <span><img alt="image" class="img-logo" src="__PUBLIC__/images/logo_white.png" /></span>-->
+                        <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+                                <span class="clear">
+                               <span class="block m-t-xs"><strong class="font-bold">{$Think.session.shopsh_name|htmlspecialchars}</strong></span>
+                                <span class="text-muted text-xs block">{$Think.session.shopadmin_phone|htmlspecialchars}
+                                </span>
+                                </span>
+                        </a>
+                    </div>
+                    <div class="logo-element">{:lang('商家')}</div>
+                </li>
+
+                <li>
+                    <a class="J_menuItem" href="{:url('index/index_v3')}"><i class="fa fa-home"></i><span class="nav-label">{:lang('主页')}</span></a>
+                </li>
+                {if condition="$webconfig.open_source_goods==1"}
+                <li>
+                    <a href="#"><i class="fa fa-shopping-cart"></i><span class="nav-label">{:lang('第三方货源')}</span><span class="fa arrow"></span></a>
+                    <ul class="nav nav-second-level">
+                        <li><a class="J_menuItem" href="{:url('purchase/info')}">{:lang('账户信息')}</a></li>
+<!--                        <li><a class="J_menuItem" href="{:url('purchase/paypwd')}">{:lang('修改支付密码')}</a></li>-->
+                        <li><a class="J_menuItem" href="{:url('goods_shop/lst')}">{:lang('商品列表')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('goods_shop/goods')}">{:lang('选品库')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('purchase/order')}">{:lang('采购明细')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('purchase/balance')}">{:lang('货款明细')}</a></li>
+<!--                        <li><a class="J_menuItem" href="{:url('purchase/withdraw')}">{:lang('货款提现')}</a></li>-->
+                        <li><a class="J_menuItem" href="{:url('shop_stock/lst')}">{:lang('囤货列表')}</a></li>
+                    </ul>
+                </li>
+                {/if}
+                <li>
+                    <a href="#"><i class="fa fa-soccer-ball-o"></i><span class="nav-label">{:lang('自营商品管理')}</span><span class="fa arrow"></span></a>
+                    <ul class="nav nav-second-level">
+                        <li><a class="J_menuItem goods_lst" href="{:url('goods/lst')}">{:lang('商品列表')}</a></li>
+                        <li><a class="J_menuItem add_goods" href="{:url('goods/add')}">{:lang('添加自营商品')}</a></li>
+                        <li><a class="J_menuItem add_delivery" href="{:url('delivery/lst')}">{:lang('自营运费管理')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('shop_shdz/info')}">{:lang('售后地址设置')}</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="#"><i class="fa fa-map-signs"></i><span class="nav-label">{:lang('订单管理')}</span><span class="fa arrow"></span></a>
+                    <ul class="nav nav-second-level">
+                        <li><a class="J_menuItem" href="{:url('order/lst')}">{:lang('采购订单')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('shop_order/lst')}">{:lang('自营订单')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('shop_stock/order_list')}">{:lang('囤货订单明细')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('after_sale/lst')}">{:lang('售后订单')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('share_order/lst')}">{:lang('分享订单')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('order_settle/lst')}">{:lang('订单结算')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('comment/lst',array('filter'=>3))}">{:lang('用户评价')}</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="#"><i class="fa fa-ticket"></i><span class="nav-label">{:lang('营销中心')}</span><span class="fa arrow"></span></a>
+                    <ul class="nav nav-second-level">
+                        <li><a class="J_menuItem" href="{:url('coupon/lst')}">{:lang('优惠券')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('shop_free_delivery/index')}">{:lang('店铺免运费')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('shops/commission')}">{:lang('商品分销设置')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('recommend/lst')}">{:lang('附属联盟')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('recommend/commission')}">{:lang('联盟佣金')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('distribute_order/lst')}">{:lang('联盟订单')}</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="#"><i class="fa fa-list-alt"></i><span class="nav-label">{:lang('财务管理')}</span><span class="fa arrow"></span></a>
+                    <ul class="nav nav-second-level">
+                        <li><a class="J_menuItem" href="{:url('shop_detail/lst')}">{:lang('账户明细')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('shop_freeze_amount/index')}">{:lang('冻结金额明细')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('shop_txmx/index')}">{:lang('账户提现')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('shop_txmx/lst')}">{:lang('提现明细')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('shop_bankcard/info')}">{:lang('收款账户设置')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('shop_apply/depositList')}">{:lang('保证金充值记录')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('shop_apply/depositLog')}">{:lang('保证金变动记录')}</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="#"><i class="fa fa-bank"></i><span class="nav-label">{:lang('店铺管理')}</span><span class="fa arrow"></span></a>
+                    <ul class="nav nav-second-level">
+                        <li><a class="J_menuItem" href="{:url('shops/info')}">{:lang('店铺基本信息')}</a></li>
+                        <li><a class="J_menuItem manage_cate" href="{:url('manage_cate/lst')}">{:lang('店铺经营类目')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('shop_service/lst')}">{:lang('店铺服务项')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('banner/lst')}">{:lang('店铺广告图')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('vacation/lst')}">{:lang('假期设置')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('shop_cate/lst')}">{:lang('店铺分类管理')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('shops/ensure')}">{:lang('保证金管理')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('shops/tab1')}">Tài liệu bổ sung</a></li>
+                        <li><a class="J_menuItem" href="{:url('leave_message/lst')}">{:lang('用户留言')}</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="#"><i class="fa fa-list-alt"></i><span class="nav-label">{:lang('账户设置')}</span><span class="fa arrow"></span></a>
+                    <ul class="nav nav-second-level">
+                        <li><a class="J_menuItem" href="{:url('shop_admin/phone')}">{:lang('修改绑定手机号')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('shop_admin/email')}">{:lang('修改绑定邮箱')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('shop_admin/pwd')}">{:lang('修改登录密码')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('shop_admin/paypwd')}">{:lang('修改支付密码')}</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="#"><i class="fa fa-reply-all"></i><span class="nav-label">{:lang('支持与服务')}</span><span class="fa arrow"></span></a>
+                    <ul class="nav nav-second-level">
+                        <li><a class="J_menuItem" href="{:url('work/lst')}">{:lang('平台工单')}</a></li>
+                        <li><a class="J_menuItem" href="{:url('work/notice')}">{:lang('公告通知')}</a></li>
+                        <li><a class="J_menuItem" href="">{:lang('卖家帮助中心')}</a></li>
+                        <li><a class="" target="_bank" href="https://direct.lc.chat/18257847/">{:lang('在线客服')}</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+        </div>
+    </nav>
+    <!--左侧导航结束-->
+    <!--右侧部分开始-->
+    <div id="page-wrapper" class="gray-bg dashbard-1">
+        <div class="row border-bottom">
+            <nav class="navbar navbar-static-top" role="navigation" style="margin-bottom: 0">
+                <div class="navbar-header">
+                    <!-- <a class="navbar-minimalize minimalize-styl-2 btn btn-primary " href="#"><i class="fa fa-bars"></i> </a> -->
+
+                    <form role="search" class="navbar-form-custom">
+                        <div class="form-group">
+                            <p class="form-control" id="top-search" style="line-height:49px;"><i class="fa fa-tv"></i> {$webconfig.webtitle|htmlspecialchars}·{:lang('商家管理')}</p>
+                        </div>
+                    </form>
+                </div>
+                <ul class="nav navbar-top-links navbar-right">
+                    <li class="dropdown">
+                        <!--                            <a class="dropdown-toggle count-info" data-toggle="dropdown" href="#" aria-expanded="false">-->
+                        <!--                                <i class="fa fa-bell"></i> <span class="label label-primary">8</span>-->
+                        <!--                            </a>-->
+                        <ul class="dropdown-menu dropdown-alerts">
+                            <li>
+                                <a class="J_menuItem" href="{:url('order/lst','filter=1')}">
+                                    <div>
+                                        <i class="fa fa-comment fa-fw"></i> {:lang('待发货订单')}
+                                        <span class="pull-right text-muted small">25个</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="J_menuItem" href="{:url('order/lst','filter=4')}">
+                                    <div>
+                                        <i class="fa fa-commenting fa-fw"></i> {:lang('待付款订单')}
+                                        <span class="pull-right text-muted small">5个</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="J_menuItem" href="{:url('th_apply/lst','filter=1')}">
+                                    <div>
+                                        <i class="fa fa-commenting fa-fw"></i> {:lang('售后申请订单')}
+                                        <span class="pull-right text-muted small">5{:lang('个')}</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li class="divider"></li>
+                            <li>
+                                <div class="text-center link-block">
+
+                                    <a class="J_menuItem" href="{:url('order/lst')}" data-index="89">
+
+                                        <strong>{:lang('查看所有')} </strong>
+
+                                        <i class="fa fa-angle-right"></i>
+
+                                    </a>
+
+                                </div>
+
+                            </li>
+
+                        </ul>
+
+                    </li>
+                    <li>
+                        <span style="font-size: 20px">
+                            <select class="translateSelectLanguage" id="lang-select">
+<!--                                <option value="">Default</option>-->
+                                <option value="zh-cn">简体中文</option>
+                                <option value="en-us">English</option>
+                                <option value="vnm">Tiếng Việt</option>
+                            </select>
+                        </span>
+                    </li>
+
+                    <li class="dropdown hidden-xs">
+                        <a href="{:url('login/loginout')}" class="right-sidebar-toggle" aria-expanded="false">
+                            <i class="fa fa fa-sign-out"></i> {:lang('退出')}
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="row J_mainContent" id="content-main">
+            <iframe class="J_iframe" name="iframe0" width="100%" height="100%" src="{:url('index_v3')}" frameborder="0" data-id="index_v3.html" seamless></iframe>
+        </div>
+
+        <div class="footer">
+            <div class="text-center">{$webconfig.web_banquan|htmlspecialchars}</div>
+        </div>
+    </div>
+    <!--右侧部分结束-->
+
+</div>
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<script src="__PUBLIC__/admin/js/plugins/metisMenu/jquery.metisMenu.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<!-- 自定义js -->
+<script src="__PUBLIC__/admin/js/hplus.js?v=4.1.0"></script>
+<script type="text/javascript" src="__PUBLIC__/admin/js/contabs.js"></script>
+<!-- 第三方插件 -->
+<script src="__PUBLIC__/admin/js/plugins/pace/pace.min.js"></script>
+<script src="__PUBLIC__/layui/layui.js"></script>
+<script src="__PUBLIC__/admin/js/heartbeat.js"></script>
+<!-- 引入多语言切换的js -->
+<script src="//res.zvo.cn/translate/translate.js"></script>
+<script>
+    translate.setUseVersion2(); //设置使用v2.x 版本
+    translate.listener.start();
+    translate.selectLanguageTag.languages = 'german,french,russian,korean,portuguese,japanese,thai,spanish,english,vietnamese,chinese_simplified,chinese_traditional,arabic';
+    //translate.execute();
+</script>
+</script>
+<script>
+    var token = '{$Request.session.shopsh_token|htmlspecialchars}';
+    var avatar = '/{$Request.session.shopsh_logo|htmlspecialchars}';
+    var nickname = '{$Request.session.shopsh_name|htmlspecialchars}';
+
+    /*{if condition="get_config_value('web_url_type') neq 1"}
+    layui.use('layim', function(layim){
+        //基础配置
+        layim.config({
+
+            //获取主面板列表信息
+            init: {
+                url: "{:url('Im/getList')}" //接口地址（返回的数据格式见下文）
+                ,type: 'get' //默认get，一般可不填
+                ,data: {} //额外参数
+            }
+            //获取群员接口
+            ,members: {
+                url: "" //接口地址（返回的数据格式见下文）
+                ,type: 'get' //默认get，一般可不填
+                ,data: {} //额外参数
+            },
+            uploadFile: {
+                url: "{:url('Common/Upload/uploadPic')}"
+            }
+            ,uploadImage: {
+                url: "{:url('Common/Upload/uploadPic')}"
+            }
+            ,brief: false //是否简约模式（默认false，如果只用到在线客服，且不想显示主面板，可以设置 true）
+            ,title: '客服窗口' //主面板最小化后显示的名称
+            ,maxLength: 3000 //最长发送的字符长度，默认3000
+            ,isfriend: true //是否开启好友（默认true，即开启）
+            ,isgroup: false //是否开启群组（默认true，即开启）
+            ,right: '20px' //默认0px，用于设定主面板右偏移量。该参数可避免遮盖你页面右下角已经的bar。
+            ,chatLog: "{:url('Im/userChatLog')}" //聊天记录地址（如果未填则不显示）
+            ,find: "" //查找好友/群的地址（如果未填则不显示）
+            ,copyright: true //是否授权，如果通过官网捐赠获得LayIM，此处可填true
+        });
+
+        //建立WebSocket通讯
+        var socket = new WebSocket('ws://119.96.201.114:8273');
+
+        //连接成功时触发
+        socket.onopen = function(){
+            heartCheck.reset().start();      //心跳检测重置
+            console.log("websocket握手成功!");
+        };
+
+        //监听收到的消息
+        socket.onmessage = function(res){
+            heartCheck.reset().start();      //心跳检测重置
+            console.log('onmessage==============')
+            var data = eval("("+res.data+")");
+            console.log(data)
+            switch(data['type']){
+                // 服务端ping客户端
+                case 'ping':
+                    socket.send('{"type":"ping"}');
+                    break;
+                // 登录 更新用户列表
+                case 'init':
+                    console.log("init成功" + data.data.client_id);
+                    var client_id = data.data.client_id
+                    var sendData = {
+                        type: "bind_id",
+                        id: "{:session('shopsh_token')}",
+                        client_id:client_id,
+                    }
+                    socket.send(JSON.stringify(sendData));
+                    break;
+                case 'say':
+                    console.log('say==========');
+                    console.log(data);
+                    var msgData = {
+                        avatar: data.data.from_headimgurl,
+                        toid: data.data.fromid,
+                        id: data.data.fromid,
+                        name: data.data.from_username,
+                        sign: "2222",
+                        type: "friend",
+                        username: data.data.from_username,
+                        content: data.data.message
+                    };
+
+                    layim.getMessage(msgData); //res.data即你发送消息传递的数据（阅读：监听发送的消息）
+                    message.start();
+                    break;
+                //添加 用户
+                case 'addUser':
+                    //console.log(data.data);
+                    layim.addList(data.data);
+                    break;
+                //删除 用户
+                case 'delUser':
+                    layim.removeList({
+                        type: 'friend'
+                        ,id: data.data.id //好友或者群组ID
+                    });
+                    break;
+                // 添加 分组信息
+                case 'addGroup':
+                    // console.log(data.data);
+                    layim.addList(data.data);
+                    break;
+                case 'delGroup':
+                    layim.removeList({
+                        type: 'group'
+                        ,id: data.data.id //好友或者群组ID
+                    });
+                    break;
+                // 检测聊天数据
+                case 'chatMessage':
+                    layim.getMessage(data.data);
+
+                    break;
+                // 离线消息推送
+                case 'logMessage':
+                    setTimeout(function(){layim.getMessage(data.data)}, 1000);
+                    break;
+                // 用户退出 更新用户列表
+                case 'logout':
+                    break;
+                //聊天还有不在线
+                case 'ctUserOutline':
+                    console.log('11111');
+                    layer.msg('好友不在线', {'time' : 1000});
+                    break;
+
+            }
+        };
+
+        //layim建立就绪
+        layim.on('ready', function(res){
+
+            layim.on('sendMessage', function(res){
+                console.log('sendMessage------------');
+                console.log(res);
+                // 发送消息
+                var mine = JSON.stringify(res.mine);
+                var to = JSON.stringify(res.to);
+                var typeStr = res.mine.content.substr(0,3);
+                var messageType = '';
+                if(typeStr == 'img'){
+                    messageType = 'img';
+                }else{
+                    messageType = 'text';
+                }
+                var sendData = {
+                    type:"say",
+                    data: {
+                        userType: 'customer',
+                        fromid: "{:session('shopsh_token')}",
+                        toid: res.to.toid,
+                        message: res.mine.content,
+                        message_type: messageType
+                    }
+                };
+                socket.send( JSON.stringify(sendData) );
+
+            });
+        });
+
+
+        layim.on('chatChange', function(data){
+            // 监听每次点击的事件
+            console.log('change');
+        });
+
+        // layim.chat({ //自定义的聊天版面，可以随时调用
+        //     avatar: "/uploads/default.jpg",
+        //     id: 1,
+        //     name: "商家客服",
+        //     sign: "111222333",
+        //     type: "friend",
+        //     username: "商家客服"
+        // });
+
+        //心跳检测
+        var heartCheck = {
+            timeout: 10000,        //9分钟发一次心跳
+            timeoutObj: null,
+            serverTimeoutObj: null,
+            reset: function(){
+                clearTimeout(this.timeoutObj);
+                clearTimeout(this.serverTimeoutObj);
+                return this;
+            },
+            start: function(){
+                var self = this;
+                this.timeoutObj = setTimeout(function(){
+                    //这里发送一个心跳，后端收到后，返回一个心跳消息，
+                    //onmessage拿到返回的心跳就说明连接正常
+                    var sendData = {
+                        type: "ping",
+                        id:token
+                    }
+                    console.log(sendData);
+                    socket.send(JSON.stringify(sendData));
+                    self.serverTimeoutObj = setTimeout(function(){
+                        socket.close();
+                    },self.timeout)
+                }, this.timeout)
+            }
+        };
+
+        var message = {
+            start:function(){
+                (function (argument) {
+                    // 音频文件
+                    var src = "__PUBLIC__/message/message.mp3";
+                    // 初始化Aduio
+                    var audio = new Audio();
+                    var playPromise;
+                    audio.src = src;
+                    playPromise = audio.play();
+                    if (playPromise) {
+                        playPromise.then(() => {
+                            // 音频加载成功
+                            // 音频的播放需要耗时
+                            setTimeout(()=>{console.log("done.");}, audio.duration * 3000); // audio.duration 为音频的时长单位为秒
+                        }).catch((e) => {});
+                    }
+                })();
+            }
+        };
+
+    });
+    {/if}*/
+</script>
+
+<script>
+    const lang = {
+        setLang : function(lang) {
+            document.cookie = `think_var=${lang}; path=/`;
+        },
+        lang: function() {
+            let lang = document.cookie.match(/think_var=([^;]+)/);
+            if (lang) {
+                return lang[1];
+            } else {
+                return '';
+            }
+        }
+    }
+
+    $(function () {
+        $(`#lang-select option[value='${lang.lang()}']`).attr('selected', true)
+        $('#lang-select').change(function () {
+            lang.setLang($(this).val());
+            location.reload();
+        })
+    })
+
+    function changeActive($url) {
+        $("a.active").parent().parent().find(".J_menuItem").each(function (i) {
+            if ($(this).attr("href") == $url) {
+                $("a.active").removeClass("active");
+                $(this).addClass("active");
+            }
+        })
+    }
+
+
+</script>
+
+<!-- 引入多语言切换的js -->
+<!--<script>-->
+<!--    function setlanguage(lang) {-->
+<!--        switch (lang) {-->
+<!--            case 'vietnamese':-->
+<!--                document.cookie = "think_var=vnm; path=/";-->
+<!--                break;-->
+<!--            case 'chinese_simplified':-->
+<!--                document.cookie = "think_var=zh-cn; path=/";-->
+<!--                break;-->
+<!--            case 'english':-->
+<!--            default:-->
+<!--                document.cookie = "think_var=en-us; path=/";-->
+<!--                break;-->
+<!--        }-->
+<!--    }-->
+<!--</script>-->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,vietnamese,chinese_simplified';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    // translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+
+<!--    let lang = translate.language.getCurrent();-->
+<!--    console.log('============>', lang)-->
+
+<!--    $(function () {-->
+<!--        $(document).ready(function () {-->
+<!--            setlanguage(translate.language.getCurrent());-->
+<!--        });-->
+<!--        $('#translateSelectLanguage')-->
+<!--    })-->
+
+<!--    document.addEventListener('DOMContentLoaded', function() {-->
+<!--        setlanguage(translate.language.getCurrent());-->
+<!--        $("#translate").on("change", "#translateSelectLanguage", function() {-->
+<!--            setlanguage($(this).val());-->
+<!--        })-->
+<!--    });-->
+
+<!--    // if(lang === 'vietnamese'){-->
+<!--    //     document.cookie = "think_var=vnm; path=/";-->
+<!--    // }else if(lang === 'chinese_simplified'){-->
+<!--    //     document.cookie = "think_var=zh-cn; path=/";-->
+<!--    // }else{-->
+<!--    //     document.cookie = "think_var=en-us; path=/";-->
+<!--    // }-->
+
+<!--    $('.goods_lst').attr('href',"{:url('goods/lst')}"+"?lang="+lang)-->
+<!--    $('.add_goods').attr('href',"{:url('goods/add')}"+"?lang="+lang)-->
+<!--    $('.manage_cate').attr('href',"{:url('manage_cate/lst')}"+"?lang="+lang)-->
+<!--    $('.add_delivery').attr('href',"{:url('delivery/lst')}"+"?lang="+lang)-->
+
+<!--    // document.cookie = "think_var=vnm; path=/";-->
+<!--    </script>-->
+</body></html>

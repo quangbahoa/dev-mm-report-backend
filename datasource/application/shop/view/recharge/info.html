@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="__PUBLIC__/admin/Huploadify/Huploadify.css" />
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+
+    <!-- 引入 layui.css -->
+    <link href="__PUBLIC__/admin/js/layui-v2.9.16/css/layui.css" rel="stylesheet">
+    <!-- 引入 layui.js -->
+    <script src="__PUBLIC__/admin/js/layui-v2.9.16/layui.js"></script>
+</head>
+
+<script>
+    var addUrl = "{:url('recharge/info')}";
+
+    // 关闭弹窗
+    function closeDialog() {
+        // console.log('ddd', layer)
+        // layer.close('iframe')
+        var index = parent.layer.getFrameIndex(window.name); // 先得到当前 iframe 层的索引
+        parent.layer.close(index); // 再执行关闭
+    }
+</script>
+
+<body class="gray-bg">
+    <style>
+        .gray-bg {
+            background-color: #fff;
+        }
+
+        .flex-c-fs {
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .half {
+            width: 50%;
+        }
+
+        .flex-col {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flex-c-c {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dialog-box {
+            position: relative;
+            height: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ibox-head {
+            display: flex;
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: #ffffff;
+            z-index: 999;
+            border-bottom: 1px solid #EAEAEA;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 8px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            z-index: calc(inherit + 1);
+            cursor: pointer;
+        }
+
+        .head-bar {
+            display: flex;
+            padding: 40px 48px 24px;
+            align-items: flex-start;
+        }
+
+        .head-bar .head-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            margin-right: 16px;
+        }
+
+        .head-info .title {
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 24px;
+            letter-spacing: 0;
+            color: #000000;
+            margin-bottom: 4px;
+        }
+
+        .head-info .sub-title {
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 20px;
+            letter-spacing: 0;
+            color: #737E84;
+        }
+
+        .ibox-content {
+            padding: 0;
+            flex-grow: 1;
+
+        }
+
+        .ibox-content .my-form {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ibox-content .form-group {
+            margin: 18px 33px;
+        }
+
+        /* .ibox-content .form-group:last-child {
+            flex-grow: 1;
+            display: flex;
+            align-items: flex-end;
+        } */
+        .ibox-content .form-group .control-label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 12px;
+            line-height: 20px;
+            letter-spacing: 0%;
+            color: #000000;
+            text-align: left;
+            padding: 0;
+            /* width: 50%; */
+        }
+
+        .half .form-group {
+            margin: 0;
+        }
+
+        .half:first-child {
+            margin-right: 16px;
+        }
+
+        .my-radio input[type="radio"]:checked {
+            position: relative;
+            -webkit-appearance: none;
+            background-color: #ffffff;
+            border: 2px solid #9747FF;
+            border-radius: 50%;
+            width: 13px;
+            height: 13px;
+            margin-right: 7px;
+        }
+
+        .my-radio input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #9747FF;
+        }
+
+        .btn {
+            width: 100%;
+            height: 44px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 13px;
+            line-height: 20px;
+            letter-spacing: 0;
+            margin-right: 0px !important;
+            margin-left: 0px !important;
+        }
+
+        .hr-line {
+            border: 1px solid #EAEAEA;
+        }
+
+        .form-control {
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        .form-control:focus {
+            border-color: #9747FF !important;
+        }
+
+        .uploaded-pic {
+            display: none;
+        }
+        .uploaded-pic-inner {
+            position: relative;
+            width: 100px;
+        }
+        .uploaded-pic .pic-preview {
+            border-radius: 5px;
+        }
+        .uploaded-pic .del {
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            width: 20px;
+            height: 20px;
+            z-index: 2;
+            cursor: pointer;
+        }
+        .layui-upload-drag {
+            padding: 15px;
+        }
+
+        input.error {
+            border: 1px solid #cc5965;
+        }
+
+        span.error {
+            padding-top: 10px;
+            color: #cc5965;
+            font-size: 12px;
+        }
+    </style>
+
+    <!-- <div class="wrapper wrapper-content"> -->
+    <div class="dialog-box">
+        <!-- <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins"> -->
+        <!-- <div class="ibox-title">
+                        <h5>{:lang('余额充值')}</h5>
+                    </div> -->
+        <div class="ibox-head">
+            <div class="head-bar">
+                <img class="head-icon" src="__PUBLIC__/images/dialog/detail_icon.png" alt="" />
+                <div class="head-info">
+                    <div class="title">{:lang('余额充值')}:</div>
+                    <div class="sub-title">{:lang('余额充值')}</div>
+                </div>
+            </div>
+            <img class="close-btn" src="__PUBLIC__/images/dialog/edit_close_icon.png" alt="" onclick="closeDialog()" />
+        </div>
+
+        <div class="ibox-content">
+            <form method="post" class="form-horizontal my-form" id="form">
+                <div class="form-group">
+                    <label class="control-label">{:lang('充值金额')}：</label>
+                    <div class="">
+                        <!-- <div class="input-group"> -->
+                        <input type="text" class="form-control" name="price">
+                        <label style="margin-top: 8px;">
+                            <span
+                                style="font-weight: 400;font-size: 10px;line-height: 20px;letter-spacing: 0;color: #555555;">{:lang('货币单位')}:₫</span>
+                            <span
+                                style="font-weight: 400;font-size: 10px;line-height: 20px;letter-spacing: 0;color: #9747FF;">({:lang('越南盾')})</span>
+                        </label>
+                        <!-- </div> -->
+                    </div>
+                    <!-- <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label> -->
+                </div>
+                <div class="hr-line"></div>
+
+                <div class="form-group flex-c-fs">
+                    <label class="control-label"
+                        style="margin: 7px 8px 0px 0px; width: 50%;">{:lang('充值方式')}：</label>
+                    <div class="" id="recharge_type">
+                         <label class="radio-inline my-radio"><input type="radio" name="type" value="2">{:lang('线上充值')}</label>
+                        <label class="radio-inline my-radio"><input type="radio" name="type" value="1"
+                                checked>{:lang('线下充值')}</label>
+                    </div>
+                    <!-- <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label> -->
+                </div>
+                <div class="hr-line"></div>
+
+                <!-- <div class="adurl"></div>
+
+                            <div class="adurl" style="display:block;"> -->
+                <div class="form-group" id="card_number">
+                    <label class="control-label">{:lang('收款账户')}：</label>
+                    <!-- <div class="" style="padding-top:7px"><span>{$info.card_number|htmlspecialchars}</span></div> -->
+                    <div class="">
+                        <input type="text" value="{$info.card_number|htmlspecialchars}" readonly class="form-control">
+                    </div>
+                    <!-- <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label> -->
+                </div>
+                <div class="hr-line" id="card_number_line"></div>
+
+                <div class="flex-c-fs form-group" id="info_name">
+                    <div class="half">
+                        <div class="form-group">
+                            <label class="control-label">{:lang('用户名')}：</label>
+                            <!-- <div class="" style="padding-top:7px"><span>{$info.name|htmlspecialchars}</span></div> -->
+                            <div class="">
+                                <input type="text" value="{$info.name|htmlspecialchars}" readonly class="form-control">
+                            </div>
+                            <!-- <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label> -->
+                        </div>
+                    </div>
+                    <div class="half">
+                        <div class="form-group">
+                            <label class="control-label">{:lang('开户银行')}：</label>
+                            <!-- <div class="" style="padding-top:7px"> <span>{$info.bank_name|htmlspecialchars}</span></div> -->
+                            <div class="">
+                                <input type="text" value="{$info.bank_name|htmlspecialchars}" readonly class="form-control">
+                            </div>
+                            <!-- <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label> -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hr-line" id="info_name_line"></div>
+
+                <div class="form-group" id="upload">
+                    <label class="control-label">{:lang('上传凭证')}:</label>
+                    <!-- <div class="">
+                        <div style="margin-bottom:7px; margin-top:5px;">
+                            <img id="imageinfo" src="__PUBLIC__/admin/img/nopic.jpg" width="100" height="100"
+                                border="0" />
+                            <br />
+                            <button type="button" class="btn btn-danger btn-xs del"
+                                style="display:none;">{:lang('删除')}</button>
+                        </div>
+                        <div id="uploaderInput"></div>
+                        <input type="hidden" name="pic_id" value="">
+                        <div class="repicm" style="display:none;"></div>
+                    </div> -->
+
+                    <div class="uploaded-pic">
+                        <div class="uploaded-pic-inner">
+                            <img class="pic-preview" id="imageinfo" src="__PUBLIC__/admin/img/nopic.jpg" width="100" height="100"
+                                border="0" />
+                            <!-- <img class="del-btn del" src="__PUBLIC__/images/dialog/edit_close_icon.png" alt="" /> -->
+                            <div class="del-btn del fx-c-c">
+                                <i class="layui-icon layui-icon-clear" style="font-size: 20px; color: #cc5965;"></i> 
+                            </div>
+                        </div>
+                    </div>
+                    <div class="layui-upload-drag" style="display: block;" id="ID-upload-demo-drag">
+                        <img class="upload-icon" src="__PUBLIC__/images/uploader/upload_icon.png" alt="" width="36" height="36" style="margin-bottom: 10px;"
+                        border="0" />
+                        <div>{:lang('点击上传，或将文件拖拽到此处')}</div>
+                    </div>
+                    <input type="hidden" name="pic_id" value="">
+                    <div class="repicm" style="display:none;"></div>
+                </div>
+                <!-- <div class="hr-line"></div> -->
+                <!-- </div> -->
+
+                <div class="form-group">
+                    <!-- <div class="col-sm-4 col-sm-offset-2"> -->
+                        <button class="btn btn-primary" type="submit" id="doSubmit"
+                            style="margin-right:20px;">{:lang('保存内容')}</button>
+                    <!-- </div> -->
+                </div>
+            </form>
+        </div>
+        <!-- </div>
+            </div>
+        </div> -->
+    </div>
+
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <!-- 自定义js -->
+    <script type="text/javascript" src="__PUBLIC__/admin/Huploadify/jquery.Huploadify.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+    <script>
+        $(function () {
+            $('#recharge_type .radio-inline').click(function () {
+                // var i = $(this).index();
+                // console.log(i);
+                // $('.adurl').hide();
+                // $('.adurl').eq(i).show();
+            });
+
+            //上传图片
+            // $('#uploaderInput').Huploadify({
+            //     uploader: '{:url("Common/Upload/uploadPic")}',
+            //     method: 'post',
+            //     formData: { name: 'shop_logo' },//发送给服务端的参数，格式：{key1:value1,key2:value2}
+            //     buttonText: '{:lang("上传图像")}',
+            //     removeTimeout: 2000,
+            //     fileTypeDesc: '*.jpg;*.jpeg;*.gif;*.png;*.JPG;*.JPEG;*.GIF;*.PNG;',
+            //     fileTypeExts: '*.jpg;*.jpeg;*.gif;*.png;*.JPG;*.JPEG;*.GIF;*.PNG;',
+            //     fileObjName: 'file', //上传附件$_FILE标识
+            //     fileSizeLimit: 2048,
+            //     //showUploadedPercent:false,//是否实时显示上传的百分比，如20%
+            //     auto: true, // 开启,自动上传
+            //     multi: false, // 开启,多选文件
+            //     //开始上传
+            //     onUploadStart: function (file) {
+            //         layer.load(2);
+            //     },
+            //     onUploadSuccess: function (file, data, response) {
+            //         //解析成json对象
+            //         eval('var data=' + data);
+            //         if (data.status == 200) {
+            //             var picpath = data.data.path;
+            //             $('#imageinfo').attr('src', picpath);
+            //             $('.del').show();
+            //             $('input[name=pic_id]').val(picpath);
+            //         } else {
+            //             layer.msg(data.msg, { icon: 2, time: 2000 });
+            //         }
+            //     },
+            //     //上传完成后执行的操作
+            //     onUploadComplete: function (file) {
+            //         layer.closeAll('loading');
+            //     },
+            //     //上传错误
+            //     onUploadError: function (file, errorCode, errorMsg, errorString) {
+            //         layer.msg('{:lang("文件")}' + file.name + '{:lang("上传失败")}:' + errorString, { icon: 2, time: 2000 });
+            //     }
+            // });
+
+            // 新上传图片
+            layui.use(function () {
+                // layer.load(2);
+                var upload = layui.upload;
+                var $ = layui.$;
+                // 渲染
+                upload.render({
+                    elem: '#ID-upload-demo-drag',
+                    url: '{:url("Common/Upload/uploadPic")}', // 实际使用时改成您自己的上传接口即可。
+                    data: { name: 'shop_logo' },//发送给服务端的参数，格式：{key1:value1,key2:value2}
+                    accept: 'images', // images 图片类型 file 所有文件类型 video 视频类型 audio 音频类型
+                    choose: function(obj) {
+                        layer.load(2);
+                    },
+                    done: function (res) {
+                        console.log('图片', res)
+                        if (res.status == 200) {
+                            var picpath = res.data.path;
+                            layer.msg("{:lang('上传成功')}");
+                            $('#imageinfo').attr('src', picpath);
+                            $('.uploaded-pic').show()
+                            // $('.del').show();
+                            $('input[name=pic_id]').val(picpath);
+                            $('.layui-upload-drag').hide()
+                        } else {
+                            layer.msg(res.mess, { icon: 2, time: 2000 });
+                        }
+                        layer.closeAll('loading');
+                    }
+                });
+            });
+
+
+            $('.del').click(function () {
+                $('input[name=pic_id]').val('');
+                var picval = $('.repicm').text();
+                if (picval != '') {
+                    $('#imageinfo').attr('src', picval);
+                } else {
+                    $('#imageinfo').attr('src', '__PUBLIC__/admin/img/nopic.jpg');
+                }
+                // $('.del').hide();
+                $('.uploaded-pic').hide()
+                $('.layui-upload-drag').show()
+            });
+
+            var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+            $('#form').validate({
+                errorElement: 'span',
+                debug: true,//只验证不提交表单
+                //layer ajax提交表单
+                submitHandler: function () {
+
+                    var ii = parent.layer.load();
+
+                    // 序列化 表单数据 后提交 ，太简洁了
+                    $.ajax({
+                        url: addUrl,
+                        type: 'POST',
+                        data: $('#form').serialize(),
+                        dataType: "json",
+                        success: function (data) {
+                            if (data.status == 1) {
+                                if (data.data.pay_url) {
+                                    parent.layer.closeAll();
+                                    var window_parent = parent.window;
+                                    parent.layer.confirm("{:lang('是否支付成功?')}", {
+                                        skin: 'layui-layer-molv',
+                                        closeBtn: 0,
+                                        shadeClose: true,
+                                        btn: ["{:lang('是')}", "{:lang('否')}"] //按钮
+                                    }, function () {
+                                        window_parent.location.reload();
+                                        return false;
+                                    });
+                                    window.open(data.data.pay_url);
+                                } else {
+                                    var window_parent = parent.window;
+                                    layer.msg(data.mess, { icon: 1, time: 1000 }, function () {
+                                        var index = parent.layer.getFrameIndex(window.name);
+                                        parent.layer.close(index);
+                                        window_parent.location.reload();
+                                    });
+                                }
+                            } else {
+                                $('#doSubmit').removeAttr('disabled');
+                                layer.msg(data.mess, { icon: 2, time: 2000 });
+                                setTimeout(function () {
+                                    parent.layer.close(ii);
+                                }, 2000)
+                            }
+                        }
+                    });
+                    return false;
+                },//这是关键的语句，配置这个参数后表单不会自动提交，验证通过之后会去调用的方法
+
+                rules: {
+                    type: { required: true },
+                    price: { required: true },
+                },
+
+                messages: {
+                    type: { required: icon + '{:lang("必选")}' },
+                    price: { required: icon + '{:lang("必选")}' },
+                }
+            });
+
+            $("input[name='type']").change(function () {
+                let val = $(this).val();
+                if (val == "2") {
+                    $("#card_number").hide();
+                    $("#card_number_line").hide();
+                    $("#info_name").hide();
+                    $("#info_name_line").hide();
+                    $("#upload").hide();
+                }else{
+                    $("#card_number").show();
+                    $("#card_number_line").show();
+                    $("#info_name").show();
+                    $("#info_name_line").show();
+                    $("#upload").show();
+                }
+            });
+
+
+        });
+
+        function cl() {
+            location.href = url;
+        }
+    </script>
+
+    <!-- 引入多语言切换的js -->
+    <!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+    <!--    <script>-->
+    <!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+    <!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+    <!--    translate.selectLanguageTag.show = false;-->
+    <!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+    <!--    translate.language.setLocal('chinese_simplified');-->
+    <!--    // translate.changeLanguage('vietnamese');-->
+    <!--    translate.language.setDefaultTo('vietnamese');-->
+    <!--    //translate.execute();//进行翻译-->
+    <!--    </script>-->
+</body>
+
+</html>

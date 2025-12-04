@@ -1,0 +1,98 @@
+<script>
+	var pnum = {$pnum|htmlspecialchars};
+	{if condition="(isset($filter)) AND ($filter)"}
+	var filter = {$filter|htmlspecialchars};
+	{/if}
+	{if condition="!isset($search) OR !$search"}
+	var search = 0;
+	var goUrl = "/{$Request.module}/shop_goods/lst/filter/"+filter+".html?page="+pnum;
+	{elseif condition="isset($search) && $search" /}
+	var search = {$search|htmlspecialchars};
+	var goUrl = "/{$Request.module}/shop_goods/search.html?page="+pnum;
+	{/if}
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+                        <table class="table table-hover table-bordered">
+                            <thead>
+                                <tr>
+                                    <th style="width:5%">ID</th>
+                                    <th style="width:10%">{:lang('状态')}</th>
+                                    <th style="width:25%">Tiêu đề sản phẩm</th>
+                                    <th style="width:10%">Hình thu nhỏ</th>
+                                    <th style="width:15%">Người bán</th>
+                                    <th style="width:10%">Danh mục</th>
+                                    <th style="width:10%">Giá thị trường</th>
+                                    <th style="width:10%">{:lang('Giá bán')}</th>
+                                    <th style="width:10%">{:lang('操作')}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {if condition="$list->isEmpty() == false"}
+							{foreach name="list" item="v"}
+                                <tr>
+                                    <td>{$v.id|htmlspecialchars}</td>
+                                    <td>
+                                        {switch name="v.checked"}
+                                        {case value="0"}
+                                        <font style="color:#1992FC;">{:lang('待审核')}</font>
+                                        {/case}
+                                        {case value="1"}
+                                        <font style="color:#3aea06;">Bình thường</font>
+                                        {/case}
+                                        {case value="2"}
+                                        <font style="color:#F00;">{:lang('违规')}</font>
+                                        {/case}
+                                        {case value="3"}
+                                        <font style="color:#05d9ec;">Chờ gửi kiểm tra</font>
+                                        {/case}
+                                        {case value="4"}
+                                        <font style="color:#ffa100;">Đang kiểm tra</font>
+                                        {/case}
+                                        {case value="5"}
+                                        <font style="color:#ff5100;">Kiểm tra vi phạm</font>
+                                        {/case}
+                                        {case value="6"}
+                                        <font style="color:#ff5100;">Gỡ xuống từ hệ thống</font>
+                                        {/case}
+                                        {/switch}
+                                    </td>
+                                    <td>{$v.goods_name|htmlspecialchars}</td>
+                                    <td><img src="{$v.thumb_url|url_format|htmlspecialchars}" style="width:100px;height: 100px;"></td>
+                                    <td>{$v.shop_name|htmlspecialchars}</td>
+                                    <td>{$v.cate_name|htmlspecialchars}</td>
+                                    <td>{:display_currency_html($v.market_price)}</td>
+                                    <td>{:display_currency_html($v.shop_price)}</td>
+                                    <td>
+                                        {if condition="$v.checked neq 6"}
+                                        <button type="button" class="btn btn-success btn-xs" onclick="goods_checked({$v.id|htmlspecialchars},this);">
+                                            <i class="fa fa-paste"></i>&nbsp;
+                                            {if condition="$v.checked eq 1"}
+                                            Xem
+                                            {else /}
+                                            {:lang('审核')}
+                                            {/if}
+                                        </button>
+                                        {/if}
+                                        <button type="button" class="btn btn-success btn-xs" onclick="goods_icon({$v.id|htmlspecialchars},this);">
+                                            <i class="fa fa-paste"></i>&nbsp;Chi tiết
+                                        </button>
+                                        {if condition="$v['checked'] neq 6"}
+                                        <button type="button" class="btn btn-danger btn-xs" onclick="goods_close({$v.id|htmlspecialchars});">
+                                            <i class="fa fa-close"></i>&nbsp;Gỡ xuống
+                                        </button>
+                                        {/if}
+                                    </td>
+                                </tr>
+							{/foreach}
+							{else/}
+							<tr><td colspan="9" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+							{/if}
+                            </tbody>
+                        </table>
+                        <div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

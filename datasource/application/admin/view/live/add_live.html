@@ -1,0 +1,336 @@
+<!--
+ * @Descripttion: 
+ * @Author: cbing
+ * @Date: 2019-06-17 09:55:00
+ * @LastEditors: cbing
+ * @LastEditTime: 2019-09-09 20:27:42
+-->
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title></title>
+        <meta name="keywords" content="">
+        <meta name="description" content="">
+        <link rel="shortcut icon" href="favicon.ico"> 
+        <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+        <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+        <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+        <link rel="stylesheet" type="text/css" href="__PUBLIC__/admin/Huploadify/Huploadify.css"/>
+        <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    </head>
+
+    <script>
+        var url = "{:url('Live/lst')}";
+        var checkLivename = "{:url('live/checkLiveName')}";
+        var insertUrl = "{:url('Live/addLive')}";
+    </script>
+
+    <body class="gray-bg">
+        <style>
+            input.error{
+                border:1px solid red;
+            }
+            span.error{
+                padding-top:10px;
+                color: #f00;
+                font-size:12px;
+            }
+        </style>
+
+        <div class="wrapper wrapper-content">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="ibox float-e-margins">
+                        <div class="ibox-title">
+                            <h5>增加直播间</h5>
+                        </div>
+                        <div class="ibox-content">
+                            <form method="post" class="form-horizontal" id="form">
+
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">直播间名称:</label>
+                                    <div class="col-sm-6">
+                                        <input type="text" name="title" class="form-control">
+                                    </div>
+                                    <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                                </div>		
+                                <div class="hr-line-dashed"></div>
+<!--                                <div class="form-group">-->
+<!--                                    <label class="col-sm-2 control-label">直播商品类型:</label>-->
+<!--                                    <div class="col-sm-6">-->
+<!--                                        <select class="form-control m-b" name="type_id">-->
+<!--                                            <option value="">{:lang('请选择')}</option>-->
+<!--                                            {foreach name="typeList" id="v"}-->
+<!--                                            <option value="{$v.id|htmlspecialchars}">{$v.industry_name|htmlspecialchars}</option>-->
+<!--                                            {/foreach}-->
+<!--                                        </select>-->
+<!--                                    </div>-->
+<!--                                    <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>-->
+<!--                                </div>						-->
+<!--                                <div class="hr-line-dashed"></div>-->
+
+<!--                                <div class="form-group">-->
+<!--                                    <label class="col-sm-2 control-label">所属店铺:</label>-->
+<!--                                    <div class="col-sm-6">-->
+<!--                                        &lt;!&ndash;<input type="number" name="shop_id" class="form-control">&ndash;&gt;-->
+<!--                                        <select class="form-control m-b" name="shop_id">-->
+<!--                                            <option value="">{:lang('请选择')}</option>-->
+<!--                                            {foreach name="shopList" id="v"}-->
+<!--                                            <option value="{$v.id|htmlspecialchars}">{$v.shop_name|htmlspecialchars}</option>-->
+<!--                                            {/foreach}-->
+<!--                                        </select>-->
+<!--                                    </div>-->
+<!--                                    <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>-->
+<!--                                </div>-->
+
+                                <div class="hr-line-dashed"></div>   
+
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">直播间房号:</label>
+                                    <div class="col-sm-6">
+                                        <input type="text" name="room" class="form-control">
+                                    </div>
+                                    <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                                </div>	
+                                <div class="hr-line-dashed"></div> 
+
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">开播时间:</label>
+                                    <div class="col-sm-6">
+                                        <div class="date date1 fl" id="from" style="float:left; margin-right:25px;">
+                                            <input type="text" name="starttime" placeholder={:lang('开始时间')} class="form-control">
+                                        </div>
+                                        <div class="date fr" id="to" style="float:left;">
+                                            <input type="text" name="endtime" placeholder={:lang('结束时间')} class="form-control">
+                                        </div>
+                                    </div>
+                                    <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                                </div>
+                                <div class="hr-line-dashed"></div>   
+
+<!--                                <div class="form-group">-->
+<!--                                    <label class="col-sm-2 control-label">直播间公告:</label>-->
+<!--                                    <div class="col-sm-6">-->
+<!--                                        <textarea name="notice" class="form-control"></textarea>-->
+<!--                                    </div>-->
+<!--                                    <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>-->
+<!--                                </div>	-->
+<!--                                <div class="hr-line-dashed"></div>-->
+
+<!--                                <div class="form-group">-->
+<!--                                    <label class="col-sm-2 control-label">主播介绍:</label>-->
+<!--                                    <div class="col-sm-6">-->
+<!--                                        <textarea name="user_profile" class="form-control"></textarea>-->
+<!--                                    </div>-->
+<!--                                    <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>-->
+<!--                                </div>	-->
+<!--                                <div class="hr-line-dashed"></div>-->
+
+                                <div class="guanggao">
+                                    <div class="form-group">
+                                        <label  class="col-sm-2 control-label">上传封面图片:</label>
+                                        <div class="col-sm-6">
+                                            <div style="margin-bottom:7px; margin-top:5px;">
+                                                <img id="imageinfo" src="__PUBLIC__/admin/img/nopic.jpg" width="180" height="120" border="0" />
+                                                <br/><button type="button" class="btn btn-danger btn-xs del" style="display:none;">{:lang('删除')}</button>
+                                            </div>
+                                            <div id="uploaderInput"></div>
+                                            <input type="hidden" name="cover" value="" >
+                                        </div>
+                                    </div>
+                                    <div class="hr-line-dashed"></div>                                                                
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">选择主播:</label>
+                                    <div class="col-sm-6">
+                                        <select class="form-control m-b" name="user_id">
+                                            <option value="">{:lang('请选择')}</option>
+                                            {foreach name="user" id="v"}
+                                            <option value="{$v.id|htmlspecialchars}">{$v.user_name|htmlspecialchars}</option>
+                                            {/foreach}
+                                        </select>
+                                    </div>
+                                    <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                                </div>
+                                <div class="hr-line-dashed"></div>
+
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">是否首页推荐:</label>
+                                    <div class="col-sm-6">
+                                        <label class="radio-inline"><input type="radio" name="isrecommend" value="1">{:lang('是')}</label>
+                                        <label class="radio-inline"><input type="radio" name="isrecommend" checked="checked" value="-1">{:lang('否')}</label>
+                                    </div>
+                                </div>
+                                <div class="hr-line-dashed"></div>
+                                
+<!--                                <div class="form-group">-->
+<!--                                    <label class="col-sm-2 control-label">是否新人直播:</label>-->
+<!--                                    <div class="col-sm-6">-->
+<!--                                        <label class="radio-inline"><input type="radio" name="isnewperson" checked="checked" value="1">{:lang('是')}</label>-->
+<!--                                        <label class="radio-inline"><input type="radio" name="isnewperson" value="-1">{:lang('否')}</label>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                                <div class="hr-line-dashed"></div>-->
+                                
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">{:lang('是否开启')}:</label>
+                                    <div class="col-sm-6">
+                                        <label class="radio-inline"><input type="radio" name="isclose" checked="checked" value="0">{:lang('是')}</label>
+                                        <label class="radio-inline"><input type="radio" name="isclose" value="1">{:lang('否')}</label>
+                                    </div>
+                                </div>
+                                <div class="hr-line-dashed"></div>
+
+                                <div class="form-group">
+                                    <div class="col-sm-4 col-sm-offset-2">
+                                        <button class="btn btn-primary" type="submit" id="doSubmit">{:lang('保存')}</button>
+                                        <button class="btn btn-primary" type="button" onclick="goBackLst('/{$Request.module}/live/lst');">返回</button>
+                                        <button type="reset" class="btn btn-default">{:lang('重置')}</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- 全局js -->
+        <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+        <!-- 自定义js -->
+        <script type="text/javascript" src="__PUBLIC__/admin/Huploadify/jquery.Huploadify.js"></script>    
+        <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+        <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>	
+        <!-- iCheck -->
+        <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+        <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+        <script>
+        $(function () {
+            $('.i-checks').iCheck({
+                checkboxClass: 'icheckbox_square-green',
+                radioClass: 'iradio_square-green',
+            });
+
+            $('.guanggao').hide();
+            $('.guanggao').eq(0).show();
+            $('.adurl').hide();
+            $('.adurl').eq(0).show();
+            $('#atype .radio-inline').click(function () {
+                var i = $(this).index();
+                $('.guanggao').hide();
+                $('.guanggao').eq(i).show();
+                $('.adurl').hide();
+                $('.adurl').eq(i).show();
+            });
+
+            //上传Hình thu nhỏ
+            $('#uploaderInput').Huploadify({
+                uploader: '{:url("Common/Upload/uploadPic")}',
+                method: 'post',
+                formData: {name:'live'}, //发送给服务端的参数，格式：{key1:value1,key2:value2}
+                buttonText: "{:lang('上传图像')}",
+                removeTimeout: 2000,
+                fileTypeDesc: '*.jpg;*.jpeg;*.gif;*.png;*.JPG;*.JPEG;*.GIF;*.PNG;',
+                fileTypeExts: '*.jpg;*.jpeg;*.gif;*.png;*.JPG;*.JPEG;*.GIF;*.PNG;',
+                fileObjName: 'file', //上传附件$_FILE标识
+                fileSizeLimit: 2048,
+                //showUploadedPercent:false,//是否实时显示上传的百分比，如20%
+                auto: true, //开启,自动上传
+                multi: false, //开启,多选文件
+                //开始上传
+                onUploadStart: function (file) {
+                    layer.load(2);
+                },
+                onUploadSuccess: function (file, data, response) {
+                    //解析成json对象
+                    eval('var data=' + data);
+                    if (data.status == 200) {
+                        var picpath = data.data.path;
+                        $('#imageinfo').attr('src', picpath);
+                        $('.del').show();
+                        //  $('input[name=pic_id]').val(picpath.pic_id);
+                        $('input[name=cover]').val(picpath);
+                    } else {
+                        layer.msg(data.mess, {icon: 2, time: 2000});
+                    }
+                },
+                //上传完成后执行的操作
+                onUploadComplete: function (file) {
+                    layer.closeAll('loading');
+                },
+                //上传错误  
+                onUploadError: function (file, errorCode, errorMsg, errorString) {
+                    layer.msg('文件' + file.name + '上传失败:' + errorString, {icon: 2, time: 2000});
+                }
+            });
+
+            $('.del').click(function () {
+                $('input[name=cover]').val('');
+                $('#imageinfo').attr('src', '__PUBLIC__/admin/img/nopic.jpg');
+                $('.del').hide();
+            });
+
+            var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+            $('#form').validate({
+                errorElement: 'span',
+                debug: true, //只验证不Nộp表单
+                //layer ajaxNộp表单
+                submitHandler: function () {
+                    // 序列化 表单数据 后Nộp ，太简洁了
+                    post(insertUrl, 'POST', $('#form').serialize(), 1);
+                    return false;
+                }, //这是关键的语句，配置这个参数后表单不会自动Nộp，验证通过之后会去调用的方法
+
+                rules: {
+                    title: {
+                        required: true,
+                        remote: {
+                            url: checkLivename,
+                            type: 'post',
+                            dataType: 'json',
+                            data: {
+                                ad_name: function () {
+                                    return $('input[name=title]').val();
+                                }
+                            }
+                        }
+                    },
+                    // type_id: {required: true},
+                    // shop_id: {required: true},
+                    room: {required: true},
+                    // notice: {required: true},
+                    // user_profile: {required: true},
+                },
+
+                messages: {
+                    title: {
+                        required: icon + '必填',
+                        remote: icon + '直播间名称已存在'
+                    },
+                    // type_id: {required: icon + '必选'},
+                    // shop_id: {required: icon + '必填'},
+                    room: {required: icon + '必填'},
+                    // notice: {required: icon + '必填'},
+                    // user_profile: {required: icon + '必填'},
+                }
+            });
+        });
+
+        function cl() {
+            location.href = url;
+        }
+        </script>
+
+    <!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

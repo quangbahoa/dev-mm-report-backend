@@ -1,0 +1,122 @@
+
+<script>
+	var pnum = {$pnum|htmlspecialchars};
+	{if condition="(isset($filter)) AND ($filter)"}
+	var filter = {$filter|htmlspecialchars};
+	{/if}
+	{if condition="!isset($search) && !isset($cate_id)"}
+	var search = 0;
+	var cate_id = 0;
+	var goUrl = "/{$Request.module}/goods/lst/filter/"+filter+".html?page="+pnum;
+	{elseif condition="isset($search) && $search" /}
+	var search = {$search|htmlspecialchars};
+	var cate_id = 0;
+	var goUrl = "/{$Request.module}/goods/search.html?page="+pnum;
+	{elseif condition="isset($cate_id) && $cate_id" /}
+	var cate_id = {$cate_id|htmlspecialchars};
+	var search = 0;
+	var goUrl = "/{$Request.module}/goods/catelist/cate_id/"+cate_id+"/filter/"+filter+".html?page="+pnum;
+	{/if}
+
+    $(function(){
+        $("#checkAll").click(function () {
+            $("input[class='text_id']:checkbox").prop("checked", this.checked);
+        });
+    });
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+
+<table class="table table-hover table-bordered">
+    <thead>
+        <tr>
+            <th style="width:3%"><input type="checkbox" id="checkAll"/></th>
+            <th style="width:5%">ID</th>
+            <th style="width:8%">{:lang('状态')}</th>
+            <th style="width:12%">{:lang('商品标题')}</th>
+            <th style="width:8%">{:lang('缩略图')}</th>
+            <th style="width:11%">{:lang('店铺分类')}</th>
+            <th style="width:9%">{:lang('市场价格')}</th>
+            <th style="width:7%">{:lang('成本价格')}</th>
+            <th style="width:6%">{:lang('销售价格')}</th>
+            <th style="width:10%">{:lang('上架')}</th>
+            <th style="width:7%">{:lang('分销')}</th>
+            <th style="width:8%">{:lang('操作')}</th>
+        </tr>
+    </thead>
+    <tbody>
+    {if condition="$list->isEmpty() == false"}
+    {foreach name="list" item="v"}
+        <tr>
+            <td><input type="checkbox" id="goods_id" class="text_id" name="id[]" value="{$v.id|htmlspecialchars}" /></td>
+            <td>{$v.id|htmlspecialchars}</td>
+            <td>
+                {switch name="v.checked"}
+                {case value="0"}
+                <font style="color:#1992FC;">{:lang('待审核')}</font>
+                {/case}
+                {case value="1"}
+                <font style="color:#3aea06;">{:lang('正常')}</font>
+                {/case}
+                {case value="2"}
+                <font style="color:#F00;">{:lang('违规')}</font>
+                {/case}
+                {case value="3"}
+                <font style="color:#05d9ec;">{:lang('待送检')}</font>
+                {/case}
+                {case value="4"}
+                <font style="color:#ffa100;">{:lang('送检中')}</font>
+                {/case}
+                {case value="5"}
+                <font style="color:#ff5100;">{:lang('检查违规')}</font>
+                {/case}
+                {case value="6"}
+                <font style="color:#ff5100;">{:lang('后台下架')}</font>
+                {/case}
+                {/switch}
+            </td>
+            <td>{$v.goods_name|htmlspecialchars}</td>
+            <td><img src="{$v.thumb_url|htmlspecialchars}" width="80px" height="80px"/></td>
+            <td>{$v.cate_name|htmlspecialchars}</td>
+            <td>{:display_currency_html($v.market_price)}</td>
+            <td>{:display_currency_html($v.cost_price)}</td>
+            <td>{:display_currency_html($v.shop_price)}</td>
+            <td>
+            {if condition="$v['status'] eq 1"}
+            <button class="btn btn-primary btn-xs" type="button" onclick="change({$v.id|htmlspecialchars},'status',this);"><i class="fa fa-check"></i></button>
+            {elseif condition="$v['status'] eq 2" /}
+            <button class="btn btn-danger btn-xs" type="button" onclick="change({$v.id|htmlspecialchars},'status',this);"><i class="fa fa-times"></i></button>
+            {/if}
+            </td>
+            <td>
+                {if condition="$v['fenxiao'] eq 2"}
+                <button class="btn btn-primary btn-xs" type="button" onclick="change({$v.id|htmlspecialchars},'fenxiao',this);"><i class="fa fa-check"></i></button>
+                {elseif condition="$v['fenxiao'] eq 1" /}
+                <button class="btn btn-danger btn-xs" type="button" onclick="change({$v.id|htmlspecialchars},'fenxiao',this);"><i class="fa fa-times"></i></button>
+                {/if}
+            </td>
+            <td>
+                <button type="button" class="btn btn-primary btn-xs" onclick="editgoods({$v.id|htmlspecialchars},this);"><i class="fa fa-pencil"></i>&nbsp;{:lang('编辑')}</button>
+                <button type="button" class="btn btn-danger btn-xs" onclick="recycle({$v.id|htmlspecialchars},this,'{:lang("确定放进回收站么?")}','{:lang("确定")}','{:lang("取消")}');"><i class="fa fa-close"></i>&nbsp;{:lang('回收站')}</button>
+                {if condition="$v['checked'] eq 3"}
+                <button type="button" class="btn btn-success btn-xs" onclick="send({$v.id|htmlspecialchars},this);"><i class="fa fa-paper-plane"></i>&nbsp;{:lang('送检')}</button>
+                {/if}
+            </td>
+        </tr>
+    {/foreach}
+    {else/}
+    <tr><td colspan="8" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+    {/if}
+    </tbody>
+</table>
+<div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

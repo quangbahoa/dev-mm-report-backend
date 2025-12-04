@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/double-date.css" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/double-date-us.js"></script>
+</head>
+
+<style>
+    .fx-c-fs {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+    }
+    .btn-group {
+        width: 1300px;
+        display: flex;
+        flex-wrap: wrap;
+        /* margin-bottom: 25px; */
+    }
+
+    .qiehuan {
+        min-width: 120px;
+        border-radius: 5px;
+        background-color: #F5F5F5;
+        color: #3A4651;
+        font-size: 13px;
+        padding: 4px 0;
+        margin-top: 15px;
+        margin-right: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .checked {
+        background-color: #9747FF;
+        color: #ffffff;
+    }
+</style>
+
+<body class="gray-bg" >
+    <div class="wrapper wrapper-content" id="server">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>{:lang('货款明细列表')}</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <div class="row">
+                            <div class="col-sm-5">
+                                <div class="btn-group">
+                                    <a href="{:url('purchase/balance',array('filter'=>0))}"><div class="qiehuan{if $filter == 0} checked{/if}">{:lang('全部')}</div></a>
+                                    <a href="{:url('purchase/balance',array('filter'=>1))}"><div class="qiehuan{if $filter == 1} checked{/if}">{:lang('收入')}</div></a>
+                                    <a href="{:url('purchase/balance',array('filter'=>2))}"><div class="qiehuan{if $filter == 2} checked{/if}">{:lang('支出')}</div></a>
+                                </div>
+                            </div>
+                            <div class="row col-sm-12" style="margin-top: 10px;margin-bottom: 25px;">
+                                <form action="{:url('purchase/balance')}" method="post" id="form_search">
+                                    <div style="display: flex;align-items: flex-start;justify-content: flex-end;">
+                                        <div class="input-group col-sm-5 row" style="display: flex;align-items: flex-start;">
+                                            <div class="layui-input-inline col-md-6 col-sm-6 date" id="from">
+                                                <input style="width: 100%;" type="text" name="start" readonly="readonly" placeholder="{:lang('开始时间')}" {if condition="isset($start)"}value="{:date('Y-m-d',$start)}"{/if} class="date-check">
+                                            </div>
+                                            <div style="margin: 0 0px 20px;">~</div>
+                                            <div class="layui-input-inline col-md-6 col-sm-6 date" id="to">
+                                                <input style="width: 100%;" type="text" name="end" readonly="readonly" placeholder="{:lang('结束时间')}" {if condition="isset($end)"}value="{:date('Y-m-d',$end)}"{/if} class="date-check">
+                                            </div>
+                                        </div>
+    
+                                        <div style="font-size:15px;margin: 0 14px;">
+                                            <select style="min-width: 150px;height:30px; line-height:30px; border:1px solid #e5e6e7;" name="type">
+                                                <option value="10" {if condition="$type eq 10"}selected="selected"{/if}>{:lang('全部')}</option>
+                                                <option value="1" {if condition="$type eq 1"}selected="selected"{/if}>{:lang('购买支付')}</option>
+                                                <option value="2" {if condition="$type eq 2"}selected="selected"{/if}>{:lang('订单退款')}</option>
+                                                <option value="3" {if condition="$type eq 3"}selected="selected"{/if}>{:lang('线下充值')}</option>
+                                                <option value="4" {if condition="$type eq 4"}selected="selected"{/if}>{:lang('线上充值')}</option>
+                                                <option value="5" {if condition="$type eq 5"}selected="selected"{/if}>{:lang('提现')}</option>
+                                                <option value="6" {if condition="$type eq 6"}selected="selected"{/if}>{:lang('后台操作')}</option>
+                                                <option value="7" {if condition="$type eq 7"}selected="selected"{/if}>{:lang('采购支付')}</option>
+                                            </select>
+                                        </div>
+    
+                                        <div>
+                                            <div class="input-group">
+                                                <button type="submit" class="btn btn-sm btn-primary" style="width: 100%;">{:lang('搜索')}</button></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <div id="ajaxpagetest">
+                        {include file="purchase/balance/ajaxpage" /}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/admin_vnm.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

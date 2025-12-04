@@ -1,0 +1,53 @@
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+    <table class="table table-hover table-bordered">
+        <thead>
+            <tr>
+                <th style="width:10%">{:lang('状态')}</th>
+                <th style="width:20%">{:lang('类型')}</th>
+                <th style="width:15%">{:lang('原余额')}</th>
+                <th style="width:15%">{:lang('新余额')}</th>
+                <th style="width:20%">{:lang('变更金额')}</th>
+                <th style="width:20%">{:lang('时间')}</th>
+            </tr>
+        </thead>
+        <tbody>
+        {if condition="$list->isEmpty() == false"}
+        {foreach name="list" item="v"}
+            <tr>
+                <td>{if condition="$v['status'] eq 1"}{:lang('收入')}{elseif condition="$v['status'] eq 2"/}{:lang('支出')}{/if}</td>
+                <td>
+                    {switch name="v.type"}
+                    {case value="1"}{:lang('购买支付')}{/case}
+                    {case value="2"}{:lang('退款')}{/case}
+                    {case value="3"}{:lang('线下充值')}{/case}
+                    {case value="4"}{:lang('线上充值')}{/case}
+                    {case value="5"}{:lang('提现')}{/case}
+                    {case value="6"}{:lang('后台操作')}
+                    {:lang('后台')}<br>{:lang('操作员')}:{$v.phone|htmlspecialchars}<br>IP:{$v.ip|htmlspecialchars}
+                    {/case}
+                    {case value="7"}{:lang('采购支付')}{/case}
+                    {/switch}
+                </td>
+                <td>{:display_currency_html($v.old_balance)}</td>
+                <td>{:display_currency_html($v.new_balance)}</td>
+                <td>{:display_currency_html($v.amount)}</td>
+                <td>{:date('Y-m-d H:i:s',$v.create_time)}</td>
+            </tr>
+        {/foreach}
+        {else/}
+        <tr><td colspan="6" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+        {/if}
+        </tbody>
+    </table>
+    <div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

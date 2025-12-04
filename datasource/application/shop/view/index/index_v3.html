@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <!-- Morris -->
+    <link href="__PUBLIC__/admin/css/plugins/morris/morris-0.4.3.min.css" rel="stylesheet">
+    <!-- Gritter -->
+    <link href="__PUBLIC__/admin/js/plugins/gritter/jquery.gritter.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/animate.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/Highcharts/highcharts.js"></script>
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <!-- layui -->
+    <link href="__PUBLIC__/admin/js/layui/css/layui.css?v=4.1.0" rel="stylesheet">
+
+    <style>
+        .row {
+            margin: 0px !important;
+        }
+
+        .row > div {
+           margin-top: 15px;
+           margin-bottom: 15px;
+        }
+
+        .block-in-margins {
+            width: 100%;
+            min-height: 400px;
+            background-color: #FFFFFF;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .block-in-margins > .block-in-title {
+            height: 50px;
+            line-height: 50px;
+            width: 100%;
+            padding: 0px 16px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .block-in-margins > .block-in-title > .left {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333333;
+        }
+
+        .block-in-margins > .block-in-title > .right {
+            font-size: 12px;
+            font-weight: 600;
+            color: #e2e2e2;
+            cursor: pointer;
+        }
+
+        .block-in-row-0 {
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-start;
+            /* align-items: flex-start; */
+            flex-wrap: wrap;
+        }
+
+        .block-in-row-0 img {
+            width: 64px;
+            height: 64px;
+        }
+
+        .item-in-block {
+            width: 50%;
+            height: 100px;
+            box-sizing: border-box;
+            padding: 16px;
+            border-radius: 4px;
+            background-color: #FFFFFF;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .in-block-title {
+            margin-left: 12px;
+        }
+
+        .in-block-title > .row-1 {
+            font-size: 12px;
+            font-weight: bold;
+            color: #666666;
+        }
+        .in-block-title > .row-2 {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333333;
+            margin-top: 6px;
+        }
+        .in-block-title > .row-3 {
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .in-block-title > .row-3 > .text-1 {
+            font-weight: bold;
+            color: #333333;
+        }
+
+        .in-block-title > .row-3 > .text-1 {
+            font-weight: 400;
+            color: #999999;
+        }
+
+        .user-info {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 16px;
+        }
+
+        .user-info .row-1 {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+        }
+
+        .user-info-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50px;
+        }
+
+        .user-info .row-1 .left {
+            flex: 3;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333333;
+            text-align: left;
+        }
+
+        .user-info .row-1 .right {
+            flex: 7;
+            font-size: 14px;
+            font-weight: 400;
+            color: #666666;
+            text-align: right;
+        }
+
+        .layui-table {
+            width: 100% !important;
+        }
+
+        .layui-table-view,
+        .layui-table-header {
+            border-color: transparent !important;
+            border-style: none !important;
+        }
+
+        .layui-table thead tr {
+            background-color: transparent !important;
+        }
+
+        .layui-table tr {
+            height: 54px;
+        }
+
+        .layui-table-cell {
+            height: 44px !important;
+            line-height: 44px !important;
+        }
+
+    </style>
+
+</head>
+
+<body class="gray-bg">
+    <div class="wrapper wrapper-content">
+        <div class="row">
+            <div class="col-sm-8">
+                <div class="block-in-margins" style="min-width:800px;">
+                    <div class="block-in-title">
+                        <span class="left">{:lang('成交统计')}</span>
+                    </div>
+                    <div id="container" style="min-width:800px;height:350px;"></div>
+                </div>
+            </div>
+
+            <div class="col-sm-4">
+                <div class="block-in-margins" style="min-width:400px;height:400px" >
+                    <div class="block-in-title">
+                        <span class="left">{:lang('数据统计')}</span>
+                    </div>
+                    <div class="block-in-row-0">
+                        <div class="item-in-block">
+                            <img src="__PUBLIC__/images/tool_1_3.png" alt="">
+                            <div class="in-block-title">
+                                <div class="row-1">{:lang('今日销售额')}</div>
+                                <div class="row-2">{:display_currency_html($data.today_money)}</div>
+                            </div>
+                        </div>
+                        <div class="item-in-block">
+                            <img src="__PUBLIC__/images/tool_2_2.png" alt="">
+                            <div class="in-block-title">
+                                <div class="row-1">{:lang('今日订单数')}</div>
+                                <div class="row-2">{$data.today_order|htmlspecialchars}</div>
+                            </div>
+                        </div>
+                        <div class="item-in-block">
+                            <img src="__PUBLIC__/images/tool_2_2.png" alt="">
+                            <div class="in-block-title">
+                                <div class="row-1">{:lang('今日超时订单数')}</div>
+                                <div class="row-2">{$data.today_out|htmlspecialchars}</div>
+                            </div>
+                        </div>
+                        <div class="item-in-block">
+                            <img src="__PUBLIC__/images/tool_3_4.png" alt="">
+                            <div class="in-block-title">
+                                <div class="row-1">{:lang('今日访客数')}</div>
+                                <div class="row-2">{$data.today_browse|htmlspecialchars}</div>
+                            </div>
+                        </div>
+                        <div class="item-in-block">
+                            <img src="__PUBLIC__/images/tool_1_7.png" alt="">
+                            <div class="in-block-title">
+                                <div class="row-1">{:lang('待处理订单数')}</div>
+                                <div class="row-2">{$data.wait_order|htmlspecialchars}</div>
+                            </div>
+                        </div>
+                        <div class="item-in-block">
+                            <img src="__PUBLIC__/images/tool_2_5.png" alt="">
+                            <div class="in-block-title">
+                                <div class="row-1">{:lang('待售后数量')}</div>
+                                <div class="row-2">{$data.after_sale|htmlspecialchars}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="col-sm-8">
+                <div class="block-in-margins" style="min-width: 800px;height: 400px">
+                    <div class="block-in-title">
+                        <span class="left">{:lang('公告')}</span>
+                        <!-- <a href="right">查看更多>></a> -->
+                        <span class="right"><a href="{:url('work/notice')}">{:lang('查看更多')}>></a></span>
+                    </div>
+                    <div id="month_container" ></div>
+                </div>
+            </div>
+
+            <div class="col-sm-4">
+                <div class="block-in-margins">
+                    <div class="block-in-title">
+                        <span class="left">{:lang('店小二信息')}</span>
+                    </div>
+                    <div class="user-info" style="min-width:400px;height:350px">
+                        <div class="row-1">
+                            <img class="user-info-img" src="{$shop_waiter.img|htmlspecialchars}" alt="" srcset="">
+                        </div>
+                        <div class="row-1">
+                            <div class="left">
+                                <span>{:lang('昵称')}</span>
+                            </div>
+                            <div class="right">
+                                <span>{$shop_waiter.name|htmlspecialchars}</span>
+                            </div>
+                        </div>
+                        <div class="row-1">
+                            <div class="left">
+                                <span>{:lang('电话')}</span>
+                            </div>
+                            <div class="right">
+                                <span>{$shop_waiter.phone|htmlspecialchars}</span>
+                            </div>
+                        </div>
+                        <div class="row-1">
+                            <div class="left">
+                                <span>{:lang('邮箱')}</span>
+                            </div>
+                            <div class="right">
+                                <span>{$shop_waiter.email|htmlspecialchars}</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 全局js -->
+
+    <!-- Flot -->
+    <script src="__PUBLIC__/admin/js/plugins/flot/jquery.flot.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/flot/jquery.flot.tooltip.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/flot/jquery.flot.spline.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/flot/jquery.flot.resize.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/flot/jquery.flot.pie.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/flot/jquery.flot.symbol.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js?v=3.0.1"></script>
+
+    <!-- Peity -->
+    <script src="__PUBLIC__/admin/js/plugins/peity/jquery.peity.min.js"></script>
+    <script src="__PUBLIC__/admin/js/demo/peity-demo.js"></script>
+    <!-- 自定义js -->
+    <script src="__PUBLIC__/admin/js/content.js?v=1.0.0"></script>
+    <!-- jQuery UI -->
+    <script src="__PUBLIC__/admin/js/plugins/jquery-ui/jquery-ui.min.js"></script>
+    <!-- Jvectormap -->
+    <script src="__PUBLIC__/admin/js/plugins/jvectormap/jquery-jvectormap-1.2.2.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/jvectormap/jquery-jvectormap-world-mill-en.js"></script>
+    <!-- EayPIE -->
+    <script src="__PUBLIC__/admin/js/plugins/easypiechart/jquery.easypiechart.js"></script>
+    <!-- Sparkline -->
+    <script src="__PUBLIC__/admin/js/plugins/sparkline/jquery.sparkline.min.js"></script>
+    <!-- Sparkline demo data  -->
+    <script src="__PUBLIC__/admin/js/demo/sparkline-demo.js"></script>
+    <!-- layui -->
+    <script src="__PUBLIC__/admin/js/layui/layui.all.js"></script>
+
+    <script>
+        layui.use('table', function () {
+            var table = layui.table;
+            let notice = JSON.parse('{$notice|htmlspecialchars}');
+            if(notice.length<=0){
+                return false;
+            }
+            // 已知数据渲染
+            var inst = table.render({
+                elem: '#month_container',
+                height: 350,
+                cols: [[ //标题栏
+                    { field: 'id', title: "{:lang('ID')}", width: 120, sort: true },
+                    { field: 'title', title: "{:lang('公告标题')}", width: 520 ,templet:function (d){
+                            return '<span onclick="work_detail(' + d.id + ')">' + d.title +'</span>'
+                        }},
+                    { field: 'time', title: "{:lang('发布时间')}", minWidth: 180 }
+                ]],
+                data: notice,
+                skin: 'nob', // 表格风格
+                even: false,
+                page: false, // 是否显示分页
+                limit: 5 // 每页默认显示的数量
+            });
+        });
+
+        //详情，审核
+        function work_detail(id){
+            layer.open({
+                type : 2,
+                title : "{:lang('详情')}",
+                shadeClose : true,
+                shade : 0.5,
+                area : ['1000px','750px'],
+                content :'/{$Request.module}/work/notice_detail/id/'+id
+            });
+        }
+
+        $(function () {
+            let data = JSON.parse('{$order|htmlspecialchars}');
+            let month_day = JSON.parse('{$month_day|htmlspecialchars}');
+            let month_total = '{:display_currency_html($month_total)}';
+            var chart = Highcharts.chart('container', {
+            	chart: {
+            		type: 'spline' // 'line'
+            	},
+            	title: {
+            		text: "{:lang('本月成交金额')}"
+            	},
+            	subtitle: {
+            		text: month_total
+            	},
+            	credits:{
+            	    enabled: false
+            	},
+            	xAxis: {
+            		categories: month_day
+            	},
+            	yAxis: {
+            		title: {
+            			text: ''
+            		}
+            	},
+            	plotOptions: {
+            		line: {
+            			dataLabels: {
+            				// 开启数据标签
+            				enabled: true
+            			},
+            			// 关闭鼠标跟踪，对应的提示框、点击事件会失效
+            			enableMouseTracking: false
+            		}
+            	},
+                colors: ['#e87e0d', '#780ae5', '#ee0828', '#b450b9'],
+            	series: [
+                    {
+            		    name: 'Month order',
+            		    data: data.order
+            	    },
+                    {
+            		    name: 'Month visitor',
+            		    data: data.user
+            	    },
+                    {
+                        name: 'Month deal order',
+                        data: data.send
+                    },
+                    {
+                        name: 'Month Overdue order',
+                        data: data.timeout
+                    }
+                ]
+            });
+        });
+
+    </script>
+
+    <!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--        translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--        translate.selectLanguageTag.languages = 'english,vietnamese';-->
+<!--        translate.selectLanguageTag.show = false;-->
+<!--        translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--        translate.language.setLocal('chinese_simplified');-->
+<!--        // translate.changeLanguage('vietnamese');-->
+<!--        translate.language.setDefaultTo('vietnamese');-->
+<!--        //translate.execute();//进行翻译-->
+<!--        translate.request.listener.start();-->
+<!--    </script>-->
+
+<!--    <script src="https://res.zvo.cn/request/request.js"></script>-->
+<!--    <script>-->
+<!--        request.get('{$webconfig['weburl']}/shop/index/index_v3.html', {}, function (data) {-->
+<!--            translate.request.listener.start();-->
+<!--            //translate.execute();    //进行翻译-->
+<!--        });-->
+<!--    </script>-->
+</body>
+
+</html>

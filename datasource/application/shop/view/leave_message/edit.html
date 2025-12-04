@@ -1,0 +1,262 @@
+<!--
+ * @Descripttion: 
+ * @Author: cbing
+ * @Date: 2019-09-15 16:11:04
+ * @LastEditors: cbing
+ * @LastEditTime: 2019-09-15 16:12:15
+ -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico"> 
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/plugins/iCheck/custom.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/animate.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+</head>
+<script>
+var url = "{:url('leave_message/lst')}";
+var updateUrl = "{:url('leave_message/edit')}";
+
+// 关闭弹窗
+function closeDialog() {
+    // console.log('ddd', layer)
+    // layer.close('iframe')
+    var index = parent.layer.getFrameIndex(window.name); // 先得到当前 iframe 层的索引
+    parent.layer.close(index); // 再执行关闭
+}
+</script>
+
+<body class="gray-bg">
+<style>
+    .gray-bg {
+        background-color: #fff;
+    }
+    .dialog-box {
+        height: inherit;
+        display: flex;
+        flex-direction: column;
+    }
+    .ibox-head {
+        position: relative;
+    }
+    .close-btn {
+        position: absolute;
+        top: 8px;
+        right: 16px;
+        width: 32px;
+        height: 32px;
+        z-index: calc(inherit + 1);
+        cursor: pointer;
+    }
+    .head-bar {
+        display: flex;
+        padding: 40px 48px 24px;
+        align-items: flex-start;
+    }
+    .head-bar .head-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        margin-right: 16px;
+    }
+    .head-info .title {
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 0;
+        color: #000000;
+        margin-bottom: 4px;
+    }
+    .head-info .sub-title {
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 20px;
+        letter-spacing: 0;
+        color: #737E84;
+    }
+
+    .ibox-content {
+        padding: 0;
+        flex-grow: 1;
+        
+    }
+    .ibox-content .my-form {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+    .ibox-content .form-group {
+        margin: 18px 33px;
+    }
+    .ibox-content .form-group:last-child {
+        flex-grow: 1;
+        display: flex;
+        align-items: flex-end;
+    }
+    .ibox-content .form-group label {
+        margin-bottom: 8px;
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 20px;
+        letter-spacing: 0%;
+        color: #000000;
+    }
+    .btn {
+        width: 100%;
+        height: 44px;
+        border-radius: 5px;
+        font-weight: 600;
+        font-size: 13px;
+        line-height: 20px;
+        letter-spacing: 0;
+        margin-right: 15px!important;
+        margin-left: 15px!important;
+    }
+    .hr-line {
+        border: 1px solid #EAEAEA;
+    }
+    .form-control {
+        border-radius: 5px;
+    }
+
+    .form-control:focus {
+        border-color: #9747FF!important;
+    }
+    span.error{
+        padding-top: 10px;
+        color: #cc5965;
+        font-size: 12px;
+    }
+</style>
+    <!-- <div class="wrapper wrapper-content"> -->
+    <div class="dialog-box">
+        <!-- <div class="row"> -->
+            <!-- <div class="col-sm-12"> -->
+                <!-- <div class="ibox float-e-margins"> -->
+                    <!-- <div class="ibox-title">
+                        <h5>{:lang('回复用户留言')}</h5>
+                    </div> -->
+
+                    <div class="ibox-head">
+                        <div class="head-bar">
+                            <img class="head-icon" src="__PUBLIC__/images/dialog/edit_icon.png" alt="" />
+                            <div class="head-info">
+                                <div class="title">{:lang('编辑')}:</div>
+                                <div class="sub-title">{:lang('回复用户留言')}</div>
+                            </div>
+                        </div>
+                        <img class="close-btn" src="__PUBLIC__/images/dialog/edit_close_icon.png" alt="" onclick="closeDialog()" />
+                    </div>
+
+                    <div class="ibox-content">
+                        <form method="post" class="form-horizontal my-form" id="form">
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('用户名')}:</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="user_name" value="{$info.user_name|htmlspecialchars}" readonly class="form-control">
+                                </div>
+                            </div>
+                            <div class="hr-line"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('留言内容')}:</label>
+                                <div class="col-sm-6">
+                                    <textarea style="height: auto; resize: vertical;" readonly name="content" class="form-control">{$info.content|htmlspecialchars}</textarea>
+                                </div>
+                            </div>
+                            <div class="hr-line"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('留言回复')}:</label>
+                                <div class="col-sm-6">
+                                    <textarea rows="5" style="height: auto; resize: vertical;" name="reply" class="form-control">{$info.reply|htmlspecialchars}</textarea>
+                                </div>
+                            </div>
+                            <!-- <div class="hr-line"></div> -->
+
+                            <input type="hidden" name="id" value="{$info.id|htmlspecialchars}" />
+                            
+                            <div class="form-group">
+                                <!-- <div class="col-sm-4 col-sm-offset-2"> -->
+                                    <button class="btn btn-primary" type="submit" id="doSubmit" style="margin-right:20px;">{:lang('保存')}</button>
+                                <!-- </div> -->
+                            </div>
+                        </form>
+                    </div>
+                <!-- </div> -->
+            <!-- </div> -->
+        <!-- </div> -->
+    </div>
+        
+    <!-- </div> -->
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <!-- 自定义js -->
+    <script type="text/javascript" src="__PUBLIC__/admin/Huploadify/jquery.Huploadify.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>	
+    <script src="__PUBLIC__/admin/js/content.js?v=1.0.0"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+	 <script>	
+    	$(function(){    		
+            $('.i-checks').iCheck({
+                checkboxClass: 'icheckbox_square-green',
+                radioClass: 'iradio_square-green',
+            });
+
+    	    var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+        	$('#form').validate({
+	            errorElement : 'span',
+	        	debug: true,//只验证不提交表单
+	            //layer ajax提交表单
+	            submitHandler:function(){
+	               // 序列化 表单数据 后提交 ，太简洁了
+	            	post(updateUrl,'POST',$('#form').serialize(),1);
+	                return false;
+	            },//这是关键的语句，配置这个参数后表单不会自动提交，验证通过之后会去调用的方法
+
+                rules:{
+                    reply:{
+                        required:true,
+                    },
+
+                },
+
+                messages:{
+                    reply:{
+                        required:icon+"{:lang('必填')}",
+                    },
+                }
+            });
+      }); 
+
+      function cl(){
+    	  parent.location.href = url;
+      }
+    </script>
+
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

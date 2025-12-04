@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="__PUBLIC__/admin/Huploadify/Huploadify.css"/>
+    <script type="text/javascript" charset="utf-8" src="__PUBLIC__/ueditor/ueditor.config.js"></script>
+    <script type="text/javascript" charset="utf-8" src="__PUBLIC__/ueditor/ueditor.all.js"> </script>
+    <script type="text/javascript" charset="utf-8" src="__PUBLIC__/ueditor/lang/zh-cn/zh-cn.js"></script>
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/jquery-ui-1.10.4.custom.min.js"></script>
+    <style>
+        input.error{
+            border:1px solid red;
+        }
+        span.error{
+            padding-top:10px;
+            color: #f00;
+            font-size:12px;
+        }
+        .remarks{
+            color:#ff0000;
+            font-size: 16px;
+        }
+        .spec_item_thumb{
+            position: relative;
+        }
+        .spec_item_thumb i {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+        input[type=text][format=currency]{
+            display: inline;
+        }
+    </style>
+</head>
+
+
+<script>
+    {if condition="isset($pnum)"}
+    var pnum = {$pnum|htmlspecialchars};
+    {else/}
+    var pnum = 1;
+    {/if}
+    {if condition="isset($filter)"}
+    var filter = {$filter|htmlspecialchars};
+    {else/}
+    var filter = 0;
+    {/if}
+
+    {if condition="!isset($search) && !isset($cate_id)"}
+    var url = "/{$Request.module}/goods_shop/lst/filter/"+filter+".html?page="+pnum;
+    {elseif condition="isset($search) && $search" /}
+    var url = "/{$Request.module}/goods_shop/search.html?page="+pnum;
+    {elseif condition="isset($cate_id) && $cate_id" /}
+    var cate_id = {$cate_id|htmlspecialchars};
+    var url = "/{$Request.module}/goods_shop/catelist/cate_id/"+cate_id+"/filter/"+filter+".html?page="+pnum;
+    {/if}
+    var updateUrl = "{:url('goods_shop/post')}";
+</script>
+
+<body class="gray-bg">
+<div class="wrapper wrapper-content">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{:lang('编辑商品')}</h5>
+                </div>
+                <div class="ibox-content">
+                    <form method="post" enctype="multipart/form-data" class="form-horizontal" id="form">
+                        <div class="tabs-container">
+                            <ul class="nav nav-tabs">
+                                <li class="active"><a data-toggle="tab" href="#tab_basic" aria-expanded="true">{:lang('基本信息')}</a></li>
+                                <li class=""><a data-toggle="tab" href="#tab_option" aria-expanded="false">{:lang('库存')}/{:lang('规格')}</a></li>
+                                <li class=""><a data-toggle="tab" href="#tab_parameter" aria-expanded="false">{:lang('参数')}</a></li>
+                                <li class=""><a data-toggle="tab" href="#tab_des" aria-expanded="false">{:lang('商品详情')}</a></li>
+                                <li class=""><a data-toggle="tab" href="#tab_pic" aria-expanded="false">{:lang('商品图片')}</a></li>
+                            </ul>
+                            <div class="tab-content">
+                                <div id="tab_basic" class="tab-pane active">{include file="goods_shop/tab/basic"/}</div>
+                                <div id="tab_option" class="tab-pane">{include file="goods_shop/tab/option"/}</div>
+                                <div id="tab_parameter" class="tab-pane">{include file="goods_shop/tab/parameter"/}</div>
+                                <div id="tab_des" class="tab-pane">{include file="goods_shop/tab/des"/}</div>
+                                <div id="tab_pic" class="tab-pane">{include file="goods_shop/tab/pic"/}</div>
+                            </div>
+
+                            <input name="id" type="hidden" value="{$goodss.id|htmlspecialchars}" >
+
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-2" style="margin-top:20px; margin-left:0%;">
+                                <button class="btn btn-primary" type="submit" id="doSubmit">{:lang('保存内容')}</button>
+                                <button class="btn btn-primary" type="button" onclick="goBackLst('/{$Request.module}/goods_shop/lst');">{:lang('返回')}</button>
+                                <button type="reset" class="btn btn-default">{:lang('重置')}</button>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- 全局js -->
+
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<!-- 自定义js -->
+<script type="text/javascript" src="__PUBLIC__/admin/Huploadify/jquery.Huploadify.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+<script type="text/javascript">
+    {foreach name="langs" item="v"}
+    //实例化编辑器
+    UE.getEditor('goods_desc{$v.id|htmlspecialchars}', {initialFrameWidth:'100%', initialFrameHeight:500});
+    UE.getEditor('goods_parameter{$v.id|htmlspecialchars}', {initialFrameWidth:'100%', initialFrameHeight:500});
+    {/foreach}
+</script>
+<script>
+    $(function(){
+
+        var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+        $('#form').validate({
+            errorElement : 'span',
+            debug: true,//只验证不提交表单
+            //layer ajax提交表单
+            submitHandler:function(){
+                full = checkoption();
+                if (!full) {
+                    layer.msg('{:lang("请输入规格名称!")}',{icon:2});
+                    return false;
+                }
+                optionArray();
+                // return false;
+                post(updateUrl,'POST',$('#form').serialize(),1);
+                return false;
+            },//这是关键的语句，配置这个参数后表单不会自动提交，验证通过之后会去调用的方法
+
+            rules:{
+            },
+
+            messages:{
+            }
+        });
+        if ($("#hasoption").prop("checked")) {
+            initPriceValidate(1);
+        }else{
+            initPriceValidate(0);
+        }
+    });
+
+    function checkoption() {
+
+        var full = true;
+        var $spec_title = $(".spec_title");
+        var $spec_item_title = $(".spec_item_title");
+        if ($("#hasoption").get(0).checked) {
+            if($spec_title.length==0){
+
+                full = false;
+            }
+            if($spec_item_title.length==0){
+
+                full = false;
+            }
+        }
+        if (!full) {
+            return false;
+        }
+        return full;
+    }
+
+    function optionArray()
+    {
+        var option_id = new Array();
+        $('.option_id').each(function (index,item) {
+            option_id.push($(item).val());
+        });
+
+        var option_ids = new Array();
+        $('.option_ids').each(function (index,item) {
+            option_ids.push($(item).val());
+        });
+
+        var option_productprice = new Array();
+        $('.option_productprice').each(function (index,item) {
+            option_productprice.push($(item).val());
+        });
+
+        var options = {
+            option_id : option_id,
+            option_ids : option_ids,
+            option_productprice : option_productprice,
+        };
+        $("input[name='optionArray']").val(JSON.stringify(options));
+    }
+
+    function cl(){
+        location.href = url;
+    }
+
+    function initPriceValidate($tap) {
+        if ($tap == 1) {  //多规格
+            $("input[name='shop_price']").parent().next(".tip-label").hide();
+            $("input[name='shop_price']").attr('readonly', true);
+            $("input[name='shop_price']").rules("remove", "required");
+            $("input[name='shop_price']").val("");
+        } else {
+            $("input[name='shop_price']").attr('readonly', false);
+            $("input[name='shop_price']").parent().next(".tip-label").show();
+            $("input[name='shop_price']").rules("add", {required: true});
+            $("input[name='shop_price']").val("{$goodss.shop_price|htmlspecialchars}");
+        }
+    }
+
+
+</script>
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

@@ -1,0 +1,72 @@
+<script>
+	var pnum = {$pnum|htmlspecialchars};
+	{if condition="(isset($filter)) AND ($filter)"}
+	var filter = {$filter|htmlspecialchars};
+	{/if}
+	{if condition="(!isset($search)) OR (!$search)"}
+	var search = 0;
+	var goUrl = "/{$Request.module}/shop_order/lst/filter/"+filter+".html?page="+pnum;
+	{else/}
+	var search = {$search|htmlspecialchars};
+	var goUrl = "/{$Request.module}/shop_order/search.html?page="+pnum;
+	{/if}
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+    <table class="table table-hover table-bordered">
+        <thead>
+            <tr style="color: #9499A1;">
+                <th>{:lang('订单号')}</th>
+                <th>{:lang('店铺ID')}</th>
+                <th>{:lang('店铺名称')}</th>
+                <th>{:lang('创建时间')}</th>
+                <th>{:lang('商品')}ID</th>
+                <th style="width: 30%">{:lang('商品名称')}</th>
+                <th>{:lang('数量')}</th>
+                <th>{:lang('剩余数量')}</th>
+                <th>{:lang('操作')}</th>
+            </tr>
+        </thead>
+        <tbody>
+        {if condition="$list->isEmpty() == false"}
+        {foreach name="list" item="v"}
+            <tr>
+                <td style="color: #9499A1;">{$v.order_no|htmlspecialchars}</td>
+                <td style="color: #9499A1;">{$v.shop_id|htmlspecialchars}</td>
+                <td style="color: #9499A1;">{$v.shop_name|htmlspecialchars}</td>
+                <td style="color: #9499A1;">{:date('Y-m-d H:i:s',$v['pay_time'])}</td>
+                <td style="color: #9499A1;width:70px">{$v.goods_id|htmlspecialchars}</td>
+                <td>{$v.goods_name|htmlspecialchars}</td>
+
+                <td>
+                    {foreach name="v.stock" item="item"}
+                    <div>{$item.title|htmlspecialchars}: {$item.total|htmlspecialchars}</div>
+                    {/foreach}
+                </td>
+                <td>
+                    {foreach name="v.stock" item="item"}
+                    <div>{$item.title|htmlspecialchars}: {$item.stock|htmlspecialchars}</div>
+                    {/foreach}
+                </td>
+
+                <td>
+                    <button type="button" class="btn btn-success btn-xs" onclick="info({$v.id|htmlspecialchars})"><i class="fa fa-pencil"></i>&nbsp;{:lang('查看')}</button>&nbsp
+                </td>
+            </tr>
+        {/foreach}
+        {else/}
+        <tr><td colspan="9" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+        {/if}
+        </tbody>
+    </table>
+    <div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

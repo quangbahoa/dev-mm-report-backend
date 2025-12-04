@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/double-date.css" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/double-date.js"></script>
+</head>
+
+<body class="gray-bg">
+<div class="wrapper wrapper-content" id="server">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>会员注册记录</h5>
+                </div>
+
+                <div class="ibox-content">
+                    <div class="row">
+                        <div class="col-sm-2 m-b-xs">
+                            <a href="{:url('exports')}">
+                                <button type="button" class="btn btn-sm btn-primary" id="add" style="margin-right:15px;">导出文件列表</button>
+                            </a>
+                        </div>
+
+                        <form action="{:url('index')}" method="get" id="form_search">
+                            <div class="col-sm-3" style="float:right;">
+                                <div class="input-group">
+                                    <input type="text" name="promotion_key" placeholder="推广key" value="{$Request.param.promotion_key}" class="input-sm form-control">
+                                    <span class="input-group-btn">
+                                        <button type="submit" class="btn btn-sm btn-primary" id="submit_search2">{:lang('搜索')}</button></span>
+                                </div>
+                            </div>
+
+                            <div class="date fr" id="to" style="float:right; font-size:15px; margin-right:10px;">
+                                <input type="text" name="register_at_end" readonly="readonly" placeholder="注册结束时间" value="{$Request.param.register_at_end}" class="date-check">
+                            </div>
+
+                            <div class="date date1 fl" id="from" style="float:right; font-size:15px; margin-right:10px;">
+                                <input type="text" name="register_at_start" readonly="readonly" placeholder="注册开始时间" value="{$Request.param.register_at_start}" class="date-check">
+                            </div>
+                        </form>
+                    </div>
+
+                    <div>
+                        <table class="table table-hover table-bordered">
+                            <thead>
+                            <tr>
+                                <th>{:lang('会员ID')}</th>
+                                <th>{:lang('注册邮箱')}</th>
+                                <th>{:lang('注册时间')}</th>
+                                <th>{:lang('推广key')}</th>
+                                <th>{:lang('渠道名称')}</th>
+                                <th>{:lang('活动类型')}</th>
+                                <th>{:lang('活动ID')}</th>
+                                <th>{:lang('活动名称')}</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {if $list->isEmpty() == false}
+                            {foreach $list as $item}
+                            <tr>
+                                <td>{$item.member_id}</td>
+                                <td>{$item.register_email}</td>
+                                <td>{$item.registered_at}</td>
+                                <td>{$item.promotion_key}</td>
+                                <td>{$item.channel_name}</td>
+                                <td>{$item.activity_type}</td>
+                                <td>{$item.activity_id}</td>
+                                <td>{$item.activity_name}</td>
+                            </tr>
+                            {/foreach}
+                            {else/}
+                            <tr>
+                                <td colspan="5" style="text-align:center; font-size:14px;">
+                                    {:lang('没有找到相关数据')}
+                                </td>
+                            </tr>
+                            {/if}
+                            </tbody>
+                        </table>
+                        <div class="row">
+                            <div class="pagination" style="float:right; margin-right:20px;">{$list->render()}</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/admin.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+<!-- 引入多语言切换的js -->
+<script src="https://res.zvo.cn/translate/translate.js"></script>
+<script>
+    translate.setUseVersion2(); //设置使用v2.x 版本
+    translate.selectLanguageTag.show = false;
+    translate.execute();//进行翻译
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<script>
+	var pnum = {$pnum|htmlspecialchars};
+	{if condition="(!isset($search)) OR (!$search)"}
+	var search = 0;
+	var goUrl = "/{$Request.module}/supplier_admin/lst.html?page="+pnum;
+	{else/}
+	var search = {$search|htmlspecialchars};
+	var goUrl = "/{$Request.module}/supplier_admin/search.html?page="+pnum;
+	{/if}
+	$(function(){
+		$("#checkAll").click(function () {
+	        $("input[class='text_id']:checkbox").prop("checked", this.checked);
+	    }); 
+	});
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+                        <table class="table table-hover table-bordered">
+                            <thead>
+                                <tr>
+                                    <th style="width:5%"><input type="checkbox" id="checkAll"/></th>
+                                    <th style="width:10%">{:lang('管理员账号')}</th>
+                                    <th style="width:15%">{:lang('注册时间')}</th>
+                                    <th style="width:15%">{:lang('登录IP')}</th>
+                                    <th style="width:15%">{:lang('登录时间')}</th>
+                                    <th style="width:5%">{:lang('状态')}</th>
+                                    <th style="width:10%">{:lang('操作')}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {if condition="$list->isEmpty() == false"}
+							{foreach name="list" item="v"} 
+                                <tr>
+                                    <td><input type="checkbox" class="text_id" name="id" value="{$v.id|htmlspecialchars}" /></td>
+                                    <td>{$v.phone|htmlspecialchars}</td>
+                                    <td>{:date('Y-m-d H:i:s',$v['addtime'])}</td>
+                                    <td>{$v.login_ip|htmlspecialchars}</td>
+                                    <td>{$v['login_time']? date('Y-m-d H:i:s',$v['login_time']) : ''}</td>
+                                    <td>
+                                    {switch name="v.open_status"}
+                                    {case value="1"}
+                                    <button class="btn btn-primary btn-xs" type="button" onclick="changeTableValSupplierAdmin({$v.id|htmlspecialchars},'open_status',this);"><i class="fa fa-check"></i></button>
+                                    {/case}
+                                    {case value="0"}
+                                    <button class="btn btn-danger btn-xs" type="button" onclick="changeTableValSupplierAdmin({$v.id|htmlspecialchars},'open_status',this);"><i class="fa fa-times"></i></button>
+                                    {/case}
+                                    {/switch}
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn btn-primary btn-xs" onclick="edit({$v.id|htmlspecialchars},this);"><i class="fa fa-pencil"></i>&nbsp;{:lang('编辑')}</button>&nbsp;&nbsp;&nbsp;&nbsp;
+                                        {if condition="$v.id neq 1"}
+                                        <button type="button" class="btn btn-danger btn-xs" onclick="delone({$v.id|htmlspecialchars},this);"><i class="fa fa-close"></i>&nbsp;{:lang('删除')}</button>
+                                        {/if}
+                                    </td>
+                                </tr>
+							{/foreach}
+							{else/}
+							<tr><td colspan="9" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+							{/if}						
+                            </tbody>
+                        </table>
+                        <div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>
+<script>
+    function changeTableValSupplierAdmin(field_id,field_name,obj){
+        if($(obj).hasClass('btn-danger')){
+            var field_value = 1;
+        }else if($(obj).hasClass('btn-primary')){
+            var field_value = 0;
+        }
+        layer.load(2);
+        $.ajax({
+            url:url+'/gaibian',
+            type:'POST',
+            data:{id:field_id,name:field_name,value:field_value},
+            dataType:'json',
+            success:function(data){
+                if(data == 1){
+                    layer.closeAll('loading');
+                    if(field_value == 1){
+                        $(obj).removeClass('btn-danger').addClass('btn-primary');
+                        $(obj).html('<i class="fa fa-check"></i>');
+                    }else if(field_value == 0){
+                        $(obj).removeClass('btn-primary').addClass('btn-danger');
+                        $(obj).html('<i class="fa fa-times"></i>');
+                    }
+                    layer.msg('编辑成功', {icon: 1,time: 1000});
+                }else{
+                    layer.closeAll('loading');
+                    layer.msg('更新失败，请重试', {icon: 2,time: 1000});
+                }
+            },
+            error:function(){
+                layer.closeAll('loading');
+                layer.msg('操作失败或您没有权限，请重试', {icon: 2,time: 1000});
+            }
+        });
+    }
+</script>

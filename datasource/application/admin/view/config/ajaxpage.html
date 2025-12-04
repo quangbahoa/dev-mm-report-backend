@@ -1,0 +1,72 @@
+<script>
+	var pnum = {$pnum|htmlspecialchars};
+	{if condition="(!isset($search)) OR (!$search)"}
+	var search = 0;
+	var goUrl = "/{$Request.module}/config/lst.html?page="+pnum;
+	{else/}
+	var search = {$search|htmlspecialchars};
+	var goUrl = "/{$Request.module}/config/search.html?page="+pnum;
+	{/if}
+	$(function(){
+		$("#checkAll").click(function () {
+	        $("input[class='text_id']:checkbox").prop("checked", this.checked);
+	    });
+	});
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+
+                        <table class="table table-hover table-bordered">
+                            <thead>
+                                <tr>
+                                    <th style="width:5%"><input type="checkbox" id="checkAll"></th>
+                                    <th style="width:20%">配置名称</th>
+                                    <th style="width:20%">{:lang('英文名称')}</th>
+                                    <th style="width:20%">Danh mục</th>
+                                    <th style="width:15%">{:lang('类型')}</th>
+                                    <th style="width:20%">{:lang('操作')}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {if condition="$list->isEmpty() == false"}
+							{foreach name="list" item="v"}
+                                <tr>
+                                    <td><input type="checkbox" class="text_id" name="id" value="{$v.id|htmlspecialchars}"></td>
+                                    <td>{$v.cname|htmlspecialchars}</td>
+                                    <td>{$v.ename|htmlspecialchars}</td>
+                                    <td>
+                                    {$v.ca_name|htmlspecialchars}
+                                    </td>
+                                    <td>
+                                    {switch name="v.type"}
+                                    {case value="0"}
+                                                                                                    文本框
+                                    {/case}
+                                    {case value="1"}
+                                                                                                    文本域
+                                    {/case}
+                                    {case value="2"}
+                                                                                                    单选按钮
+                                    {/case}
+                                    {case value="3"}
+                                                                                                    复选框
+                                    {/case}
+                                    {case value="4"}
+                                                                                                   下拉框
+                                    {/case}
+                                    {/switch}
+                                    </td>
+                                    <td><button type="button" class="btn btn-primary btn-xs" onclick="edit({$v.id|htmlspecialchars},this);"><i class="fa fa-pencil"></i>&nbsp;{:lang('编辑')}</button>&nbsp;&nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-danger btn-xs" onclick="delone({$v.id|htmlspecialchars},this);"><i class="fa fa-close"></i>&nbsp;{:lang('删除')}</button></td>
+                                </tr>
+							{/foreach}
+							{else/}
+							<tr><td colspan="6" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+                            {/if}
+                            </tbody>
+                        </table>
+                        <div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

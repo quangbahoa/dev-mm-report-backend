@@ -1,0 +1,45 @@
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.execute();//进行翻译-->
+<!--</script>-->
+<script>
+    var pnum = {$pnum};
+    var search = 0;
+    var goUrl = "/{$Request.module}/export_file/lst.html";
+</script>
+<table class="table table-hover table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>文件名</th>
+            <th>状态</th>
+            <th>创建时间</th>
+            <th>{:lang('操作')}</th>
+        </tr>
+    </thead>
+    <tbody>
+    {if condition="$list->isEmpty() == false"}
+    {foreach name="list" item="v"}
+        <tr>
+            <td>{$v.id|htmlspecialchars}</td>
+            <td>{$v.file_name|htmlspecialchars}</td>
+            {if condition="$v.status == 1"}
+            <td>已完成</td>
+            {else/}
+            <td>处理中</td>
+            {/if}
+            <td>{$v.created_at|htmlspecialchars}</td>
+            <td>
+                <button type="button" class="btn btn-primary btn-xs"><a href="{:url('export_file/download', ['id' => htmlspecialchars($v.id)])}"><i class="fa fa-download"></i>&nbsp;下载</a></button>
+            </td>
+        </tr>
+    {/foreach}
+    {else/}
+    <tr><td colspan="9" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+    {/if}
+    </tbody>
+</table>
+<div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

@@ -1,0 +1,97 @@
+<!--
+ * @Descripttion: 
+ * @Author: cbing
+ * @Date: 2019-03-01 23:21:00
+ * @LastEditors: cbing
+ * @LastEditTime: 2019-09-05 21:32:27
+ -->
+<script>
+    var pnum = {$pnum|htmlspecialchars};
+    var filter = {$filter|htmlspecialchars};
+    var goUrl = "/{$Request.module}/apply_prove/lst/filter/" + filter + ".html?page=" + pnum;
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.execute();//进行翻译-->
+<!--</script>-->
+<table class="table table-hover table-bordered">
+    <thead>
+    <tr>
+        <th style="width:5%">ID</th>
+        <th style="width:20%">订单号</th>
+        <th style="width:15%">用户邮箱</th>
+        <th style="width:10%">充值金额</th>
+        <th style="width:15%">支付凭证</th>
+        <th style="width:15%">申请时间</th>
+        <th style="width:10%">状态</th>
+        <th style="width:10%">操作</th>
+    </tr>
+    </thead>
+    <tbody>
+    {if condition="$list->isEmpty() == false"}
+    {foreach name="list" item="v"}
+    <tr>
+        <td>{$v.id|htmlspecialchars}</td>
+        <td>{$v.order_number|htmlspecialchars}</td>
+        <td>{$v.email|htmlspecialchars}</td>
+        <td>{:display_currency_html($v.total_price)}</td>
+        <td onclick="showimage('{$v.img|htmlspecialchars}')"><img src="{$v.img|htmlspecialchars}" width="80px" height="80px"/></td>
+        <td>{:date('Y-m-d H:i:s',$v['add_time'])}</td>
+        <td>
+            {if condition="$v['examine'] == 0"}
+            <span style="color:#1c84c6;">待审核</span>
+            {elseif condition="$v['examine'] == 1"/}
+            <span style="color:#3AEA06FF;">已审核</span>
+            {elseif condition="$v['examine'] == 2"/}
+            <span style="color:#ed5565;">已拒绝</span>
+            {/if}
+        </td>
+        <td>
+            {if condition="$v['examine'] == 0"}
+            <button type="button" class="btn btn-success btn-xs" onclick="apply_detail({$v.id|htmlspecialchars});"><i
+                    class="fa fa-paste"></i>&nbsp;审核
+            </button>
+            {else/}
+            <button type="button" class="btn btn-info btn-xs" onclick="apply_detail({$v.id|htmlspecialchars});"><i
+                    class="fa fa-paste"></i>&nbsp;详细
+            </button>
+            {/if}
+        </td>
+    </tr>
+    {/foreach}
+    {else/}
+    <tr>
+        <td colspan="8" style="text-align:center; font-size:14px;">没有找到相关数据</td>
+    </tr>
+    {/if}
+    </tbody>
+</table>
+<div class="row">
+    <div class="pagination" style="float:right; margin-right:20px;">{$page}</div>
+</div>
+
+<div class="modal fade" id="ShowImage_Form" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+                </button>
+                <h4  class="modal-title" id="myModalLabel">图片详情</h4>
+            </div>
+            <div class="modal-body">
+                <div id="img_show">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    function showimage(source) {
+        $("#ShowImage_Form #img_show").html("<image src='" + source + "' class='carousel-inner img-responsive img-rounded' style='cursor: pointer;'/>");
+        $("#ShowImage_Form").modal("show");
+    }
+</script>

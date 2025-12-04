@@ -1,0 +1,61 @@
+<script>
+    $(function () {
+        $("#checkAll").click(function () {
+            $("input[class='text_id']:checkbox").prop("checked", this.checked);
+        });
+    });
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+
+<table class="table table-hover table-bordered">
+    <thead>
+    <tr>
+        <th style="width:10%">{:lang('店铺名称')}</th>
+        <th style="width:35%">{:lang('开始时间')}</th>
+        <th style="width:35%">{:lang('结束时间')}</th>
+        <th style="width:10%">假期天数</th>
+        <th style="width:10%">{:lang('状态')}</th>
+    </tr>
+    </thead>
+    <tbody>
+    {if condition="$list->isEmpty() == false"}
+    {foreach name="list" item="v"}
+    <tr>
+        <td>{$v.shop_name|htmlspecialchars}</td>
+        <td>{$v.start|date="Y-m-d",###}</td>
+        <td>{$v.end|date="Y-m-d",###}</td>
+        <td>{$v.day|htmlspecialchars}</td>
+        <td>
+            {switch name="v.status"}
+            {case value="1"}
+            未开始
+            {/case}
+            {case value="2"}
+            <font style="color:#3aea06;">假期中</font>
+            {/case}
+            {case value="3"}
+            <font style="color:#F00;">已结束</font>
+            {/case}
+            {case value="4"}
+            <font style="color:#F00;">提前结束</font>
+            {/case}
+            {/switch}
+        </td>
+    </tr>
+    {/foreach}
+    {else/}
+    <tr>
+        <td colspan="5" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td>
+    </tr>
+    {/if}
+    </tbody>
+</table>
+<div class="row">
+    <div class="pagination" style="float:right; margin-right:20px;">{$page}</div>
+</div>

@@ -1,0 +1,309 @@
+<div class="panel-body">
+  <div class="layui-tab layui-tab-brief">
+    <!-- <ul class="layui-tab-title">
+      <li class="layui-this">{:lang('选择预设模板')}</li>
+      <li>{:lang('手动添加')}</li>
+    </ul> -->
+    <ul class="layui-tab-title" id="rule-tab">
+      <li class="layui-this" data-tab="template">{:lang('选择预设模板')}</li>
+      <li data-tab="manual">{:lang('手动添加')}</li>
+    </ul>
+
+    <input type="hidden" id="templateIdInput" name="template_id"/>
+    <div class="layui-tab-content">
+      <div class="layui-tab-item layui-show">
+        <table class="layui-hide" id="stock-table"></table>
+      </div>
+      <div class="layui-tab-item layui-tab-item2">
+        {if condition="$goods_discount"}
+        {foreach name="goods_discount.rules" item="item"}
+        <div class="form-group form-groupp">
+          <label class="col-sm-2 control-label"></label>
+          <div class="col-sm-6" style="display: flex">
+            <input
+                    type="text"
+                    name="number[]"
+                    value="{$item.number|htmlspecialchars}"
+                    class="form-control"
+                    placeholder="{:lang('囤货件数')}"
+                    style="width: 100px; margin-right: 20px"
+            />
+            <div class="layui-input-group">
+              <input
+                      type="text"
+                      name="discount[]"
+                      value="{$item.discount|htmlspecialchars}"
+                      class="layui-input form-control"
+                      placeholder="{:lang('折扣比例')}"
+                      style="width: 100px"
+              />
+
+              <div
+                      class="layui-input-split layui-input-suffix layui-btn layui-btn-disabled"
+              >
+                %
+              </div>
+
+            </div>
+            <button
+                    type="button"
+                    style="margin-left: 20px"
+                    class="btn btn-danger remove-entry"
+            >
+              {:lang('删除')}
+            </button>
+          </div>
+        </div>
+        {/foreach}
+        {else}
+        <div class="form-group form-groupp">
+          <label class="col-sm-2 control-label"></label>
+          <div class="col-sm-6" style="display: flex">
+            <input
+                    type="text"
+                    name="number[]"
+                    class="form-control"
+                    placeholder="{:lang('囤货件数')}"
+                    style="width: 100px; margin-right: 20px"
+            />
+            <div class="layui-input-group">
+              <input
+                      type="text"
+                      name="discount[]"
+                      class="layui-input form-control"
+                      placeholder="{:lang('折扣比例')}"
+                      style="width: 100px"
+              />
+
+              <div
+                      class="layui-input-split layui-input-suffix layui-btn layui-btn-disabled"
+              >
+                %
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-group form-groupp">
+          <label class="col-sm-2 control-label"></label>
+          <div class="col-sm-6" style="display: flex">
+            <input
+                    type="text"
+                    name="number[]"
+                    class="form-control"
+                    placeholder="{:lang('囤货件数')}"
+                    style="width: 100px; margin-right: 20px"
+            />
+            <div class="layui-input-group">
+              <input
+                      type="text"
+                      name="discount[]"
+                      class="layui-input form-control"
+                      placeholder="{:lang('折扣比例')}"
+                      style="width: 100px"
+              />
+
+              <div
+                      class="layui-input-split layui-input-suffix layui-btn layui-btn-disabled"
+              >
+                %
+              </div>
+            </div>
+            <!-- <input type="text" name="discount[]" class="form-control" placeholder="折扣比例" style="width: 100px;"> -->
+
+            <button
+                    type="button"
+                    style="margin-left: 20px"
+                    class="btn btn-danger remove-entry"
+            >
+              {:lang('删除')}
+            </button>
+          </div>
+        </div>
+        <div class="form-group form-groupp">
+          <label class="col-sm-2 control-label"></label>
+          <div class="col-sm-6" style="display: flex">
+            <input
+                    type="text"
+                    name="number[]"
+                    class="form-control"
+                    placeholder="{:lang('囤货件数')}"
+                    style="width: 100px; margin-right: 20px"
+            />
+            <div class="layui-input-group">
+              <input
+                      type="text"
+                      name="discount[]"
+                      class="layui-input form-control"
+                      placeholder="{:lang('折扣比例')}"
+                      style="width: 100px"
+              />
+
+              <div
+                      class="layui-input-split layui-input-suffix layui-btn layui-btn-disabled"
+              >
+                %
+              </div>
+            </div>
+            <button
+                    type="button"
+                    style="margin-left: 20px"
+                    class="btn btn-danger remove-entry"
+            >
+              {:lang('删除')}
+            </button>
+          </div>
+        </div>
+        {/if}
+        <!-- Add button -->
+        <div class="form-group form-groupp">
+          <div class="col-sm-6 col-sm-offset-2">
+            <button type="button" class="btn btn-primary add-entry">
+              {:lang('增加')}
+            </button>
+          </div>
+        </div>
+        <!-- 模板元素，用于克隆生成新的行 -->
+        <div id="entry-template" style="display: none">
+          <div class="form-group form-groupp">
+            <label class="col-sm-2 control-label"></label>
+            <div class="col-sm-6" style="display: flex">
+              <input
+                      type="text"
+                      name="number[]"
+                      class="form-control"
+                      placeholder="{:lang('囤货件数')}"
+                      style="width: 100px; margin-right: 20px"
+              />
+              <div class="layui-input-group">
+                <input
+                        type="text"
+                        name="discount[]"
+                        class="layui-input form-control"
+                        placeholder="{:lang('折扣比例')}"
+                        style="width: 100px"
+                />
+
+                <div
+                        class="layui-input-split layui-input-suffix layui-btn layui-btn-disabled"
+                >
+                  %
+                </div>
+              </div>
+              <button
+                      type="button"
+                      style="margin-left: 20px"
+                      class="btn btn-danger remove-entry"
+              >
+                {:lang('删除')}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group form-groupp">
+          <label class="col-sm-2 control-label">{:lang('回收比例')}: </label>
+          <div class="layui-input-group">
+            <input
+                    type="text"
+                    name="recyclingRate[]"
+                    {if condition="$goods_discount"}
+                    value="{$goods_discount.recovery_rate|htmlspecialchars}"
+                    {/if}
+            class="layui-input form-control"
+            placeholder="{:lang('请输入百分比')}"
+            style="width: 200px"
+            />
+
+            <div
+                    class="layui-input-split layui-input-suffix layui-btn layui-btn-disabled"
+            >
+              %
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+<!-- <input type="hidden" name="optionArray" value=''> -->
+<script>
+  let selectTableId = null; // 定义全局变量
+  let stockData = [];
+
+
+  let currentTab = 'template'; // 默认模板规则
+
+
+  // 监听 Tab 切换事件
+  $('#rule-tab li').on('click', function () {
+    currentTab = $(this).data('tab'); // 获取当前 Tab
+  });
+
+
+  layui.use(function () {
+    var table = layui.table;
+    var form = layui.form;
+    var laydate = layui.laydate;
+    // 创建表格实例
+    table.render({
+      elem: "#stock-table",
+      url: "{:url('goods_discount/getTemplates')}",
+      lineStyle: 'height: 100px',
+      cols: [
+        [
+          { type: "radio", title: "😊", fixed: true }, // 单选框
+          { field: "id", title: "ID", sort: true, fixed: true },
+          { field: "created_at", title: "{:lang('创建时间')}" },
+          { field: "name", title: "{:lang('名称')}", sort: true },
+          { field: "rules", title: "{:lang('规则')}", templet: function (data) {
+              let str = `<div>{:lang('囤货件数')}/{:lang('折扣比例')}</div>`;
+              data.rules.forEach(rule => {
+                str += `<div>${rule.number}/${rule.discount}%</div>`;
+              });
+              str += `<div>{:lang('回收比例')}: ${data.recovery_rate}%</div>`;
+              str = `<div style="text-align: center">${str}</div>`;
+              return str
+            }
+          },
+        ],
+      ],
+      page: false,
+    });
+    // 单选框事件
+    var table = layui.table;
+    table.on("radio", function (obj) {
+      selectTableId = obj.data.id; // 将选中的模板 ID 赋值给 selectTableId
+      document.getElementById('templateIdInput').value = obj.data.id;
+    });
+  });
+  // 获取增加按钮
+  const addEntryButton = document.querySelector(".add-entry");
+  const form = document.querySelector(".layui-tab-item2");
+  const entryTemplate = document.querySelector("#entry-template");
+  // 获取隐藏的模板
+  // 增加按钮点击事件
+  addEntryButton.addEventListener("click", function () {
+    // 克隆模板节点
+    const newEntry = entryTemplate.firstElementChild.cloneNode(true);
+    // 显示模板（移除 `display:none` 样式）
+    newEntry.style.display = "flex";
+    // 插入到增加按钮之前
+    form.insertBefore(newEntry, addEntryButton.closest(".form-groupp"));
+    // 为新添加的删除按钮绑定事件
+    bindRemoveEvent(newEntry.querySelector(".remove-entry"));
+  });
+
+  // 删除按钮绑定事件
+  function bindRemoveEvent(removeButton) {
+    removeButton.addEventListener("click", function () {
+      const entryGroup = removeButton.closest(".form-groupp");
+      entryGroup.remove(); // 移除当前行
+    });
+  }
+
+  // 初始化已有的删除按钮
+  document.querySelectorAll(".remove-entry").forEach(bindRemoveEvent);
+
+</script>

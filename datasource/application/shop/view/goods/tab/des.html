@@ -1,0 +1,47 @@
+<div class="tabs-container">
+  <ul class="nav nav-tabs">
+    {foreach name="langs" item="v"}
+    <li {if condition="$key eq 0"}class="active" {else} class="" {/if}><a data-toggle="tab" onclick="set_desc_lang({$v.id});" aria-expanded="true">{$v.lang_name|htmlspecialchars}</a></li>
+    {/foreach}
+  </ul>
+</div>
+
+{foreach name="langs" item="v"}
+<div class="panel-body" id="goods_desc_{$v.id|htmlspecialchars}">
+  <div class="form-group">
+    <div class="col-sm-10">
+      {if condition="!empty($goodsLangs)"}
+      {foreach name="goodsLangs" item="v1"}
+      {if condition="$v1.lang_id eq $v.id"}
+      <textarea id="goods_desc{$v.id|htmlspecialchars}" name="goods_desc_{$v.lang_code|htmlspecialchars}">{$v1.goods_desc|htmlspecialchars}</textarea>
+      {/if}
+      {/foreach}
+      {else}
+      <textarea id="goods_desc{$v.id|htmlspecialchars}" name="goods_desc_{$v.lang_code|htmlspecialchars}">{$goodss.goods_desc|htmlspecialchars}</textarea>
+      {/if}
+    </div>
+  </div>
+</div>
+{/foreach}
+
+<script>
+  $(function () {
+    {foreach name="langs" item="v"}
+    if({$key|htmlspecialchars} == 0){
+      $('#goods_desc_'+{$v.id|htmlspecialchars}).show();
+    }else{
+      $('#goods_desc_'+{$v.id|htmlspecialchars}).hide();
+    }
+    {/foreach}
+    });
+
+    function set_desc_lang(langId){
+      $('#goods_desc_'+langId).show();
+      {foreach name="langs" item="v"}
+      if(langId != {$v.id|htmlspecialchars}){
+        $('#goods_desc_'+{$v.id|htmlspecialchars}).hide();
+      }
+      {/foreach}
+      }
+
+</script>

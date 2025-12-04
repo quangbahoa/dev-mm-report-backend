@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/chat/css/reset.min.css" rel="stylesheet">
+    <link href="__PUBLIC__/chat/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="container">
+            <div class="left">
+                <div style="margin-top:50px;"></div>
+                <ul class="people">
+
+                    {volist name="member" id="vo"}
+                    <li class="person" data-chat="person{$vo.id|htmlspecialchars}" data-id="{$vo.id|htmlspecialchars}" data-token="{$vo.token|htmlspecialchars}" data-cid="{$cid|htmlspecialchars}">
+                        <img src="{$vo.headimgurl|htmlspecialchars}" alt="" />
+                        <span class="name">{$vo.user_name|htmlspecialchars}</span>
+                        <!--<span class="time">2:09 PM</span>-->
+                        <span class="preview">{$vo.summary|htmlspecialchars}</span>
+                    </li>
+                    {/volist}
+
+
+
+                </ul>
+            </div>
+            <div class="right">
+                <div class="top"><span>To: <span class="name">Dog Woofson</span></span></div>
+
+                {volist name="member" id="vo"}
+                <div class="chat chat{$vo.id|htmlspecialchars}" data-chat="person{$vo.id|htmlspecialchars}">
+
+                </div>
+                {/volist}
+
+
+
+            </div>
+        </div>
+    </div>
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body><!-- 全局js -->
+<script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+<script src="__PUBLIC__/chat/js/index.js"></script>
+<script>
+    $(document).ready(function() {
+        $('.person').on('click', function() {
+            var token = $(this).attr('data-token');
+            var cid = $(this).attr('data-cid');
+            var dataid = $(this).attr('data-id');
+            var url="{:url('getmessage')}";
+            $.ajax({
+                type: "POST",
+                url: url,
+                data: {token:token,cid:cid},
+                success: function(msg){
+                    console.log(msg);
+
+                    if(msg.status == 1){
+                        var classname = "chat"+dataid;
+                        $("."+classname).html(msg.data);
+                    }
+                }
+            });
+        })
+    })
+</script>
+</html>

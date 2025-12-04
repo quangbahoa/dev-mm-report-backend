@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/double-date.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/js/plugins/fancybox/jquery.fancybox.css" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/double-date-us.js"></script>
+    <script src="__PUBLIC__/admin/js/common/jquery.md5.js"></script>
+    <!-- 引入 layui.css -->
+    <link href="//unpkg.com/layui@2.9.21-rc.1/dist/css/layui.css" rel="stylesheet">
+    <!-- 引入 layui.js -->
+    <script src="//unpkg.com/layui@2.9.21-rc.1/dist/layui.js"></script>
+</head>
+
+<style>
+    .table1 .xinxiinfo1{
+        width:13%;
+        height:50px;
+        text-align:right;
+        background-color:#F5F5F6;
+    }
+    .table1 .xinxiinfo2{
+        width:87%;
+        height:50px;
+        text-align:left;
+    }
+    th{
+        text-align: center;
+    }
+</style>
+
+<body class="gray-bg" >
+
+
+
+<div class="wrapper wrapper-content" style="padding-bottom:0px;">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{:lang('快速囤货')}</h5>
+                    <!--  -->
+
+                </div>
+                <div class="ibox-content">
+                    <div id="stockInfo"></div>
+                    <!-- <div > <label style="height: 40px;line-height: 40px;align-items: center;"> <input type="checkbox" name="AAA" value="1" checked > 商品名称1111</label></div>
+                    <div style="display: flex;margin: 10px 20px;">
+                        <div id="table-container" style="width: 50%;"></div>
+                        <div style="display: flex;width: 50%;">
+                            <div style="margin-right: 10px;">囤货价格优惠：</div>
+                            <div style="color: red;" id="discount-container"></div>
+                        </div>
+
+                    </div> -->
+                    <div style="display: flex;">
+                        <div>{:lang('囤货数量')}: <span id="total-quantity">0</span></div>
+                        <div>{:lang('囤货金额')}: <span id="total-price">0</span></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">{:lang('支付方式')}: </label>
+                        <div class="col-sm-6">
+                            <div>
+                                <label class="radio-inline"><input type="radio" name="type" value="1">{:lang('商家余额支付')}</label>
+                                <label class="radio-inline">{:lang('可用余额')}:{$shop_balance|htmlspecialchars}</label>
+                            </div>
+                            <div>
+                                <label class="radio-inline"><input type="radio" name="type" value="2">{:lang('进货平台余额')}</label>
+                                <label class="radio-inline">{:lang('可用余额')}:{$user_balance|htmlspecialchars}</label>
+                                <label class="radio-inline"><span class="btn btn-primary btn-sm" onclick="recharge()">{:lang('充值')}</span></label>
+                            </div>
+                            <div>
+                                <label class="radio-inline"><input type="radio" name="type" value="3">{:lang('在线支付')}</label>
+                            </div>
+                        </div>
+                        <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                    </div>
+
+                    <div id="password" style="display: none;width: 100%;height: 150px;margin-top: 20px;text-wrap: nowrap;">
+                        <div>
+                            <!-- <span class="col-sm-2 control-label">{:lang('支付密码')}：</span> -->
+                            <div class="col-sm-6">
+                                <input type="password" name="password" class="form-control">
+                            </div>
+                            <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                        </div>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary"  id="paySuccess">{:lang('确认支付')}</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<script type="text/javascript" src="__PUBLIC__/admin/Huploadify/jquery.Huploadify.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+<!-- Fancy box -->
+<script src="__PUBLIC__/admin/js/plugins/fancybox/jquery.fancybox.js"></script>
+<script>
+    $(document).ready(function () {
+
+        let pwdDom = $('#password');
+
+        $('input[name=type]').change(function () {
+            switch (Number($(this).val())) {
+                case 1: // 商家余额支付
+                    if (Number({$has_shop_pay_pwd|htmlspecialchars}) !== 1) {
+                        layer.confirm(
+                            "{:lang('商家支付密码未设置，立刻设置？')}",
+                            {
+                                skin: 'layui-layer-molv',
+                                closeBtn: 0,
+                                shadeClose : true,
+                                btn: ['{:lang("确定")}','{:lang("取消")}'] //按钮
+                            },
+                            function(){
+                                window.location.href = "{:url('/shop/shop_admin/paypwd')}";
+                            }
+                        );
+                        $(this).removeAttr('checked');
+                        return false;
+                    }
+                    pwdDom.find('input:password').attr('placeholder', "{:lang('商家支付密码')}");
+                    pwdDom.show();
+                    break;
+                case 2: // 进货平台余额
+                    if (Number({$has_user_pay_pwd|htmlspecialchars}) !== 1) {
+                        layer.msg("{:lang('未设置支付密码，即将跳转设置')}", {icon: 2, time: 2000});
+                        setTimeout(function () {
+                            location.href = "/shop/purchase/paypwd.html"
+                        }, 2000)
+                        $(this).removeAttr('checked');
+                        return false;
+                    }
+                    pwdDom.find('input:password').attr('placeholder', "{:lang('进货平台支付密码')}");
+                    pwdDom.show();
+                    break;
+                default:
+                    pwdDom.hide();
+            }
+        });
+
+
+
+        function getOrderID() {
+            const url = window.location.href;
+            const match = url.match(/order_id\/(\d+)/);
+            return match ? match[1] : null;
+        }
+
+        const order_id = getOrderID();
+        const orderIds = [order_id];
+        let detail = []; // 定义全局 detail 数据
+
+        // 汇总计算函数
+        function calculateSummary() {
+            let totalQuantity = 0;
+            let totalPrice = 0;
+
+            detail.forEach(item => {
+                if (item.checked) {
+                    item.sku.forEach(sku => {
+                        const stock = parseInt(sku.stock, 10) || 0;
+                        totalQuantity += stock;
+
+                        let discountRate = 0;
+                        if (item.discount && Array.isArray(item.discount.rules)) {
+                            for (const rule of item.discount.rules) {
+                                if (stock >= rule.number) {
+                                    discountRate = parseInt(rule.discount, 10);
+                                } else {
+                                    break;
+                                }
+                            }
+                        }
+                        const price = parseFloat(sku.price) || 0;
+                        totalPrice += price * stock *  (1 - discountRate / 100);
+                    });
+                }
+            });
+
+            $('#total-quantity').text(totalQuantity);
+            $('#total-price').text(totalPrice.toFixed(2));
+        }
+
+        // 更新 `checked` 值
+        window.toggleChecked = function (itemIndex) {
+            detail[itemIndex].checked = !detail[itemIndex].checked;
+            render(); // 重新渲染
+        };
+
+        // 更新 `stock` 值
+        window.updateStock = function (itemIndex, skuIndex, value) {
+            detail[itemIndex].sku[skuIndex].stock = value;
+            if (value < 1) {
+            }
+
+            calculateSummary(); // 实时更新汇总数据
+        };
+
+        // 渲染表格和折扣信息
+        function render() {
+            const stockInfo = $('#stockInfo');
+            stockInfo.empty(); // 清空容器
+
+            detail.forEach((item, itemIndex) => {
+                let discountHTML = '';
+                if (item.discount && Array.isArray(item.discount.rules)) {
+                    item.discount.rules.forEach(rule => {
+                        discountHTML += `
+                            <div>
+                                囤货数量 ${rule.number} 件，${rule.discount}% 折扣
+                            </div>
+                        `;
+                    });
+                } else {
+                    discountHTML = `<div>无折扣规则</div>`;
+                }
+
+                const html = `
+                    <div>
+                        <label style="height: 40px; line-height: 40px; align-items: center;">
+                            <input
+                                type="checkbox"
+                                name="AAA"
+                                value="1"
+                                ${item.checked ? 'checked' : ''}
+                                onchange="toggleChecked(${itemIndex})">
+                            ${item.goods_name}
+                        </label>
+                        <table border="1" style="text-align: center; width: 95%; margin-top: 10px;">
+                            <tr>
+                                <th>SKU</th>
+                                <th>原价格</th>
+                                <th>所需数量</th>
+                                <th>囤货数量</th>
+                            </tr>
+                            ${item.sku.map((sku, skuIndex) => `
+                                <tr>
+                                    <td>${sku.title}</td>
+                                    <td>${sku.price}</td>
+                                    <td>${sku.quantity}</td>
+                                    <td>
+                                        <input
+                                            type="number"
+                                            class="stock-input"
+                                            style="width: 100%;"
+                                            value="${sku.stock}"
+                                            min="1"
+                                            oninput="updateStock(${itemIndex}, ${skuIndex}, this.value)">
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </table>
+                        <div style="margin-top: 10px;">
+                            ${discountHTML}
+                        </div>
+                    </div>
+                `;
+
+                stockInfo.append(html);
+            });
+
+            calculateSummary(); // 更新汇总数据
+        }
+
+        // 初始化数据并发起请求
+        $.ajax({
+            url: "/{$Request.module}/shop_stock/toStockUp",
+            type: 'POST',
+            data: { ids: orderIds },
+            dataType: 'json',
+            success: function (response) {
+                detail = response.data.goods_list;
+
+                detail.forEach(item => {
+                    item.checked = true;
+                    const totalQuantity = item.sku.reduce((sum, sku) => sum + sku.quantity, 0);
+
+                    let targetNumber = null;
+                    if (item.discount && Array.isArray(item.discount.rules)) {
+                        for (const rule of item.discount.rules) {
+                            if (rule.number > totalQuantity) {
+                                targetNumber = rule.number;
+                                break;
+                            }
+                        }
+                    }
+                    targetNumber = targetNumber || totalQuantity;
+
+                    let baseStock = Math.ceil(targetNumber / item.sku.length);
+                    while (baseStock * item.sku.length < targetNumber) {
+                        baseStock++;
+                    }
+
+                    item.sku.forEach(sku => {
+                        const defaultStock = Math.max(baseStock, sku.quantity);
+                        sku.stock = defaultStock.toString();
+                    });
+                });
+
+                render(); // 渲染页面
+            },
+            error: function () {
+                console.error('数据加载失败');
+            }
+        });
+
+        // 支付按钮事件
+        $('#paySuccess').click(function () {
+            let goodList = []
+            goodList = detail.filter(item => item.checked) // 保留 checked 为 true 的对象
+                .map(item => ({
+                    goods_id: item.goods_id,
+                    sku: item.sku.map(skuItem => ({
+                        title: skuItem.title,
+                        price: skuItem.price,
+                        option_id:skuItem.option_id,
+                        quantity: skuItem.stock // 将 stock 的值赋给 quantity
+                    }))
+                }));
+            if(goodList.length>0){
+                console.log('goodList', goodList);
+                const type = document.querySelector('input[name="type"]:checked')?.value;
+                const pwd = ($('#form input[name="password"]').val())
+                const password = $.md5(pwd);
+                console.log('password', pwd)
+                if(type == undefined){
+                    layer.msg('请选择支付方式');
+                }
+                // if(pwd == undefined || pwd.length < 6){
+                //     layer.msg('请输入支付密码');
+                // }
+
+                if(type !== undefined ){
+                    $.ajax({
+                        url: "/{$Request.module}/shop_stock/createOrder",
+                        type: 'POST',
+                        data: {'payment':type,'paypwd':password,'goods_list': goodList},
+                        dataType: 'json',
+                        success: function (data) {
+                            if(data.status == 200){
+                                layer.open({
+                                    type: 1,
+                                    title: false,
+                                    closeBtn: 0,
+                                    area: ['420px', '240px'],
+                                    btn: ['确定'],
+                                    btn1: function () {
+                                        layer.closeAll('page');
+                                        window.history.go(-1);
+                                    },
+                                    content: `
+                                        <div style="padding: 16px 32px;">
+                                            <div>
+                                                <i class="layui-icon layui-icon-success" style="color:#16b777;margin-right:10px;"></i>
+                                                <strong>{:lang("支付成功")}</strong>
+                                            </div>
+                                            <div style="margin:10px 20px;">
+                                                已成功囤货，请点击确定继续返回处理订单
+                                            </div>
+                                        </div>
+                                             `
+                                });
+                            }else{
+                                layer.open({
+                                    type: 1,
+                                    title: false,
+                                    closeBtn: 0,
+                                    area: ['420px', '240px'],
+                                    btn: ['处理订单', '重新囤货'],
+                                    btn1: function () {
+                                        var index = parent.layer.getFrameIndex(window.name);
+                                        parent.layer.close(index);
+                                        parent.location.href = "{:url('order/lst')}";
+                                    },
+                                    btn2: function () {
+                                        layer.closeAll('page');
+                                    },
+                                    content: `
+                                    <div style="padding: 16px 32px;">
+                                        <div style="color:red;">
+                                            <i class="layui-icon layui-icon-clear" style="margin-right:10px;"></i>
+                                            <strong>支付失败</strong>
+                                        </div>
+                                        <div style="margin:10px 20px;">
+                                            由于支付失败，囤货失败
+                                        </div>
+                                    </div>
+                                `
+                                });
+                            }
+
+                            // $('#refundAmount').text(data.data)
+                        },
+                        error: function () {
+                            layer.closeAll('loading');
+                            layer.msg("{:lang('操作失败，请重试')}", {icon: 2, time: 2000});
+                        }
+                    });
+                }
+                // console.log('', );
+
+
+
+
+            }else{
+                layer.msg('请勾选囤货商品');
+            }
+
+
+        });
+
+    });
+</script>
+
+
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    translate.execute();//进行翻译-->
+<!--</script>-->
+</body></html>

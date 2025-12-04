@@ -1,0 +1,34 @@
+<table class="table table-hover table-bordered">
+    <thead>
+        <tr>
+            <th width="5%">ID</th>
+            <th>国家</th>
+            <th>省份</th>
+            <th>分类</th>
+            <th>{:lang('首重3kg价格')}</th>
+            <th>{:lang('续重每kg价格')}</th>
+            <th width="15%">操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        {if condition="$list->isEmpty() == false"}
+        {foreach name="list" item="v"}
+        <tr>
+            <td>{$v.id|htmlspecialchars}</td>
+            <td>{$v.cname|htmlspecialchars}</td>
+            <td>{$v.province_name|htmlspecialchars}</td>
+            <td>{$v.pathShow|htmlspecialchars}</td>
+            <td>{:display_currency_html($v.first_price)}</td>
+            <td>{:display_currency_html($v.next_price)}</td>
+            <td>
+                <a href="{:url('delivery/edit', ['id'=> htmlspecialchars($v['id'])])}" class="btn btn-primary btn-xs"><i class="fa fa-pencil"></i>&nbsp;编辑</a>&nbsp;
+                <button type="button" class="btn btn-danger btn-xs" onclick="delone({$v.id|htmlspecialchars}, this);"><i class="fa fa-close"></i>&nbsp;删除</button></td>
+            </td>
+        </tr>
+        {/foreach}
+        {else/}
+        <tr><td colspan="12" style="text-align:center; font-size:14px;">没有找到相关数据</td></tr>
+        {/if}
+    </tbody>
+</table>
+<div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

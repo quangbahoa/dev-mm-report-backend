@@ -1,0 +1,98 @@
+<script>
+    var pnum = {$pnum|htmlspecialchars};
+
+    {if condition="(!isset($search)) OR (!$search)"}
+    var search = 0;
+    var goUrl = "/{$Request.module}/getgoods/lst.html?page="+pnum;
+    {else/}
+    var search = {$search|htmlspecialchars};
+    var goUrl = "/{$Request.module}/getgoods/search.html?page="+pnum;
+    {/if}
+    $(function(){
+        $("#checkAll").click(function () {
+            $("input[class='text_id']:checkbox").prop("checked", this.checked);
+        });
+    });
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+
+<table id="sort" class="table table-hover table-bordered">
+    <thead>
+    <tr>
+        <th style="width:3%"><input type="checkbox" id="checkAll"/></th>
+        <th style="width:5%">ID</th>
+        <th style="width:30%">{:lang('商品名称')}</th>
+        <th style="width:10%">{:lang('商品图片')}</th>
+        <th style="width:10%">分类</th>
+        <th style="width:10%">{:lang('店铺名')}</th>
+        <th style="width:5%">{:lang('操作')}</th>
+    </tr>
+    </thead>
+    <tbody id="goods_table">
+    {if condition="$list->isEmpty() == false"}
+    {foreach name="list" item="v"}
+    <tr>
+        <td><input type="checkbox" id="goods_id" class="text_id" name="id[]" value="{$v.id|htmlspecialchars}" /></td>
+        <td>{$v.id|htmlspecialchars}</td>
+        <td>{$v.goods_name|htmlspecialchars}</td>
+        <td><img src="{$v.thumb_url|htmlspecialchars}" width="80px" height="80px"/></td>
+        <td>{$v.cate_name|htmlspecialchars}</td>
+        <td>{$v.shop_name|htmlspecialchars}</td>
+        <td>
+            <button type="button" class="btn btn-primary btn-xs" onclick="add({$v.id|htmlspecialchars})"><i class="fa fa-plus"></i>&nbsp;{:lang('添加')}</button>
+        </td>
+    </tr>
+    {/foreach}
+    {else/}
+    <tr><td colspan="6" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+    {/if}
+    </tbody>
+</table>
+<div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$list->render()}</div></div>
+
+<script>
+    $(function () {
+        $('#scale').show();
+        $('#regular').hide();
+    });
+    function set_type(e){
+        if(e.value == 1){
+            $('#scale').show();
+            $('#regular').hide();
+        }else if(e.value == 0){
+            $('#scale').hide();
+            $('#regular').show();
+        }
+    }
+</script>
+
+<script>
+    function add(id){
+        $.ajax({
+            url: "{:url('home_goods_recommend/add')}",
+            type: 'POST',
+            data: {'id': id},
+            dataType: 'json',
+            success: function (data) {
+                if (data.code == 1) {
+                    layer.msg(data.msg,{icon:1,time:2000},function (){
+                        var index = parent.layer.getFrameIndex(window.name);
+                        parent.layer.close(index);
+                        parent.location.href = "{:url('home_goods_recommend/lst')}";
+                    });
+                }else if(data.code == 0){
+                    layer.msg(data.msg, {icon: 2,time: 2000});
+                }
+            },
+            error: function () {
+                layer.closeAll('loading');
+            }
+        });
+    }
+</script>

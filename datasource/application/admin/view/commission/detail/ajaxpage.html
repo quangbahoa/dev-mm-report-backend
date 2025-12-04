@@ -1,0 +1,34 @@
+
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+
+<table id="sort" class="table table-hover table-bordered">
+    <thead>
+    <tr>
+        <th style="width:30%">{:lang('商家名称')}</th>
+        <th style="width:30%">{:lang('订单号')}</th>
+        <th style="width:20%">订单金额</th>
+        <th style="width:20%">佣金</th>
+    </tr>
+    </thead>
+    <tbody id="goods_table">
+    {if condition="$list->isEmpty() == false"}
+    {foreach name="list" item="v"}
+    <tr>
+        <td>{$v.shop_name|htmlspecialchars}</td>
+        <td>{$v.ordernumber|htmlspecialchars}</td>
+        <td>{$v.total_price|htmlspecialchars}</td>
+        <td>{$v.price|htmlspecialchars}</td>
+    </tr>
+    {/foreach}
+    {else/}
+    <tr><td colspan="4" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+    {/if}
+    </tbody>
+</table>
+<div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

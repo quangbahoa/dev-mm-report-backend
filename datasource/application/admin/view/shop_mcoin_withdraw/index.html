@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/double-date.css" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/double-date.js"></script>
+</head>
+
+<script>
+    //删除url
+    var url = "/{$Request.module}/shop_goods";
+</script>
+
+<body class="gray-bg">
+<style>
+    .qiehuan {
+        width: 120px;
+        height: 40px;
+        line-height: 40px;
+        font-size: 14px;
+        font-weight: bold;
+        color: #333;
+        background-color: #F5F5F6;
+        float: left;
+        margin-right: 10px;
+        text-align: center;
+        cursor: pointer;
+    }
+</style>
+<div class="wrapper wrapper-content" id="server">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Yêu cầu rút tiền</h5>
+                </div>
+                <div class="ibox-content">
+                    <div>
+                        <table class="table table-hover table-bordered">
+                            <thead>
+                            <tr>
+                                <th style="width:5%">ID</th>
+                                <th style="width:10%">{:lang('店铺名')}</th>
+                                <th style="width:25%">{:lang('邮箱')}</th>
+                                <th style="width:10%">Số tiền</th>
+                                <th style="width:15%">Thời gian yêu cầu</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {if condition="$list->isEmpty() == false"}
+                            {foreach name="list" item="v"}
+                            <tr>
+                                <td>{$v.id|htmlspecialchars}</td>
+                                <td>{$v.shop_name|htmlspecialchars}</td>
+                                <td>{$v.email|htmlspecialchars}</td>
+                                <td>{$v.amount|htmlspecialchars}</td>
+                                <td>{$v.created_at|htmlspecialchars}</td>
+                            </tr>
+                            {/foreach}
+                            {else/}
+                            <tr>
+                                <td colspan="9" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td>
+                            </tr>
+                            {/if}
+                            </tbody>
+                        </table>
+                        <div class="row">
+                            <div class="pagination" style="float:right; margin-right:20px;">{$list->render()}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/admin.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+</body>
+</html>

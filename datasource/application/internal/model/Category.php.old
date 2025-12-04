@@ -1,0 +1,329 @@
+<?php
+declare(strict_types=1);
+
+namespace app\internal\model;
+
+use think\db\exception\DataNotFoundException;
+use think\db\exception\ModelNotFoundException;
+use think\db\Query;
+use think\exception\DbException;
+use think\Model;
+use think\model\relation\HasMany;
+
+/**
+ * 分类模型 基础类
+ *
+ * @property int id ID
+ * @property int pid 上级id
+ * @property string cate_name 分类名称
+ * @property string|null cate_pic 分类图片
+ * @property int is_show 是否显示 1显示,0不显示
+ * @property int show_in_recommend 是否设为推荐分类
+ * @property int sort 排序 升序 数值越小越靠前
+ * @property CategoryLang[] category_langs 分类多语言
+ *
+ * @method Query|static sortByDefault() 默认排序 查询范围
+ * @see static::scopeSortByDefault()
+ */
+class Category extends Model
+{
+    const RELATION_CATEGORY_LANGS = 'category_langs';
+
+    const RELATION_PARENT_CATEGORY  = 'parent_category';
+    const RELATION_CHILD_CATEGORIES = 'children_categories';
+
+    const ROOT_ID = 0;
+
+    const IS_SHOW_TRUE  = 1;
+    const IS_SHOW_FALSE = 0;
+
+    const SHOW_IN_RECOMMEND_FALSE = 0;
+    const SHOW_IN_RECOMMEND_TRUE  = 1;
+
+    // 只读字段
+    protected $readonly = ['id'];
+
+    // 字段类型或者格式转换
+    protected $type = [
+        'id'                => 'integer',
+        'pid'               => 'integer', // 父级id
+        'cate_name'         => 'string',  // 分类名称
+        'cate_pic'          => 'string',  // 分类图片
+        'is_show'           => 'integer', // 1显示,0不显示
+        'show_in_recommend' => 'integer', // 是否设为推荐分类
+        'sort'              => 'integer'  // 排序 升序 数值越小越靠前
+    ];
+
+    /**
+     * 分类 缓存
+     *
+     * @var array
+     */
+    protected static array $_categories;
+
+    const INDEX_KEY_ID  = 'id';
+    const INDEX_KEY_PID = 'pid';
+    /**
+     * @var array<string, array<scalar, mixed>
+     */
+    protected static array $_categoryIndices;
+
+    const CATEGORY_LANGS_INDEX_KEY_LANG_ID = 'lang_id';
+    /**
+     * @var array<string, array<scalar, static>>
+     */
+    protected array $_categoryLangsIndices;
+
+    /**
+     * 定义全局的查询范围
+     *
+     * @param Query $query
+     * @return void
+     */
+    protected static function base(Query $query): void
+    {
+        // $query->with(self::RELATION_CATEGORY_LANGS);
+    }
+
+    /**
+     * 关联 多语言 分类名称
+     *
+     * @return HasMany
+     */
+    public function categoryLangs(): HasMany
+    {
+        return $this->hasMany(CategoryLang::class, 'cate_id', 'id');
+    }
+
+    /**
+     * 默认排序 查询范围
+     *
+     * @param Query $query
+     * @return void
+     */
+    public function scopeSortByDefault(Query $query)
+    {
+        $query->order('sort', 'asc')
+            ->order('id', 'asc');
+    }
+
+    /**
+     * 按 ID 获取 分类
+     *
+     * @param int $id
+     * @return self|null
+     * @throws DataNotFoundException
+     * @throws DbException
+     * @throws ModelNotFoundException
+     */
+    public static function fetchByID(int $id): ?self
+    {
+        if (!isset(static::$_categoryIndices[self::INDEX_KEY_ID])) {
+            static::$_categoryIndices[self::INDEX_KEY_ID] = !empty(static::categories())
+                ? array_combine(array_column(static::categories(), 'id'), static::categories())
+                : [];
+        }
+
+        return static::$_categoryIndices[self::INDEX_KEY_ID][$id] ?? null;
+    }
+
+    /**
+     * 按 IDs 获取 分类列表
+     *
+     * @param int ...$ids
+     * @return self[]
+     * @throws DataNotFoundException
+     * @throws DbException
+     * @throws ModelNotFoundException
+     */
+    public static function fetchListByIDs(int ...$ids): array
+    {
+        return array_reduce($ids, function (array $carry, int $id) {
+            $category = static::fetchByID($id);
+            if ($category) {
+                $carry[] = $category;
+            }
+
+            return $carry;
+        }, []);
+    }
+
+    /**
+     * 获取子分类
+     *
+     * @param int $id
+     * @return Category[]
+     * @throws DataNotFoundException
+     * @throws DbException
+     * @throws ModelNotFoundException
+     */
+    public static function fetchChildren(int $id): array
+    {
+        return static::$_categoryIndices[self::INDEX_KEY_PID][$id] ?? [];
+    }
+
+    /**
+     * 获取 所有子分类
+     *
+     * @param int $id
+     * @return array
+     * @throws DataNotFoundException
+     * @throws DbException
+     * @throws ModelNotFoundException
+     */
+    public static function fetchAllChildren(int $id): array
+    {
+        $categoryPIDIndex = static::categoryPIDIndex();
+        if (!isset($categoryPIDIndex[$id])) {
+            return [];
+        }
+
+        $children = $categoryPIDIndex[$id];
+        foreach ($children as $child) {
+            $children = array_merge($children, static::fetchAllChildren($child->id));
+        }
+
+        return $children;
+    }
+
+    /**
+     * 获取 多语言 分类名称
+     * @param int $langID
+     * @return string
+     */
+    public function getLangName(int $langID): string
+    {
+        $categoryLang = $this->fetchCategoryLangByLangID($langID);
+        return $categoryLang && $categoryLang->cate_name ? $categoryLang->cate_name : $this->getAttr('cate_name');
+    }
+
+    // /**
+    //  * 获取 分类
+    //  *
+    //  * @return array
+    //  * @throws DataNotFoundException
+    //  * @throws DbException
+    //  * @throws ModelNotFoundException
+    //  */
+    // protected static function categories(): array
+    // {
+    //     if (empty(static::$_categories)) {
+    //         $query = (new static)->sortByDefault()->with(self::RELATION_CATEGORY_LANGS);
+    //
+    //         if (self::MAX_LEVEL === 1) {
+    //             static::$_categories = (array)$query->where('pid', self::ROOT_ID)->select();
+    //
+    //             return static::$_categories;
+    //         }
+    //
+    //         $categories = (array)$query->select();
+    //
+    //         if (self::MAX_LEVEL === 0) {
+    //             static::$_categories = $categories;
+    //
+    //             return static::$_categories;
+    //         }
+    //
+    //         $result = [];
+    //
+    //         $parentIDs = [self::ROOT_ID];
+    //         for ($i = 1; $i <= self::MAX_LEVEL; $i++) {
+    //             // 过滤上级分类
+    //             $categories = array_filter($categories, fn(self $category) => !in_array($category->id, $parentIDs));
+    //             // 获取子分类
+    //             $children = array_filter($categories, fn(self $category) => in_array($category->pid, $parentIDs));
+    //
+    //             $result    = array_merge($result, $children);
+    //             $parentIDs = array_map(fn(self $category) => $category->id, $children);
+    //         }
+    //
+    //         static::$_categories = $result;
+    //     }
+    //
+    //     return static::$_categories;
+    // }
+
+    /**
+     * 获取所有 PID 索引分类
+     * @return array|null
+     * @throws DataNotFoundException
+     * @throws DbException
+     * @throws ModelNotFoundException
+     */
+    // protected static function categoryPIDIndex(): ?array
+    // {
+    //     /** @var array<int, Category[]> $pIDIndex array{$pid => Category[]} */
+    //     if (!isset(static::$_categoryIndices[self::INDEX_KEY_PID])) {
+    //         $categories = static::categories();
+    //         if (empty($categories)) {
+    //             static::$_categoryIndices[self::INDEX_KEY_PID] = [];
+    //             goto end;
+    //         }
+    //
+    //         // 获取 root 下的所有子分类
+    //         $rootChildren = array_filter($categories, fn(Category $category) => $category->pid === self::ROOT_ID);
+    //         if (empty($rootChildren)) {
+    //             static::$_categoryIndices[self::INDEX_KEY_PID] = [];
+    //             goto end;
+    //         }
+    //
+    //         $pIDIndex[self::ROOT_ID] = array_values($rootChildren);
+    //
+    //         $categories = array_diff($categories, $rootChildren);
+    //         if (empty($categories)) {
+    //             static::$_categoryIndices[self::INDEX_KEY_PID] = $pIDIndex;
+    //             goto end;
+    //         }
+    //
+    //         $parentIDs = array_column($rootChildren, 'id');
+    //         while (true) {
+    //             // 获取 $parentIDs 下的所有子分类
+    //             $children = array_filter($categories, fn(Category $category) => in_array($category->pid, $parentIDs));
+    //             if (empty($children)) {
+    //                 break;
+    //             }
+    //
+    //             foreach ($children as $child) {
+    //                 $pIDIndex[$child->pid][] = $child;
+    //             }
+    //
+    //             $categories = array_diff($categories, $children);
+    //             if (empty($categories)) {
+    //                 break;
+    //             }
+    //
+    //             $parentIDs = array_column($children, 'id');
+    //         }
+    //
+    //         static::$_categoryIndices[self::INDEX_KEY_PID] = $pIDIndex;
+    //     }
+    //
+    //     end:
+    //     return static::$_categoryIndices[self::INDEX_KEY_PID];
+    // }
+
+    /**
+     * 获取 多语言
+     *
+     * @param int $langID
+     * @return CategoryLang|null
+     */
+    protected function fetchCategoryLangByLangID(int $langID): ?CategoryLang
+    {
+        if (!isset($this->_categoryLangsIndices[self::CATEGORY_LANGS_INDEX_KEY_LANG_ID])) {
+            $this->_categoryLangsIndices[self::CATEGORY_LANGS_INDEX_KEY_LANG_ID] = array_reduce(
+                $this->category_langs,
+                function (array $carry, CategoryLang $categoryLang) {
+                    if (!isset($carry[$categoryLang->lang_id])) {
+                        $carry[$categoryLang->lang_id] = $categoryLang;
+                    }
+
+                    return $carry;
+                },
+                []
+            );
+        }
+
+        return $this->_categoryLangsIndices[self::CATEGORY_LANGS_INDEX_KEY_LANG_ID][$langID] ?? null;
+    }
+}

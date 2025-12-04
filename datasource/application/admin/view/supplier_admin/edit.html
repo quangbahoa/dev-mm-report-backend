@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico"> 
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+</head>
+
+<script>
+var pnum = {$pnum|htmlspecialchars};
+{if condition="(!isset($search)) || (!$search)"}
+var url = "/{$Request.module}/supplier_admin/lst.html?page="+pnum;
+{else/}
+var url = "/{$Request.module}/supplier_admin/search.html?page="+pnum;
+{/if}
+var updateUrl = "{:url('supplier_admin/edit')}";
+</script>
+
+<body class="gray-bg">
+<style>
+input.error{
+	border:1px solid red;
+}
+
+span.error{
+	padding-top:10px;
+	color: #f00;
+	font-size:12px;
+}
+</style>
+    <div class="wrapper wrapper-content">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>编辑管理员</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <form method="post" class="form-horizontal" id="form">                                                                           
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('管理员账号')}</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="username" id="username" class="form-control" value="{$admins.phone|htmlspecialchars}">
+                                </div>
+                            </div>						
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('密码')}</label>
+                                <div class="col-sm-6">
+                                    <input type="password" name="password" id="password" class="form-control" value="">
+                                </div>
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('确认密码')}</label>
+                                <div class="col-sm-6">
+                                    <input type="password" name="repwd" id="repwd" class="form-control" value="">
+                                </div>
+                            </div>
+
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">是否锁定</label>
+                                <div class="col-sm-6">
+                                    <div class="radio">
+                                        <label><input type="radio" {eq name="admins['open_status']" value="1"}checked="checked"{/eq} value="1" id="optionsRadios1" name="open_status">{:lang('否')}</label>
+                                    </div>
+                                    <div class="radio">
+                                        <label><input type="radio" {eq name="admins['open_status']" value="0"}checked="checked"{/eq} value="0" id="optionsRadios2" name="open_status">{:lang('是')}</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <input type="hidden" name="id" value="{$admins.id|htmlspecialchars}" />
+
+                            <div class="form-group">
+                                <div class="col-sm-4 col-sm-offset-2">
+                                    <button class="btn btn-primary" type="submit" id="doSubmit" style="margin-right:20px;">{:lang('保存')}</button>
+                                    <button type="reset" class="btn btn-default">{:lang('重置')}</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <!-- 自定义js -->
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>	
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+	<script>
+    	$(function(){
+
+        	jQuery.validator.addMethod("user", function(value, element) {   
+        	    var tel = /^[a-zA-Z0-9]{5,17}$/;
+        	    return this.optional(element) || (tel.test(value));
+        	}, "5-17 字母、数字、下划线'_'");
+
+        	jQuery.validator.addMethod("pwd", function(value, element) {   
+        	    var tel = /^[a-zA-Z0-9]{6,18}$/;
+        	    return this.optional(element) || (tel.test(value));
+        	}, "6-18 字母、数字、下划线'_'");
+
+    	    var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+        	$('#form').validate({
+	        	errorElement : 'span',
+	        	debug: true,//只验证不Nộp表单
+	        	//layer ajaxNộp表单
+	            submitHandler:function(){
+	                // 序列化 表单数据 后Nộp ，太简洁了
+	                post(updateUrl,'POST',$('#form').serialize(),1);
+	                return false;
+	            },//这是关键的语句，配置这个参数后表单不会自动Nộp，验证通过之后会去调用的方法
+
+	            rules:{
+	        		username:{
+	        		   required:true,
+	        		   user:true
+	        	    },
+	        	    en_name:{required:true},
+	        		password:{pwd:true},
+	        		repwd:{
+	        			equalTo:"#password",
+	        			pwd:true
+	        	    }
+	        	},
+	        	messages:{
+	        		username:{
+	        			required:icon+'必填',	
+	        			user:icon+'5-17 字母、数字、下划线'
+	        		},
+	        		password:{pwd:icon+'6-18 字母、数字、下划线'},
+	        		repwd:{
+	        			equalTo:icon+'确认密码不正确',
+	        			pwd:icon+'6-18 字母、数字、下划线'
+	        		}
+	        	}
+        	});
+      });
+
+      function cl(){
+    	  parent.location.href = url;
+      }
+    </script>
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

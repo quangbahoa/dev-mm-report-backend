@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Quản lý doanh nghiệp - Hệ thống trung tâm mua sắm xuyên biên giới</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/login.css" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <!--[if lt IE 9]>
+    <meta http-equiv="refresh" content="0;ie.html"/>
+    <![endif]-->
+    <script>
+        if (window.top !== window.self) {
+            window.top.location = window.location;
+        }
+    </script>
+    <style>
+        input.error {
+            border: 1px solid red;
+        }
+
+        span.error {
+            padding-top: 10px;
+            color: #f00;
+            font-size: 12px;
+        }
+
+        .checkbox-require {
+            color: #f00;
+            font-size: 12px;
+            display: none;
+        }
+
+        .gray-bg {
+            background: url("__PUBLIC__/admin/img/login_background.jpg") no-repeat center fixed;
+            background-size: 100% 100%;
+            height: auto;
+            display: flex;
+            align-items: center; /* 垂直居中 */
+            padding: 0 5vw;
+            justify-content: space-between;
+        }
+
+        .main-wrap-left {
+            width: 60%;
+            display: flex;
+            align-items: center;
+            /* justify-content: center;  */
+            height: 100vh;
+        }
+
+        .main-wrap-left-img {
+            /* height: 520px;
+                width:auto; */
+            width: 90%;
+            height: auto;
+        }
+
+        .main-wrap {
+            width: 500px;
+            /* width: 980px; */
+            background-color: #fff;
+            display: flex;
+            flex-wrap: nowrap;
+            overflow: hidden;
+            height: 720px;
+            border-radius: 10px;
+            box-shadow: 0 5px 60px 0 rgba(8, 19, 255, 0.3);
+            position: relative;
+        }
+
+        .main-wrap-right {
+            width: 500px;
+            padding: 20px 70px;
+            text-align: left;
+            height: auto;
+        }
+
+        .main-wrap-right-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #333;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .main-wrap-right-submit {
+            background: linear-gradient(135deg, #8b6ff4, #615ced);
+            border: none;
+            outline: none;
+            padding: 15px 80px;
+            width: 100%;
+            color: #fff;
+            border-radius: 4px;
+            margin: 12px 0 0;
+            font-size: 14px;
+            letter-spacing: 6px;
+            /* letter-spacing: 6px; */
+        }
+
+        .main-wrap-right-submit:hover {
+            background: linear-gradient(135deg, #615ced, #8b6ff4);
+        }
+
+        .btn-send {
+            float: right;
+            position: absolute;
+            top: 8px;
+            height: 30px;
+            left: 65%;
+            width: auto;
+            text-wrap: nowrap;
+        }
+
+        .check-item {
+            margin-top: 10px;
+        }
+
+        .main-wrap-right-logo {
+            margin-bottom: 10px;
+        }
+
+        .main-wrap-right-bottom {
+            /* margin-top: 105px; */
+            text-align: center;
+            color: #8d8d8d;
+        }
+
+        .copyright-bottom {
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            color: #9e9e9e;
+            line-height: 50px;
+        }
+
+        .verify {
+            width: 100px;
+            height: 46px;
+            position: absolute;
+            right: 0;
+            top: 0;
+        }
+
+        .strong-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .form-group-icon {
+            width: 20px;
+            height: 20px;
+            position: absolute;
+            top: 25px;
+            transform: translateY(-50%);
+            left: 10px;
+        }
+
+        .form-control {
+            padding: 23px 0 23px 36px;
+            border: 1px solid #eee;
+            background-color: #edeff5;
+            border: none;
+            border-radius: 4px;
+        }
+
+        /* .password-input{
+            position: relative;
+            .eye{
+              width: 16px;
+              height: 16px;
+              cursor: pointer;
+              position: absolute;
+              right: 20px;
+              top: 16px;
+            }
+          } */
+        .back-box {
+            width: 100px;
+            border-bottom: 1.5px solid #337ab7;
+            margin: 0 auto;
+            padding-top: 15px;
+            display: flex;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .icon-back {
+            width: 20px;
+            height: 20px;
+        }
+
+        .btn-back {
+            font-size: 18px;
+            width: 80px;
+            height: 20px;
+            line-height: 20px;
+        }
+    </style>
+</head>
+<script>
+    var url = "{:url('index/index')}";
+</script>
+<body class="gray-bg">
+<div class="main-wrap-left">
+    <img class="main-wrap-left-img" src="__PUBLIC__/admin/img/login-ad.png"/>
+</div>
+<div class="text-center loginscreen  animated fadeInDown backStagea main-wrap">
+    <div class="main-wrap-right">
+        <h1 class="main-wrap-right-title">Đăng ký tài khoản mới</h1>
+        <!-- <p class="main-wrap-right-subtitle">Vui lòng nhập Email và Mật khẩu của bạn</p> -->
+        <form class="m-t" method="post" id="form">
+            <div class="strong-title">Tài khoản</div>
+            <div class="form-group input-accout">
+                <img class="form-group-icon" src="__PUBLIC__/admin/img/icon-user.png"/>
+                <input type="text" name="phone" class="form-control" placeholder="Nhập số điện thoại của bạn">
+                <button type="button" class="btn-send" id="btnSendCode">Gửi mã xác minh</button>
+            </div>
+
+            <div class="strong-title">Mã xác minh</div>
+            <div class="form-group">
+                <img class="form-group-icon" src="__PUBLIC__/admin/img/icon-vertifaction.png"/>
+                <input type="text" name="code" class="form-control" placeholder="Nhập mã xác minh">
+            </div>
+            <!-- <div class="form-group">
+                <button type="button"  id="btnSendCode" >Gửi mã xác minh</button>
+            </div> -->
+            <div class="strong-title">Mật khẩu</div>
+            <div class="form-group">
+                <img class="form-group-icon" src="__PUBLIC__/admin/img/icon-password.png"/>
+                <input type="password" class="form-control" name="password" id="password"
+                       placeholder="Nhập mật khẩu mới">
+            </div>
+            <div class="form-group">
+                <img class="form-group-icon" src="__PUBLIC__/admin/img/icon-password.png"/>
+                <input type="password" class="form-control" name="pwd" placeholder="Nhập lại mật khẩu mới">
+            </div>
+            <div class="strong-title">Mã mời</div>
+            <div class="form-group">
+                <!--                <img class="form-group-icon"  src="__PUBLIC__/admin/img/icon-vertifaction.png" />-->
+                <input type="text" name="invite_code" class="form-control" placeholder="Mã mời doanh nghiệp">
+            </div>
+
+            <button type="submit" class="main-wrap-right-submit">Đăng ký</button>
+            <div class="check-item">
+                <input type="checkbox" name="policy" checked/>
+                Tôi đã đọc và đồng ý
+                <a href="/shop/login/agreement?id=1" target="_blank">《Thỏa thuận dịch vụ người
+                    dùng》</a>、
+                <a href="/shop/login/agreement?id=2" target="_blank">《Chính sách bảo mật》</a>
+                <div class="checkbox-require">
+                    <i class='fa fa-times-circle'></i>
+                    <span>Sẽ điền</span>
+                </div>
+            </div>
+            <div class="back-box">
+                <img class="icon-back" src="__PUBLIC__/admin/img/icon-back.png"/>
+                <a class="btn-back" href="{:url('login/index')}">Trở lại</a>
+            </div>
+
+        </form>
+        <p class="main-wrap-right-bottom">{$webconfig.web_banquan|htmlspecialchars}</p>
+    </div>
+</div>
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+<script src="__PUBLIC__/admin/js/common/jquery.md5.js"></script>
+
+<script>
+    var registercode = "{:url('login/registercode')}";
+    var registerUrl = "{:url('login/register')}";
+    var InterValObj; // timer变量，控制时间
+    var count = {$messtime|htmlspecialchars}; // 间隔函数，1秒执行
+    var curCount;// 当前剩余秒数
+
+
+    $(function () {
+        $('#btnSendCode').click(function () {
+            $(this).attr("disabled", "true");
+
+            var phone = $('input[name=phone]').val();
+            var policy = $('#form input[name="policy"]')[0].checked;
+
+            if (policy == false) {
+                $('.checkbox-require').css('display', 'block');
+                layer.msg('Vui lòng đánh dấu vào Thỏa thuận', {
+                    icon: 2,
+                    time: 2000
+                });
+                return false;
+            }
+            if (policy == true) {
+                $('.checkbox-require').css('display', 'none');
+            }
+            if (phone == '') {
+                layer.msg('Nhập số điện thoại của bạn', {icon: 2, time: 2000});
+                $(this).removeAttr("disabled");//启用按钮
+                return false;
+            }
+
+            // 越南手机号不验证
+            // if(!(/^1[3456789]\d{9}$/.test(phone))){
+            // 	layer.msg('Vui lòng nhập số điện thoại di động hợp lệ', {icon: 2,time: 2000});
+            // 	$(this).removeAttr("disabled");//启用按钮
+            //     return false;
+            // }
+
+            layer.load(2);
+
+            //向后台发送处理数据
+            $.ajax({
+                url: registercode,
+                type: 'POST',
+                data: {'phone': phone},
+                dataType: 'json',
+                success: function (data) {
+                    if (data.status == 1) {
+                        layer.closeAll('loading');
+                        layer.msg(data.mess, {icon: 1, time: 1000});
+                        curCount = count;
+                        $("#btnSendCode").css({backgroundColor: '#f5f5f5', color: '#333'});
+                        //设置button效果，开始计时
+                        $("#btnSendCode").text("Gửi lại(" + curCount + ")s");
+                        InterValObj = window.setInterval(SetRemainTime, 1000); //启动计时器，1秒执行一次
+                    } else {
+                        layer.closeAll('loading');
+                        $("#btnSendCode").removeAttr("disabled");//启用按钮
+                        layer.msg(data.mess, {icon: 2, time: 2000});
+                    }
+                },
+                error: function () {
+                    layer.closeAll('loading');
+                    $("#btnSendCode").removeAttr("disabled");//启用按钮
+                    layer.msg('Hoạt động không thành công, vui lòng thử lại', {icon: 2, time: 2000});
+                }
+            });
+        });
+
+        // 手机号验证
+        // jQuery.validator.addMethod("phone", function(value, element){
+        //     var tel = /^1[3456789]\d{9}$/;
+        //     return this.optional(element) || (tel.test(value));
+        // }, "Số điện thoại sai");
+
+        // 密码验证
+        jQuery.validator.addMethod("pwd", function (value, element) {
+            var tel = /^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?!.*\s)[A-Za-z0-9!@#$%^&*()-+_,.]{8,20}$/;
+            return this.optional(element) || (tel.test(value));
+        }, "Vui lòng nhập mật khẩu từ 8-20 ký tự bao gồm cả chữ hoa, chữ thường và số");
+
+        var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+
+        $("input[name='policy']").change(function () {
+            if ($(this).is(':checked')) {
+                $('.checkbox-require').css('display', 'none');
+            } else {
+                $('.checkbox-require').css('display', 'block');
+            }
+        })
+        $('#form').validate({
+            errorElement: 'span',
+            debug: true,//只验证不提交表单
+            //layer ajax提交表单
+            submitHandler: function () {
+                $.ajax({
+                    url: registerUrl,
+                    type: 'POST',
+                    data: {
+                        'phone': $('#form input[name="phone"]').val(),
+                        'code': $('#form input[name="code"]').val(),  //验证码
+                        'password': $.md5($('#form input[name="password"]').val()),
+                        'pwd': $.md5($('#form input[name="pwd"]').val()),
+                        'invite_code': $('#form input[name="invite_code"]').val()
+                    },
+                    dataType: 'json',
+                    success: function (data) {
+                        if (data.status == 1) {
+                            layer.closeAll('loading');
+                            layer.msg(data.mess, {icon: 1, time: 1000}, function () {
+                                location.href = "{:url('shop_apply/index')}";  // 注册成功后自动登录跳转到资质上传页面
+                            });
+                        } else {
+                            layer.closeAll('loading');
+                            layer.msg(data.mess, {icon: 2, time: 2000});
+                        }
+                    },
+                    error: function () {
+                        layer.closeAll('loading');
+                    }
+                });
+            },//这是关键的语句，配置这个参数后表单不会自动提交，验证通过之后会去调用的方法
+
+            rules: {
+                phone: {
+                    required: true,
+                    // phone:true
+                },
+                code: {required: true},
+                password: {
+                    required: true,
+                    pwd: true
+                },
+                pwd: {
+                    required: true,
+                    equalTo: "#password",
+                    pwd: true
+                },
+                policy: {
+                    required: true,
+                }
+            },
+
+            messages: {
+                phone: {
+                    required: icon + 'Yêu cầu',
+                    // phone:icon+'Số điện thoại sai'
+                },
+                code: {required: icon + 'Yêu cầu'},
+                password: {
+                    required: icon + 'Yêu cầu',
+                    pwd: icon + "Vui lòng nhập mật khẩu từ 8-20 ký tự bao gồm cả chữ hoa, chữ thường và số"
+                },
+                pwd: {
+                    required: icon + 'Yêu cầu',
+                    equalTo: icon + 'Xác nhận mật khẩu không đúng',
+                    pwd: icon + "Vui lòng nhập mật khẩu từ 8-20 ký tự bao gồm cả chữ hoa, chữ thường và số"
+                },
+                policy: {
+                    required: icon + 'Yêu cầu'
+                }
+            }
+        });
+    });
+
+    function cl() {
+        location.href = "{:url('login/index')}";
+    }
+
+    //timer处理函数
+    function SetRemainTime() {
+        if (curCount == 0) {
+            window.clearInterval(InterValObj);//停止计时器
+            $("#btnSendCode").removeAttr("disabled");//启用按钮
+            $("#btnSendCode").css({backgroundColor: '#1992FC', color: '#FFF'});
+            $("#btnSendCode").text("Gửi lại");
+        } else {
+            curCount--;
+            $("#btnSendCode").text("Gửi lại(" + curCount + ")s");
+        }
+    }
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--    translate.request.listener.start();-->
+<!--</script>-->
+</body>
+</html>

@@ -1,0 +1,69 @@
+<script>
+    var pnum = {$pnum|htmlspecialchars};
+    var search = 0;
+    var goUrl = "/{$Request.module}/nav_menu/navlist/nav_id/"+nav_id+".html?page="+pnum;
+
+    $(function(){
+        $("#checkAll").click(function () {
+            $("input[class='text_id']:checkbox").prop("checked", this.checked);
+        });
+    });
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.execute();//进行翻译-->
+<!--</script>-->
+<table class="table table-hover table-bordered">
+    <thead>
+        <tr>
+            <th style="width:5%"><input type="checkbox" id="checkAll"/></th>
+            <th style="width:15%">菜单名称</th>
+            <th style="width:10%">icon配图</th>
+            <th style="width:10%">菜单类型</th>
+            <th style="width:10%">导航位名称</th>
+            <th style="width:20%">url地址</th>
+            <th style="width:10%">是否显示</th>
+            <th style="width:10%">排序</th>
+            <th style="width:15%">操作</th>
+        </tr>
+    </thead>
+    <tbody>
+    {if condition="$list->isEmpty() == false"}
+        {foreach name="list" item="v"}
+        <tr>
+            <td><input type="checkbox" class="text_id" name="id[]" value="{$v.id|htmlspecialchars}" /></td>
+            <td>{$v.menu_name|htmlspecialchars}</td>
+            <td><img src="{$v.image_path|htmlspecialchars}" width="100px" height="100px" onerror="this.src='__PUBLIC__/admin/img/nopic.jpg'"></td>
+            <td>{if($v.type == 1)}文本{elseif($v.type == 2)}图片{/if}</td>
+            <td>{$v.nav_name|htmlspecialchars}</td>
+            <td>{$v.menu_url|htmlspecialchars}</td>
+            <td>
+            {switch name="v.is_show"}
+            {case value="0"}
+            <button class="btn btn-danger btn-xs" type="button" onclick="changeTableVal({$v.id|htmlspecialchars},'is_show',this);"><i class="fa fa-times"></i></button>
+            {/case}
+            {case value="1"}
+            <button class="btn btn-primary btn-xs" type="button" onclick="changeTableVal({$v.id|htmlspecialchars},'is_show',this);"><i class="fa fa-check"></i></button>
+            {/case}
+            {/switch}
+            </td>
+            <td><input name="{$v.id|htmlspecialchars}" type="text" value="{$v.sort|htmlspecialchars}" class="sort" size="3"></td>
+            <td>
+                <a href="{:url('NavMenu/edit',['id'=>htmlspecialchars($v['id']),'nav_id' => htmlspecialchars($nav_id)])}" class="btn btn-primary btn-xs">
+                    <i class="fa fa-pencil"></i>&nbsp;编辑
+                </a>
+                <button type="button" class="btn btn-danger btn-xs" onclick="delone({$v.id|htmlspecialchars},this);">
+                    <i class="fa fa-close"></i>&nbsp;删除
+                </button>
+            </td>
+        </tr>
+        {/foreach}
+        {else/}
+        <tr><td colspan="8" style="text-align:center; font-size:14px;">没有找到相关数据</td></tr>
+        {/if}
+    </tbody>
+</table>
+<div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

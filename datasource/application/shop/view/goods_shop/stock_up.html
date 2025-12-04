@@ -1,0 +1,522 @@
+<style>
+    .question-icon {
+        font-size: 16px;
+        color: blue;
+        margin-left: 5px;
+        cursor: pointer; /* 可选：鼠标悬停时显示为手型 */
+    }
+</style>
+<style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+    table, th, td {
+        border: 1px solid #ccc;
+    }
+    th, td {
+        padding: 10px;
+        text-align: center;
+    }
+    th {
+        background-color: #f3f3f3;
+    }
+    .summary {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+</style>
+<script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+<meta name="referrer" content="no-referrer'">
+<div class="panel-body">
+    <h4 style="margin: 20px;">{:lang('囤货管理')} </h4>
+    <!-- 囤货详情 -->
+    <div style="width: 100%;display: flex;">
+        <div style="background-color: #fff;margin:0 20px 20px 20px;padding: 20px;width: 60%;border-radius: 12px;">
+            <div class="form-group" style="display: flex">
+                <div style="margin-bottom:7px;width:20%; margin-top:5px;text-align: left;">
+                    <img id="imageinfo" {if condition="$goods['thumb_url']" }src="{$goods.thumb_url|htmlspecialchars}" {else/}src="__PUBLIC__/admin/img/nopic.jpg"{/if}
+                    width="100" border="0" />
+                    <br/>
+                </div>
+                <div class="col-sm-6" >
+                    <span>{$goods_lang.goods_name|htmlspecialchars}</span>
+                </div>
+            </div>
+            <div class="hr-line-dashed"></div>
+
+
+            <div class="hr-line-dashed"></div>
+
+
+            <!-- 表单 -->
+            <form id="dataForm">
+                <table style="border: 0.4px solid #ccc;">
+                    <thead>
+                    <tr>
+                        <th style="font-weight: 500;">SKU</th>
+                        <th style="font-weight: 500;">{:lang('原价')}</th>
+                        <th style="font-weight: 500;">{:lang('最大可囤数量')}</th>
+                        <th style="font-weight: 500;">{:lang('囤货数量')}</th>
+
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {foreach name="option" item="item"}
+                    <tr style="font-size: 14px;" data-shop-price="{$item.shop_price|htmlspecialchars}">
+                        <td>{$item.title|htmlspecialchars}<input type="hidden" name="id[]" value="{$item.id|htmlspecialchars}"></td>
+                        <td style="color: #4A85F6;" >{:display_currency_html($item.shop_price)}</td>
+                        <td>{$item.stock|htmlspecialchars}</td>
+                        <td><input  type="number" style="height: 35px;border: 0.4px solid #ccc;" class="form-control quantity-input" min="0" name="quantity[]" ></td>
+                    </tr>
+                    {/foreach}
+                    </tbody>
+                </table>
+
+                <!-- 隐藏字段，存储汇总数据 -->
+                <input type="hidden" name="goods_id" value="{$goods.id|htmlspecialchars}">
+            </form>
+
+            <div class="hr-line-dashed"></div>
+
+            <div class="form-group" style="padding: 10px 20px;font-size: 14px;">
+                <div>
+                    <div style="display: flex;justify-content: space-between;border-bottom: 1px solid #DCDCDC;padding: 10px 40px;">
+                        <div style="color: #3D475C;">{:lang('囤货数量')}: </div><div style="color: #202020;" id="total-quantity">0</div>
+                    </div>
+                    <div style="display: flex;justify-content: space-between;border-bottom: 1px solid #DCDCDC;padding: 10px 40px;">
+                        <div style="color: #3D475C;">{:lang('货物总价')}: </div><div style="color: #202020;" id="total-price">0</div>
+                    </div>
+                    <div style="display: flex;justify-content: space-between;border-bottom: 1px solid #DCDCDC;padding: 10px 40px;">
+                        <div style="color: #3D475C;">{:lang('折扣优惠')}: </div><div style="color: #202020;" id="discounted-price1">0</div>
+                    </div>
+                    <div style="display: flex;justify-content: space-between;border-bottom: 1px solid #DCDCDC;padding: 10px 40px;">
+                        <div style="color: #202020;font-weight: 600;">{:lang('税费')}: </div><div style="color: #202020;" id="tax-price">0</div>
+                    </div>
+                    <div style="display: flex;justify-content: space-between;border-bottom: 1px solid #DCDCDC;padding: 10px 40px;">
+                        <div style="color: #202020;font-weight: 600;">{:lang('需支付金额')}: </div><div style="color: #202020;" id="pay-amount">0</div>
+                    </div>
+
+                    <!-- <span>{:lang('总数量')}: </span><span id="total-quantity">0</span><br>
+                    <span>{:lang('原进货价')}: </span><span id="total-price">0</span><br>
+                    <span>{:lang('折扣进货价')}: </span><span id="discounted-price">0</span><br> -->
+                </div>
+            </div>
+            <!-- <div class="hr-line-dashed"></div> -->
+
+        </div>
+
+        <div class="ibox-content" style="margin:0 20px 20px 20px;width: 30%;">
+            <div class="form-group" style="background-color: #fff;padding:20px;border-radius: 12px;margin-bottom: 14px;display: flex;align-items: center;">
+                <img style="margin-right: 10px;font-size: 14px" src="__PUBLIC__/images/Group.png" width="20" height="20" border="0" />
+                <div>
+                    {:lang('您的囤货数量已达到')}<span id="best-rule-number" style="color: #5CB255;">0</span>{:lang('件')}，{:lang('可享受折扣优惠')}<span id="best-discount" style="color: #E1544F;">0%</span>
+                </div>
+            </div>
+            <div class="form-group" style="background-color: #fff;padding:10px 20px 20px 20px;border-radius: 12px;margin-bottom: 14px;">
+                <h4>{:lang('回收保障')}: </h4>
+                <div class="form-group" style="display: flex; align-items: center;font-size: 14px">
+                    <img style="margin-right: 10px;" src="__PUBLIC__/images/lock.png" width="24" height="24" border="0" />
+                    <div>
+                        {:lang('支持囤货')}{$recovery_time|htmlspecialchars}{:lang('天后剩余的库存可以以')}
+                        <span id="recycling-rate" style="color: #E1544F;">{$discount.recovery_rate|htmlspecialchars}%</span>
+                        {:lang('比例回收')}
+                    </div>
+                </div>
+            </div>
+            <div class="form-group" style="background-color: #fff;padding:10px 20px 20px 20px;border-radius: 12px;margin-bottom: 14px;">
+                <h4>{:lang('囤货优惠详情')}: </h4>
+                <div class="col-sm-6">
+                    <div style="margin-bottom:7px; margin-top:5px;font-size: 14px">
+                        {foreach name="discount.rules" item="item"}
+                        <div class="form-group" style="background-color: #fff;padding:5px;border-radius: 12px;margin-bottom: 14px;display: flex;align-items: center;">
+                            <img style="margin-right: 10px;" src="__PUBLIC__/images/outline.png" width="15" height="15" border="0" />
+                            <div style="line-height: 28px;">
+                                {:lang('囤货数量达到')}
+                                <span id="number" style="color: #5CB255; border-radius:3px;background-color: rgba(92, 178, 85, 0.1);padding: 2px 5px;">
+                                    {$item.number|htmlspecialchars}
+                                </span>
+                                {:lang('件')}，{:lang('可享受折扣优惠')}
+                                <span id="recycling-rate" style="color: rgb(238, 64, 64); padding:2px 5px;border-radius:3px;background-color: rgba(238, 64, 64, 0.1);">
+                                    {$item.discount|htmlspecialchars}%
+                                </span>
+                            </div>
+
+                        </div>
+                        {/foreach}
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group" style="background-color: #fff;padding:20px;border-radius: 12px;margin-bottom: 14px;align-items: center;">
+                <h4>{:lang('总付款')}</h4>
+                <div id="pay-amount2" style="color: #F15400;font-size: 22px;font-weight: 600;"></div>
+                <div  style="background-color: #5CB255;padding:4.5px;width: auto;border-radius: 3px;margin: 14px 0;display: flex;align-items: center;">
+                    <img style="margin-right: 10px;" src="__PUBLIC__/images/group-1.png" width="20" height="20" border="0" />
+                    <div style="color:#fff;font-size: 12px">
+                        {:lang('您为这个订单节省了')}<span id="discounted-price2">0</span>
+                    </div>
+                </div>
+                <div id="clickPay" style="cursor: pointer;color: #fff;background-color: #F15400;font-size: 14px;text-align: center;height: 40px;line-height:40px;border-radius: 8px;">
+                    {:lang('确认订单')}
+                </div>
+            </div>
+
+            <div class="form-group" style="background-color: #fff;padding:10px 20px 20px 20px;border-radius: 12px;margin-bottom: 14px;">
+                <h4>{:lang('囤货说明')}: </h4>
+                <div class="form-group" style="display: flex;font-size: 14px ">
+                    <img style="margin-right: 10px;" src="__PUBLIC__/images/receipt.png" width="24" height="24" border="0" />
+                    <div>
+                        1.{:lang('囤货后发货时将优先扣除囤货库存数量，只需支付运费即可')}
+                        <br>
+                        2.{:lang('囤货')}{$recovery_time|htmlspecialchars}{:lang('天后剩余的库存可以以商品对应的折扣进行回收退回')}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/jquery.md5.js"></script>
+<script src="__PUBLIC__/admin/js/jquery.number.js"></script>
+<script>
+    var rules = [];
+
+    $(function (){
+        $.ajax({
+            url: "{:url('goods_shop/getGoodsDiscount')}",
+            type:'POST',
+            data:{goods_id: "{$goods['id']|htmlspecialchars}"},
+            dataType:'json',
+            success:function(res){
+                rules = res.data.rules;
+            },
+        });
+        $("input[name='quantity[]']").on('input', function() {
+            var value = $(this).val();
+            // 使用正则表达式匹配非零正整数
+            var regex = /^\d*[1-9]\d*$/; // 这将只允许1到9开头的数字序列，确保至少有一位数字且不是0
+            if (!regex.test(value)) {
+                // 如果不符合要求，则清除非法字符或重置为空（可选）
+                $(this).val(value.replace(/\D/g, '')); // \D 匹配任何非数字字符
+                // 或者重置为空字符串以强制用户重新输入：
+                // if (value === '0') $(this).val('');
+            }
+        });
+
+    })
+
+    document.getElementById('clickPay').addEventListener('click', function() {
+        layer.open({
+            type: 1,
+            title: false,
+            offset: ['30%', '30%'],
+            area: ['500px', '60%'], // 宽高
+            content: `<div style="margin:20px">
+              <form method="post" class="form-horizontal" id="form" >
+                <div class="form-group">
+                                                <h3>{:lang('付款方式')}</h3>
+                                                <div>
+                                                    <div style="margin-bottom:18px;padding: 16px;border:1px solid #E7E9EB;border-radius:12px;display: flex;justify-content: space-between;">
+                                                        <div >
+                                                            <label class="radio-inline">{:lang('商家余额支付')}</label>
+                                                         <label class="radio-inline">{:lang('可用余额')}:{:display_currency_html($shop_balance)}</label>
+                                                        </div>
+                                                         <input type="radio" name="type" value="1">
+                                                    </div>
+
+                                                    <div style="margin-bottom:18px;padding: 16px;border:1px solid #E7E9EB;border-radius:12px;display: flex;justify-content: space-between;">
+                                                        <div >
+                                                            <label class="radio-inline">{:lang('进货平台余额')}</label>
+                                                         <label class="radio-inline">{:lang('可用余额')}:{:display_currency_html($user_balance)}</label>
+                                                         <label class="radio-inline"><span class="btn btn-primary btn-xs" onclick="recharge()">{:lang('充值')}</span></label>
+                                                        </div>
+                                                         <input type="radio" name="type" value="2">
+
+                                                    </div>
+
+                                                    <div style=" margin-bottom:18px;padding: 16px;border:1px solid #E7E9EB;border-radius:12px;display: flex;justify-content: space-between;">
+                                                        <div >
+                                                            <label class="radio-inline">{:lang('在线支付')}</label>
+                                                        </div>
+                                                        <input type="radio" name="type" value="3">
+
+                                                    </div>
+
+                                                    <div id="password" style="display: none">
+                                                        <div class="form-group" style="display: flex; margin-bottom:18px; ">
+                                                            <label class="col-sm-2 control-label" style="text-wrap: nowrap;">{:lang('支付密码')}：</label>
+                                                            <div class="col-sm-6">
+                                                                <input type="password" name="password"  style="width:250px;height: 30px" class="form-control">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div id="doSubmit" style="cursor: pointer; height: 38px;line-height:38px;width: 60%;margin:0 auto;align-items:center;text-align:center;border-radius:8px;background-color: #F15400;color: #fff;">
+                                                        {:lang('支付采购')}
+                                                    </div>
+
+                                                </div>
+                                                </div>
+                                                </form>
+                                            </div>`,
+            success: function(layero, index) {
+                $(layero).on('change', 'input[name="type"]', function () {
+                    let pwdDom = $('#password');
+                    switch (Number($(this).val())) {
+                        case 1: // 商家余额支付
+                            if (Number({$has_shop_pay_pwd}) !== 1) {
+                                layer.confirm(
+                                    "{:lang('商家支付密码未设置，立刻设置？')}",
+                                    {
+                                        skin: 'layui-layer-molv',
+                                        closeBtn: 0,
+                                        shadeClose : true,
+                                        btn: ['{:lang("确定")}','{:lang("取消")}'] //按钮
+                                    },
+                                    function(){
+                                        location.href = "{:url('/shop/shop_admin/paypwd')}";
+                                    }
+                                );
+                                $(this).removeAttr('checked');
+                                return false;
+                            }
+                            pwdDom.find('input:password').attr('placeholder', "{:lang('商家支付密码')}");
+                            pwdDom.show();
+                            break;
+                        case 2: // 进货平台余额
+                            if (Number({$has_user_pay_pwd}) !== 1) {
+                                layer.msg("{:lang('未设置支付密码，即将跳转设置')}", {icon: 2, time: 2000});
+                                setTimeout(function () {
+                                    location.href = "/shop/purchase/paypwd.html"
+                                }, 2000)
+                                $(this).removeAttr('checked');
+                                return false;
+                            }
+                            pwdDom.find('input:password').attr('placeholder', "{:lang('进货平台支付密码')}");
+                            pwdDom.show();
+                            break;
+                        default:
+                            pwdDom.hide();
+                    }
+                });
+
+
+                document.getElementById('doSubmit').addEventListener('click', function() {
+                    // 获取表单数据
+                    const form = document.getElementById('dataForm');
+                    const formData = new FormData(form);
+
+                    // 转为 JSON（可选，适用于 JSON 提交）
+                    const data = {};
+                    formData.forEach((value, key) => {
+                        if (!data[key]) {
+                            data[key] = value;
+                        } else {
+                            if (!Array.isArray(data[key])) {
+                                data[key] = [data[key]];
+                            }
+                            data[key].push(value);
+                        }
+                    });
+                    const payload = [];
+                    const ids = formData.getAll('id[]');
+                    const quantities = formData.getAll('quantity[]');
+                    const payment = $('#form input[name="type"]:checked').val();
+                    const password = $.md5($('#form input[name="password"]').val());
+                    ids.forEach((id, index) => {
+                        payload.push({
+                            option_id: id,
+                            quantity: parseInt(quantities[index], 10) || 0,
+                        });
+                    });
+
+                    let postData = {
+                        goods_id: data.goods_id,
+                        sku: payload,
+                        payment: payment,
+                        password: password
+                    };
+                    $.ajax({
+                        url: "{:url('shop_stock/createOrderSingleGoods')}",
+                        type:'POST',
+                        data: postData,
+                        dataType:'json',
+                        success:function(res){
+                            if (res.status != 200){
+                                layer.msg(res.mess, {icon: 2,time: 1000});
+                                return
+                            }
+                            if (payment == 3){
+                                window.location.href = res.data.pay_url
+                            }else{
+                                layer.msg('{:lang("支付成功")}', {icon: 1,time: 1000});
+                                setTimeout(function(){
+                                    window.history.go(-1);
+                                }, 1500)
+                            }
+                        },
+                    });
+                });
+            },
+        });
+    })
+
+    $(document).on('change', 'input[name="type"]', function () {
+        switch (Number($(this).val())) {
+            case 1: // 商家余额支付
+                if (Number({$has_shop_pay_pwd|htmlspecialchars}) !== 1) {
+                    layer.confirm(
+                        "{:lang('商家支付密码未设置，立刻设置？')}",
+                        {
+                            skin: 'layui-layer-molv',
+                            closeBtn: 0,
+                            shadeClose : true,
+                            btn: ['{:lang("确定")}','{:lang("取消")}'] //按钮
+                        },
+                        function(){
+                            location.href = "{:url('/shop/shop_admin/paypwd')}";
+                        }
+                    );
+                    $(this).removeAttr('checked');
+                    return false;
+                }
+                pwdDom.find('input:password').attr('placeholder', "{:lang('商家支付密码')}");
+                pwdDom.show();
+                break;
+            case 2: // 进货平台余额
+                if (Number({$has_user_pay_pwd|htmlspecialchars}) !== 1) {
+                    layer.msg("{:lang('未设置支付密码，即将跳转设置')}", {icon: 2, time: 2000});
+                    setTimeout(function () {
+                        location.href = "/shop/purchase/paypwd.html"
+                    }, 2000)
+                    $(this).removeAttr('checked');
+                    return false;
+                }
+                pwdDom.find('input:password').attr('placeholder', "{:lang('进货平台支付密码')}");
+                pwdDom.show();
+                break;
+            default:
+                pwdDom.hide();
+        }
+    });
+
+
+    // 监听输入框变化事件
+    console.log(document.querySelectorAll('.quantity-input'))
+    document.querySelectorAll('.quantity-input').forEach(input => {
+        input.addEventListener('input', calculateTotals);
+    });
+
+    function calculateTotals() {
+        let totalQuantity = 0;
+        let totalPrice = 0;
+        let currency = '₫'
+        let payAmount = 0;
+        let tax_rate="{$goods.tax_rate|htmlspecialchars}";
+        let tax_price=0;
+        tax_rate=parseFloat(tax_rate)/100;
+
+        // 遍历每一行，计算总数量和总价格
+        document.querySelectorAll('tbody tr').forEach(row => {
+            const quantityInput = row.querySelector('.quantity-input'); // 当前行的数量输入框
+            const quantity = parseInt(quantityInput.value) || 0;
+
+            const priceElement = row.querySelector('td:nth-child(2)'); // 当前行的原价单元格
+            let priceText = priceElement.textContent.trim(); // 获取文本内容
+            priceText=priceText.replace('₫', "");
+            priceText=priceText.replace('.', "");
+            let price = parseFloat(priceText.replace(/[^\d.]/g, ''));
+            const pricePerUnit = row.dataset.shopPrice || 0;
+            let currency = priceText.replace(/[\d,.\s]/g, '');
+            totalQuantity += quantity;
+            totalPrice += quantity * pricePerUnit;
+
+        });
+        // 计算优惠价
+        let { bestDiscount, bestRuleNumber } = rules.reduce((acc, rule) => {
+            // 如果当前规则的数量条件满足，并且折扣大于当前已知的最佳折扣
+            if (totalQuantity >= rule.number && parseFloat(rule.discount) > parseFloat(acc.bestDiscount)) {
+                return { bestDiscount: rule.discount, bestRuleNumber: rule.number };
+            }
+            return acc;
+        }, { bestDiscount: 0, bestRuleNumber: 0 });
+
+        console.log("bestDiscount:",bestDiscount);
+        console.log("bestRuleNumber:",bestRuleNumber);
+
+
+        let discount = parseFloat((1 - bestDiscount / 100).toFixed(2));
+        let discountedPrice = totalPrice * discount;
+
+        if (discountedPrice == 0){
+            payAmount = totalPrice
+        }else {
+            payAmount = discountedPrice
+            discountedPrice = totalPrice - discountedPrice
+        }
+        console.log("payAmount:"+payAmount);
+        tax_price += payAmount * tax_rate;
+        payAmount=payAmount+tax_price;
+        if (bestRuleNumber == 0){
+            bestRuleNumber = totalQuantity
+        }
+
+        // 更新页面显示
+        document.getElementById('total-quantity').textContent = totalQuantity.toLocaleString();
+        document.getElementById('total-price').textContent =currency+$.number(totalPrice, 0, ',', '.');
+        document.getElementById('discounted-price1').textContent =currency+ $.number(discountedPrice, 0, ',', '.');
+        document.getElementById('discounted-price2').textContent = currency+$.number(discountedPrice, 0, ',', '.');
+        document.getElementById('pay-amount').textContent = currency+$.number(payAmount, 0, ',', '.');
+        document.getElementById('pay-amount2').textContent =currency+ $.number(payAmount, 0, ',', '.');
+        document.getElementById('best-rule-number').textContent = bestRuleNumber.toLocaleString();
+        document.getElementById('best-discount').textContent = bestDiscount + '%';
+        document.getElementById('tax-price').textContent = currency+$.number(tax_price, 0, ',', '.');
+    }
+
+    $(function (){
+        let pwdDom = $('#password');
+        $('input[name=type]').change(function () {
+            switch (Number($(this).val())) {
+                case 1: // 商家余额支付
+                    if (Number({$has_shop_pay_pwd|htmlspecialchars}) !== 1) {
+                        layer.confirm(
+                            "{:lang('商家支付密码未设置，立刻设置？')}",
+                            {
+                                skin: 'layui-layer-molv',
+                                closeBtn: 0,
+                                shadeClose : true,
+                                btn: ['{:lang("确定")}','{:lang("取消")}'] //按钮
+                            },
+                            function(){
+                                window.location.href = "{:url('/shop/shop_admin/paypwd')}";
+                            }
+                        );
+                        $(this).removeAttr('checked');
+                        return false;
+                    }
+                    pwdDom.find('input:password').attr('placeholder', "{:lang('商家支付密码')}");
+                    pwdDom.show();
+                    break;
+                case 2: // 进货平台余额
+                    if (Number({$has_user_pay_pwd|htmlspecialchars}) !== 1) {
+                        layer.msg("{:lang('未设置支付密码，即将跳转设置')}", {icon: 2, time: 2000});
+                        setTimeout(function () {
+                            location.href = "/shop/purchase/paypwd.html"
+                        }, 2000)
+                        $(this).removeAttr('checked');
+                        return false;
+                    }
+                    pwdDom.find('input:password').attr('placeholder', "{:lang('进货平台支付密码')}");
+                    pwdDom.show();
+                    break;
+                default:
+                    pwdDom.hide();
+            }
+        });
+    })
+
+</script>

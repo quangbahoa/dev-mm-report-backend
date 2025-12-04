@@ -1,0 +1,50 @@
+<script>
+  var pnum = {$pnum|htmlspecialchars};
+  var goUrl = "/{$Request.module}/live_gift/lst?page="+pnum;
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--  translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--  translate.selectLanguageTag.show = false;-->
+<!--  //translate.execute();//进行翻译-->
+<!--</script>-->
+
+  <table class="table table-hover table-bordered">
+    <thead>
+    <tr>
+      <th style="width:5%">礼物ID</th>
+      <th style="width:10%">{:lang('分类名称')}</th>
+      <th style="width:10%">礼物名称</th>
+      <th style="width:10%">消耗金币</th>
+      <th style="width:15%">礼物图片</th>
+      <!--                                    <th style="width:15%">礼物动图</th>-->
+      <!--                                    <th style="width:5%">持续秒数</th>-->
+      <th style="width:15%">{:lang('创建时间')}</th>
+      <th style="width:15%">{:lang('操作')}</th>
+    </tr>
+    </thead>
+    <tbody>
+    {if condition="$list->isEmpty() == false"}
+    {foreach name="list" item="v"}
+    <tr>
+      <td>{$v.id|htmlspecialchars}</td>
+      <td>{$v.cate_name|htmlspecialchars}</td>
+      <td>{$v.name|htmlspecialchars}</td>
+      <td>{$v.gift_coin|htmlspecialchars}</td>
+      <td><img src="{$v.pic|htmlspecialchars}" width="60px"/></td>
+      <!--                                    <td><img src="{$v.picgif|htmlspecialchars}" width="60px"/></td>-->
+      <!--                                    <td>{$v.play|htmlspecialchars}</td>-->
+      <td>{$v.createtime|date="Y-m-d H:i:s",###}</td>
+      <td>
+        <a href="{:url('edit',['id'=>htmlspecialchars($v['id'])])}" class="btn btn-primary btn-xs"><i class="fa fa-pencil"></i>&nbsp;{:lang('编辑')}</a>&nbsp;&nbsp;&nbsp;&nbsp;
+        <button type="button" class="btn btn-danger btn-xs" onclick="delone({$v.id|htmlspecialchars},this);"><i class="fa fa-trash-o"></i>&nbsp;{:lang('删除')}</button>
+      </td>
+    </tr>
+    {/foreach}
+    {else/}
+    <tr><td colspan="9" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+    {/if}
+    </tbody>
+  </table>
+  <div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="__PUBLIC__/admin/Huploadify/Huploadify.css"/>
+</head>
+
+<script>
+var url = "{:url('shops/info')}";
+var infoUrl = "{:url('shops/info')}";
+</script>
+
+<body class="gray-bg">
+<style>
+input.error{
+	border:1px solid red;
+}
+span.error{
+	padding-top:10px;
+	color: #f00;
+	font-size:12px;
+}
+</style>
+    <div class="wrapper wrapper-content">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>{:lang('商家基本信息')}</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <form method="post" enctype="multipart/form-data" class="form-horizontal" id="form">
+                            <div class="form-group">
+                                <label  class="col-sm-2 control-label">{:lang('Logo图')}:</label>
+                                <div class="col-sm-6">
+                                    <div style="margin-bottom:7px; margin-top:5px;">
+                                        <img id="imageinfo" {if condition="$shops['logo']"}src="{$shops.logo|htmlspecialchars}"{else/}src="__PUBLIC__/admin/img/nopic.jpg"{/if} width="100" height="100" border="0" />
+                                        <br/><button type="button" class="btn btn-danger btn-xs del" style="display:none;">{:lang('删除')}</button>
+                                    </div>
+                                    <div id="uploaderInput"></div>
+                                    <input type="hidden" name="pic_id" value="" >
+                                    <div class="repicm" style="display:none;">{$shops.logo|htmlspecialchars}</div>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('店铺名称')}：</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="shop_name" value="{$shops.shop_name|htmlspecialchars}" class="form-control">
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('税号')}：</label>
+                                <div class="col-sm-6">
+                                    <div style="padding: 6px 12px;">{$shops.duty_number|htmlspecialchars}</div>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+<!--                            <div class="form-group">-->
+<!--                                <label class="col-sm-2 control-label">{:lang('邀请码')}：</label>-->
+<!--                                <div class="col-sm-6">-->
+<!--                                    <div style="padding: 6px 12px;">{$shops.recode|htmlspecialchars}</div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                            <div class="hr-line-dashed"></div>-->
+
+                            <div class="form-group">
+                            <label class="col-sm-2 control-label">{:lang('店铺描述')}：</label>
+                                 <div class="col-sm-6">
+                                     <textarea name="shop_desc" class="form-control">{$shops.shop_desc|htmlspecialchars}</textarea>
+                                 </div>
+                                 <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('搜索关键字')}：</label>
+                                <div class="col-sm-6">
+                                    <textarea name="search_keywords" class="form-control">{$shops.search_keywords|htmlspecialchars}</textarea>
+                                </div>
+                                <label class="col-sm-2" style="padding-top:7px; color:#333; font-size:12px;">({:lang('多个以英文,号隔开')})</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('联系人')}：</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="contacts" value="{$shops.contacts|htmlspecialchars}" class="form-control">
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('手机号')}：</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="telephone" value="{$shops.telephone|htmlspecialchars}" class="form-control">
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('zalo账号')}：</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="zalo" value="{$shops.zalo|htmlspecialchars}" class="form-control">
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <div class="col-sm-4 col-sm-offset-2">
+                                    <button class="btn btn-primary" type="submit" id="doSubmit">{:lang('保存内容')}</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <!-- 自定义js -->
+    <script type="text/javascript" src="__PUBLIC__/admin/Huploadify/jquery.Huploadify.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+	<script>
+    	$(function(){
+    		$('#zbxz').click(function(){
+    			var zbUrl = "https://api.map.baidu.com/lbsapi/getpoint/index.html";
+    			layer.open({
+    				type : 2,
+    				title : "{:lang('选择坐标')}",
+    				shadeClose : true,
+    				shade : 0.5,
+    				area : ['1000px','650px'],
+    				content : zbUrl
+    			});
+    		});
+
+    		//上传图片
+	        $('#uploaderInput').Huploadify({
+	            uploader : '{:url("Common/Upload/uploadPic")}',
+                // uploader : "https://yyunion.bbcubest.com/Common/Upload/uploadPic",
+		        method:'post',
+		        formData: {name:'shop_logo'},//发送给服务端的参数，格式：{key1:value1,key2:value2}
+		        buttonText : "{:lang('上传图像')}",
+		        removeTimeout: 2000,
+		        fileTypeDesc:'*.jpg;*.jpeg;*.gif;*.png;*.JPG;*.JPEG;*.GIF;*.PNG;',
+		        fileTypeExts:'*.jpg;*.jpeg;*.gif;*.png;*.JPG;*.JPEG;*.GIF;*.PNG;',
+		        fileObjName: 'file', //上传附件$_FILE标识
+		        fileSizeLimit : 2048,
+		        //showUploadedPercent:false,//是否实时显示上传的百分比，如20%
+		        auto : true, //开启,自动上传
+		        multi : false, //开启,多选文件
+		        //开始上传
+				onUploadStart:function(file){
+					layer.load(2);
+				},
+		        onUploadSuccess : function(file, data, response) {
+		        	//解析成json对象
+		        	eval('var data='+data);
+		        	if(data.status == 200){
+		        		var picpath = data.data.path;
+	    	        	$('#imageinfo').attr('src',picpath);
+	    	        	$('.del').show();
+	    	        	$('input[name=pic_id]').val(picpath);
+		        	}else{
+		        		layer.msg(data.msg, {icon: 2,time: 2000});
+		        	}
+		        },
+		        //上传完成后执行的操作
+		        onUploadComplete:function(file){
+		        	layer.closeAll('loading');
+		        },
+		        //上传错误
+		        onUploadError : function(file, errorCode, errorMsg, errorString) {
+		        	layer.msg("{:lang('文件')}" + file.name + "{:lang('上传失败')}:" + errorString, {icon: 2,time: 2000});
+		        }
+		    });
+
+
+    		$('.del').click(function(){
+                $('input[name=pic_id]').val('');
+                var picval = $('.repicm').text();
+                if(picval != ''){
+                    $('#imageinfo').attr('src', picval);
+                }else{
+                    $('#imageinfo').attr('src','__PUBLIC__/admin/img/nopic.jpg');
+                }
+                $('.del').hide();
+    		});
+
+            $('select[name=pro_id]').change(function(){
+            	var pro_id = $(this).val();
+            	if(pro_id != '' && pro_id != 0){
+            		$.ajax({
+         			   url:"{:url('shops/getcitylist')}",
+         			   type:'POST',
+         			   data:{'pro_id':pro_id},
+         		       dataType:'json',
+         			   success:function(data){
+         				   if(data){
+                         	  var html = '';
+                         	  var html='<option value="">'+"--{:lang('选择市')}--"+'</option>';
+                              $.each(data,function(i,v){
+                             	 html+='<option value="'+v.id+'">'+v.zm+'.'+v.city_name+'</option>';
+                              });
+                          	  $('#cityname').html(html);
+                          	  var html2='<option value="">'+"--{:lang('选择区/县')}--"+'</option>';
+                          	  $('#areaname').html(html2);
+         				   }else{
+         					  var html='<option value="">'+"--{:lang('选择市')}--"+'</option>';
+         					  var html2='<option value="">'+"--{:lang('选择区/县')}--"+'</option>';
+         					  $('#cityname').html(html);
+         					  $('#areaname').html(html2);
+         				   }
+         			   }
+         		    });
+            	}else{
+    				var html='<option value="">'+"--{:lang('选择市')}--"+'</option>';
+    		        var html2='<option value="">'+"--{:lang('选择区/县')}--"+'</option>';
+    			    $('#cityname').html(html);
+    			    $('#areaname').html(html2);
+            	}
+            });
+
+            $('select[name=city_id]').change(function(){
+            	var city_id = $(this).val();
+            	if(city_id != '' && city_id != 0){
+            		$.ajax({
+         			   url:"{:url('shops/getarealist')}",
+         			   type:'POST',
+         			   data:{'city_id':city_id},
+         		       dataType:'json',
+         			   success:function(data){
+         				   if(data){
+                         	    var html = '';
+                         	    var html='<option value="">'+"--{:lang('选择区/县')}--"+'</option>';
+                                $.each(data,function(i,v){
+                             	   html+='<option value="'+v.id+'">'+v.zm+'.'+v.area_name+'</option>';
+                                });
+                          	   $('#areaname').html(html);
+         				   }else{
+         					   var html='<option value="">'+"--{:lang('选择区/县')}--"+'</option>';
+         					   $('#areaname').html(html);
+         				   }
+         			   }
+         		    });
+            	}else{
+            		var html='<option value="">'+"--{:lang('选择区/县')}--"+'</option>';
+    				$('#areaname').html(html);
+            	}
+            });
+
+    		//手机号验证
+        	// jQuery.validator.addMethod("phone", function(value, element){
+        	//     var tel = /^1[3456789]\d{9}$/;
+        	//     return this.optional(element) || (tel.test(value));
+        	// }, "手机格式不正确");
+
+    	    var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+        	$('#form').validate({
+	        	errorElement : 'span',
+	        	debug: true,//只验证不提交表单
+	        	//layer ajax提交表单
+	            submitHandler:function(){
+	               // 序列化 表单数据 后提交 ，太简洁了
+	            	post(infoUrl,'POST',$('#form').serialize(),1);
+	                return false;
+	            },//这是关键的语句，配置这个参数后表单不会自动提交，验证通过之后会去调用的方法
+
+	        	rules:{
+	        		shop_name:{required:true},
+	        		contacts:{required:true},
+	        		telephone:{required:true},
+	        		zalo:{required:true},
+                    duty_number:{required:true},
+                    shop_desc:{required:true},
+		        	freight:{required:true},
+		        	reduce:{required:true},
+		        	address:{required:true}
+	        	},
+
+	        	messages:{
+	        		shop_name:{required:icon+"{:lang('必填')}"},
+	        		contacts:{required:icon+"{:lang('必填')}"},
+	        		telephone:{required:icon+"{:lang('必填')}"},
+	        		zalo:{required:icon+"{:lang('必填')}"},
+                    duty_number:{required:icon+"{:lang('必填')}"},
+                    shop_desc:{required:icon+"{:lang('必填')}"},
+	        		freight:{required:icon+"{:lang('必填')}"},
+	        		reduce:{required:icon+"{:lang('必填')}"},
+	        		address:{required:icon+"{:lang('必填')}"},
+	        	}
+        	});
+      });
+
+	  function cl(){
+	     location.href = url;
+	  }
+    </script>
+
+
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

@@ -1,0 +1,47 @@
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+    <table class="table table-hover table-bordered">
+        <thead>
+            <tr>
+                <th style="width:15%">{:lang('采购订单号')}</th>
+                <th style="width:25%">{:lang('商品名称')}</th>
+                <th style="width:10%">{:lang('商品缩略图')}</th>
+                <th style="width:10%">{:lang('总价')}</th>
+                <th style="width:10%">{:lang('支付时间')}</th>
+                <th style="width:5%">{:lang('状态')}</th>
+                <th style="width:10%">{:lang('下单时间')}</th>
+                <th style="width:5%">{:lang('操作')}</th>
+            </tr>
+        </thead>
+        <tbody>
+        {if condition="$list->isEmpty() == false"}
+        {foreach name="list" item="v"}
+            <tr>
+                <td>{$v.order_number|htmlspecialchars}</td>
+                <td>{$v.goods_name|htmlspecialchars}</td>
+                <td><img src="{$v.thumb_url|htmlspecialchars}" width="80px" height="80px"/></td>
+                <td>{:display_currency_html($v.total_price)}</td>
+                <td>{:date('Y-m-d H:i:s',$v.pay_time)}</td>
+                <td>{if condition="$v['fh_status'] eq 0"}{:lang('待发货')}{elseif condition="$v['fh_status'] eq 1"/}{:lang('已发货')}{/if}</td>
+                <td>{:date('Y-m-d H:i:s',$v.addtime)}</td>
+                <td>
+                <button type="button" class="btn btn-success btn-xs" onclick="getinfo({$v.id|htmlspecialchars});"><i class="fa fa-pencil"></i>{:lang('详情')}</button>
+                </td>
+            </tr>
+        {/foreach}
+        {else/}
+        <tr><td colspan="8" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+        {/if}
+        </tbody>
+    </table>
+    <div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

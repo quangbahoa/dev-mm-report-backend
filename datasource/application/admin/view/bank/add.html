@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+</head>
+
+<script>
+var url = "{:url('bank/lst')}";
+var insertUrl = "{:url('bank/add')}";
+</script>
+
+<body class="gray-bg">
+<style>
+input.error{
+	border:1px solid red;
+}
+span.error{
+	padding-top:10px;
+	color: #f00;
+	font-size:12px;
+}
+</style>
+    <div class="wrapper wrapper-content">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                        <h5>添加银行</h5>
+                    </div>
+                    <div class="ibox-content">
+                        <form method="post" class="form-horizontal" id="form">
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('名称')}:</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="title" class="form-control">
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('位数限制')}:</label>
+                                <div class="col-sm-6">
+                                    <input type="text"  lay-affix="number" name="number_limit" class="form-control">
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('开放端口')}:</label>
+                                <div class="col-sm-6">
+                                    <label><input type="checkbox" name="client[]" value="user"> 用户端</label>
+                                    <label><input type="checkbox" name="client[]" value="seller"> 商家端</label>
+                                    <label><input type="checkbox" name="client[]" value="bbcb"> BBCB端</label>
+                                </div>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{:lang('备注')}:</label>
+                                <div class="col-sm-6">
+                                    <input type="text" name="remark" class="form-control">
+                                </div>
+                                <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                            </div>
+                            <div class="hr-line-dashed"></div>
+
+                            <div class="form-group">
+                                <div class="col-sm-4 col-sm-offset-2">
+                                    <button class="btn btn-primary" type="submit" id="doSubmit" style="margin-right:20px;">{:lang('保存')}</button>
+                                    <button class="btn btn-primary" type="button" onclick="cl();">返回</button>
+                                    <button type="reset" class="btn btn-default">{:lang('重置')}</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <!-- 自定义js -->
+    <script type="text/javascript" src="__PUBLIC__/admin/Huploadify/jquery.Huploadify.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+
+	<script>
+
+    	$(function(){
+    	    var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+            $('#form').validate({
+                errorElement : 'span',
+                debug: true,//只验证不Nộp表单
+                //layer ajaxNộp表单
+                submitHandler:function(){
+
+                    // 手动设置 checkbox 的值为 1 或 0
+                    const checkboxNames = ['user_open', 'seller_open', 'bbcb_open'];
+                    checkboxNames.forEach(function(name) {
+                        const $checkbox = $('input[name="' + name + '"]');
+                        if ($checkbox.length) {
+                            // 如果存在，就先移除旧的隐藏域（避免重复）
+                            $('input[type="hidden"][name="' + name + '"]').remove();
+
+                            // 没选中就补个隐藏字段为 0，选中就让它提交为 1
+                            if (!$checkbox.prop('checked')) {
+                                $('<input>').attr({
+                                    type: 'hidden',
+                                    name: name,
+                                    value: 0
+                                }).appendTo('#form');
+                            } else {
+                                // 确保 checkbox 的 value 是 1
+                                $checkbox.val(1);
+                            }
+                        }
+                    });
+                    // 序列化 表单数据 后Nộp ，太简洁了
+                    post(insertUrl,'POST',$('#form').serialize(),1);
+                    return false;
+                },//这是关键的语句，配置这个参数后表单不会自动Nộp，验证通过之后会去调用的方法
+
+                rules:{
+                    title:{required:true},
+                },
+
+                messages:{
+                    title:{required:icon+'必填'},
+                }
+            });
+        });
+
+        function cl(){
+      	  location.href = url;
+        }
+
+    </script>
+</body></html>

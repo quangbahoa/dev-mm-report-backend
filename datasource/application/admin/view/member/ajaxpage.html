@@ -1,0 +1,89 @@
+<!--
+ * @Descripttion:
+ * @Author: cbing
+ * @Date: 2019-06-10 14:42:00
+ * @LastEditors: cbing
+ * @LastEditTime: 2019-08-24 18:15:04
+ -->
+<script>
+    var pnum = {$pnum|htmlspecialchars};
+    {if condition="(!isset($search)) OR (!$search)"}
+    var search = 0;
+    var goUrl = "/{$Request.module}/member/lst.html?page="+pnum;
+    {else/}
+        var search = {$search|htmlspecialchars};
+        var goUrl = "/{$Request.module}/member/search.html?page="+pnum;
+        {/if}
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+<table class="table table-hover table-bordered">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>{:lang('头像')}</th>
+        <th>{:lang('用户名')}:</th>
+        <th>{:lang('认证手机号')}</th>
+        <th>Email</th>
+         <th>钱包金额</th>
+        <th>{:lang('注册时间')}</th>
+        <th>{:lang('登录IP')}</th>
+         <th>直播权限</th>
+        <th>{:lang('正常/冻结')}</th>
+        <th>{:lang('操作')}</th>
+    </tr>
+    </thead>
+    <tbody>
+    {if condition="$list->isEmpty() == false"}
+    {foreach name="list" item="v"}
+    <tr>
+        <td>{$v.id|htmlspecialchars}</td>
+        <td><img src="{$v['headimgurl']|htmlspecialchars}" class="well no-padding no-margins" style="width: 50px; height: 50px;"/></td>
+        <td>{if condition="$v['user_name']"}{$v['user_name']|htmlspecialchars}{else/}/{/if}</td>
+        <td>{$v['auth_phone']|htmlspecialchars}</td>
+        <td>{$v['email']|htmlspecialchars}</td>
+        <td>{:display_currency_html($v.balance)}</td>
+        <td>{:date('Y-m-d H:i:s',$v['regtime'])}</td>
+        <td>{$v.last_login_ip ? htmlspecialchars($v.last_login_ip) : "Unknown"}</td>
+        <td>
+            {switch name="v.live"}
+            {case value="1"}
+            <button class="btn btn-danger btn-xs" type="button" onclick="changeTableVal({$v.id|htmlspecialchars},'live',this);"><i class="fa fa-times"></i></button>
+            {/case}
+            {case value="2"}
+            <button class="btn btn-primary btn-xs" type="button" onclick="changeTableVal({$v.id|htmlspecialchars},'live',this);"><i class="fa fa-check"></i></button>
+            {/case}
+            {/switch}
+        </td>
+        <td>
+            {switch name="v.checked"}
+            {case value="0"}
+            <button class="btn btn-danger btn-xs" type="button" onclick="changeTableVal({$v.id|htmlspecialchars},'checked',this);"><i class="fa fa-times"></i></button>
+            {/case}
+            {case value="1"}
+            <button class="btn btn-primary btn-xs" type="button" onclick="changeTableVal({$v.id|htmlspecialchars},'checked',this);"><i class="fa fa-check"></i></button>
+            {/case}
+            {/switch}
+        </td>
+        <td>
+            <button type="button" class="btn btn-primary btn-xs" onclick="edit({$v.id|htmlspecialchars},this);"><i class="fa fa-pencil"></i>&nbsp;{:lang('查看')}</button>
+             <button type="button" class="btn btn-primary btn-xs" onclick="edit({$v.id|htmlspecialchars},this);"><i class="fa fa-pencil"></i>&nbsp;{:lang('编辑')}</button>
+             <button type="button" class="btn btn-primary btn-xs" onclick="qianbaomx({$v.id|htmlspecialchars},this);"><i class="fa fa-paste"></i>&nbsp;钱包明细</button>
+             <button type="button" class="btn btn-primary btn-xs" onclick="addbalance({$v.id|htmlspecialchars},this);"><i class="fa fa-paste"></i>&nbsp;余额充值</button>
+            <button type="button" class="btn btn-primary btn-xs" onclick="addintegral({$v.id|htmlspecialchars},this);"><i class="fa fa-paste"></i>&nbsp;积分充值</button>
+            <button type="button" class="btn btn-primary btn-xs" onclick="address_lst({$v.id|htmlspecialchars},this);"><i class="fa fa-paste"></i>&nbsp;{:lang('收货地址')}</button>
+             <button type="button" class="btn btn-success btn-xs" onclick="getyhorder({$v.id|htmlspecialchars},this);"><i class="fa fa-paste"></i>&nbsp;Xem订单</button>
+        </td>
+    </tr>
+    {/foreach}
+    {else/}
+    <tr><td colspan="8" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+    {/if}
+    </tbody>
+</table>
+<div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

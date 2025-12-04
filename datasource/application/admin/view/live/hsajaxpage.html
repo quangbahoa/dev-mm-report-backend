@@ -1,0 +1,73 @@
+
+<script>
+	var pnum = {$pnum|htmlspecialchars};
+	{if condition="(!isset($search)) OR (!$search)"}
+	var search = 0;
+	var goUrl = "/{$Request.module}/goods/hslst.html?page="+pnum;
+	{else/}
+	var search = {$search|htmlspecialchars};
+	var goUrl = "/{$Request.module}/goods/search.html?page="+pnum;
+	{/if}
+	
+	$(function(){
+		$("#checkAll").click(function () {
+		    $("input[class='text_id']:checkbox").prop("checked", this.checked);
+		}); 
+	});
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+                        <table class="table table-hover table-bordered">
+                            <thead>
+                                <tr>
+                                    <th style="width:5%"><input type="checkbox" id="checkAll"/></th>
+                                    <th style="width:5%">房间ID</th>
+                                    <th style="width:10%">直播封面</th>
+                                    <th style="width:10%">直播间名称</th>
+                                    <th style="width:10%">直播房间号</th>
+                                    <th style="width:20%">主播信息</th>
+                                    <th style="width:10%">所属店铺</th>
+                                    <th style="width:10%">直播状态</th>
+                                    <th style="width:10%">{:lang('操作')}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {if condition="$list->isEmpty() == false"}
+							{foreach name="list" item="v"} 
+                                <tr>
+                                    <td><input type="checkbox" class="text_id" name="id" value="{$v.id|htmlspecialchars}" /></td>
+                                    <td>{$v.id|htmlspecialchars}</td>
+                                    <td><img src="{$v.cover|url_format|htmlspecialchars}" width="80px;"/></td>
+                                    <td>{$v.title|htmlspecialchars}</td>
+                                    <!--<td>{$v.type_name|htmlspecialchars}</td>-->
+                                    <td>{$v.room|htmlspecialchars}</td>
+                                    <td>{:lang('用户名')}: {$v.user_name|htmlspecialchars}<br>{:lang('手机号')}: {$v.phone|htmlspecialchars}</td>
+                                    <td>{$v.shop_name|htmlspecialchars}</td>
+                                    <td>
+                                        {switch name="v.status"}{case value="-1"}
+                                        <span>等待直播</span>
+                                        {/case}
+                                        {case value="1"}
+                                        <span style="color:#008000">直播中</span>
+                                        {/case}
+                                        {case value="2"}
+                                        <span style="color:#f53c02">禁播中</span>
+                                        {/case}
+                                        {/switch}
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn btn-success btn-xs" onclick="recovery({$v.id|htmlspecialchars},this);"><i class="fa fa-paste"></i>&nbsp;恢复</button>&nbsp;&nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-danger btn-xs" onclick="delone({$v.id|htmlspecialchars},this);"><i class="fa fa-close"></i>&nbsp;彻底删除</button>
+                                    </td>
+                                </tr>
+							{/foreach}
+							{else/}
+							<tr><td colspan="8" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+							{/if}								
+                            </tbody>
+                        </table>
+                        <div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

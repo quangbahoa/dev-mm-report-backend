@@ -1,0 +1,304 @@
+<style>
+  .question-icon {
+    font-size: 16px;
+    color: blue;
+    margin-left: 5px;
+    cursor: pointer; /* 可选：鼠标悬停时显示为手型 */
+  }
+</style>
+<div class="panel-body">
+  <div class="form-group">
+    <label class="col-sm-2 control-label"></label>
+    <div class="col-sm-6">
+      <div class="tabs-container">
+        <ul class="nav nav-tabs">
+          {foreach name="langs" item="v"}
+          <li {if condition="$key eq 0"}class="active" {else} class="" {/if}><a data-toggle="tab" onclick="set_lang({$v.id|htmlspecialchars});" aria-expanded="true">{$v.lang_name|htmlspecialchars}</a></li>
+          {/foreach}
+        </ul>
+
+      </div>
+    </div>
+    <label class="col-sm-1 tip-label">*</label>
+  </div>
+
+  {foreach name="langs" item="v"}
+  <div class="form-group" id="goods_name_{$v.id|htmlspecialchars}">
+    <label class="col-sm-2 control-label">{:lang('商品名称')}({$v.lang_name|htmlspecialchars}):</label>
+    <div class="col-sm-6">
+      {if condition="!empty($goodsLangs)"}
+      <input type="text" name="goods_name_{$v.lang_code|htmlspecialchars}" class="form-control" value="{$goodsLangs[$key][goods_name]|htmlspecialchars}">
+      {else}
+      <input type="text" name="goods_name_{$v.lang_code|htmlspecialchars}" class="form-control" value="{$goodss.goods_name|htmlspecialchars}">
+      {/if}
+    </div>
+    <label class="col-sm-1 tip-label">*</label>
+  </div>
+  {/foreach}
+  <div class="hr-line-dashed"></div>
+
+  <div class="form-group">
+    <label class="col-sm-2 control-label">{:lang('所属平台分类')}:</label>
+
+    <div class="col-sm-6">
+      <select class="form-control m-b" name="cate_id" id="cate_id">
+        <option value="">{:lang('请选择')}</option>
+        {foreach name="cateres" item="v"}
+        <option value="{$v.id|htmlspecialchars}" {if condition="($v['tjgd'] eq 0 ||   $v['level'] lt  2)"}disabled="" style="color:#a5a3a3;"{/if} {if condition="$goodss['cate_id'] eq $v['id']"}selected="selected"{/if}>{:str_repeat('&nbsp;&nbsp;&nbsp;&nbsp;', $v['level'])}{if condition='$v["level"] gt 0'}|{/if}{$v.html|htmlspecialchars}{:htmlspecialchars(lang($v.cate_name))}</option>
+        {/foreach}
+      </select>
+    </div>
+    <label class="col-sm-1 tip-label">*</label>
+  </div>
+  <div class="hr-line-dashed"></div>
+
+  <!--<div class="form-group">
+    <label class="col-sm-2 control-label">{:lang('所属品牌')}:</label>
+    <div class="col-sm-6">
+      <select class="form-control m-b" name="brand_id" id="brand_id">
+        <option value="">{:lang('请选择')}</option>
+        {foreach name="brandres" item="v"}
+        <option value="{$v.id|htmlspecialchars}" {if condition="$goodss['brand_id'] eq $v['id']"}selected="selected"{/if}>{:htmlspecialchars(lang($v.brand_name))}</option>
+        {/foreach}
+      </select>
+    </div>
+  </div>
+  <div class="hr-line-dashed"></div>-->
+
+  <div class="form-group">
+    <label class="col-sm-2 control-label">{:lang('所属店铺分类')}:</label>
+
+    <div class="col-sm-6">
+      <select class="form-control m-b" name="shcate_id">
+        <option value="">{:lang('请选择')}</option>
+        {foreach name="shcateres" item="v"}
+        <option value="{$v.id|htmlspecialchars}" {if condition="$goodss['shcate_id'] eq $v['id']"}selected="selected"{/if}>{:str_repeat('&nbsp;&nbsp;&nbsp;&nbsp;', $v['level'])}{if condition='$v["level"] gt 0'}|{/if}{$v.html|htmlspecialchars}{:htmlspecialchars(lang($v.cate_name))}</option>
+        {/foreach}
+      </select>
+    </div>
+<!--    <label class="col-sm-1 tip-label">*</label>-->
+  </div>
+  <div class="hr-line-dashed"></div>
+
+  <div class="form-group">
+    <label  class="col-sm-2 control-label">{:lang('缩略图')}:</label>
+    <div class="col-sm-6">
+      <div style="margin-bottom:7px; margin-top:5px;">
+        <img id="imageinfo" {if condition="$goodss['thumb_url']"}src="{$goodss.thumb_url|htmlspecialchars}"{else/}src="__PUBLIC__/admin/img/nopic.jpg"{/if} width="180" height="180" border="0" />
+        <br/><button type="button" class="btn btn-danger btn-xs del" style="display:none;">{:lang('删除')}</button>
+      </div>
+      <div id="uploaderInput"></div>
+      <input type="hidden" name="goods_thumb" value="" >
+      <div class="goods_thumb" style="display:none;">{$goodss.thumb_url|htmlspecialchars}</div>
+    </div>
+  </div>
+  <div class="hr-line-dashed"></div>
+
+  <div class="form-group">
+    <label class="col-sm-2 control-label">{:lang('是否开启COD')}:</label>
+    <div class="col-sm-6">
+      <label class="radio-inline">
+        <input type="radio" name="can_cod" value="1" {if isset($goodss.can_cod) && $goodss.can_cod == 1}checked{/if}>{:lang('是')}
+      </label>
+      <label class="radio-inline">
+        <input type="radio" name="can_cod" value="2" {if !isset($goodss.can_cod) || $goodss.can_cod == 2}checked{/if}>{:lang('否')}
+      </label>
+    </div>
+    <label class="col-sm-1 tip-label">*</label>
+  </div>
+  <div class="hr-line-dashed"></div>
+
+  <div class="form-group">
+    <label class="col-sm-2 control-label">{:lang('市场价格')}:</label>
+    <div class="col-sm-6">
+      <div class='input-group'>
+        <div class="input-group-addon">₫</div>  <input type="text" name="market_price" class="form-control" value="{$goodss.market_price|htmlspecialchars}"  format="currency">
+      </div>
+    </div>
+    <label class="col-sm-1 tip-label" style="color:red;">*</label>
+  </div>
+  <div class="hr-line-dashed"></div>
+
+  <div class="form-group">
+    <label class="col-sm-2 control-label">{:lang('销售价格')}:</label>
+    <div class="col-sm-6">
+      <div class='input-group'>
+        <div class="input-group-addon">₫</div> <input type="text" name="shop_price" class="form-control" value="{$goodss.shop_price|htmlspecialchars}"   format="currency">
+      </div>
+    </div>
+    <label class="col-sm-1 tip-label" style="color:red;">*</label>
+  </div>
+  <div class="hr-line-dashed"></div>
+
+  <div class="form-group">
+    <label class="col-sm-2 control-label">{:lang('成本价格')}:</label>
+    <div class="col-sm-6">
+      <div class='input-group'>
+        <div class="input-group-addon">₫</div> <input type="text" name="cost_price" class="form-control" value="{$goodss.cost_price|htmlspecialchars}"   format="currency">
+      </div>
+    </div>
+    <label class="col-sm-1 tip-label" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+  </div>
+  <div class="hr-line-dashed"></div>
+
+  <div class="form-group">
+    <label class="col-sm-2 control-label">{:lang('SKU')}:</label>
+    <div class="col-sm-6">
+      <input type="text" name="sku" class="form-control" value="{$goodss.sku|htmlspecialchars}">
+    </div>
+    <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+  </div>
+  <div class="hr-line-dashed"></div>
+
+
+  <div class="form-group">
+    <label class="col-sm-2 control-label">{:lang('重量')}:</label>
+    <div class="col-sm-6">
+      <div class='input-group'>
+      <input type="text" name="weight" class="form-control" value="{$goodss.weight|htmlspecialchars}"><div class="input-group-addon">kg</div>
+      </div>
+    </div>
+    <label class="col-sm-1 tip-label" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+  </div>
+  <div class="hr-line-dashed"></div>
+
+  <div class="form-group">
+    <label class="col-sm-2 control-label">{:lang('税率')}:</label>
+    <div class="col-sm-6 inline">
+      <input type="text" name="tax_rate" class="form-control inline" style="width: 120px" value="{$goodss.tax_rate|htmlspecialchars}" placeholder="e.g. 0.00">
+      <small class="text-muted">%</small>
+    </div>
+    <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+  </div>
+  <div class="hr-line-dashed"></div>
+
+  <div class="form-group">
+    <label class="col-sm-2 control-label">{:lang('免费配送')}:</label>
+    <div class="col-sm-6 inline">
+      <div>
+        <input id="free-delivery-open-false" type="radio" name="free_delivery_opened" value="0" {$goodss.free_delivery_opened == 0 ? 'checked' : '' }>
+        <label for="free-delivery-open-false">{:lang('不开启')}</label>
+      </div>
+      <div>
+        <input id="free-delivery-open-true" type="radio" name="free_delivery_opened" value="1" {$goodss.free_delivery_opened == 1 ? 'checked' : '' }>
+        <label for="free-delivery-open-true">
+          {:lang('金额满')}
+          <div class="inline">
+            <span style="float:left;line-height: 30px;margin-right:5px;">₫ </span>
+            <input type="text" name="free_delivery_threshold_price" class="form-control font-noraml" style="width: 120px" value="{$goodss.free_delivery_threshold_price?htmlspecialchars($goodss.free_delivery_threshold_price):0.00}">
+          </div>
+          {:lang('免费配送')}
+        </label>
+        <i class="question-icon" id="free-delivery-rule">?</i>
+      </div>
+    </div>
+
+  </div>
+  <div class="hr-line-dashed"></div>
+
+  {if(!empty($goodss.related_goods_id))}
+<!--  <div class="form-group">-->
+<!--    <label class="col-sm-2 control-label">{:lang('进货价格')}:</label>-->
+<!--    <div class="col-sm-6">-->
+<!--      <input type="text" disabled="disabled" name="purchase_price" class="form-control" value="{$goodss.purchase_price}">-->
+<!--    </div>-->
+<!--    <label class="col-sm-1 tip-label">*</label>-->
+<!--  </div>-->
+<!--  <div class="hr-line-dashed"></div>-->
+  {/if}
+  {if($goodss.taobao_url)}
+  <div class="form-group">
+    <label class="col-sm-2 control-label">{:lang('商品详情')}url:</label>
+    <div class="col-sm-6">
+      <a href="{$goodss.taobao_url|htmlspecialchars}" target="_blank">{$goodss.taobao_url|htmlspecialchars}</a>
+    </div>
+    <label class="col-sm-1 tip-label">*</label>
+  </div>
+  <div class="hr-line-dashed"></div>
+  {/if}
+
+  <div class="form-group">
+    <label class="col-sm-2 control-label">{:lang('搜索关键字')}:</label>
+    <div class="col-sm-6">
+      <textarea name="search_keywords" class="form-control">{$goodss.search_keywords|htmlspecialchars}</textarea>
+    </div>
+    <label class="col-sm-2" style="padding-top:7px; color:#333; font-size:12px;">({:lang('多个以英文,号隔开')})</label>
+  </div>
+  <div class="hr-line-dashed"></div>
+
+  <div class="form-group">
+    <label class="col-sm-2 control-label">{:lang('关键字')}:</label>
+    <div class="col-sm-6">
+      <input type="text" name="keywords" class="form-control" value="{$goodss.keywords|htmlspecialchars}">
+    </div>
+  </div>
+  <div class="hr-line-dashed"></div>
+
+  <div class="form-group">
+    <label class="col-sm-2 control-label">{:lang('简单描述')}:</label>
+    <div class="col-sm-6">
+      <textarea name="goods_brief" class="form-control">{$goodss.goods_brief|htmlspecialchars}</textarea>
+    </div>
+  </div>
+  <div class="hr-line-dashed"></div>
+
+  <!--<div class="form-group">
+      <label class="col-sm-2 control-label">{:lang('商品')}icon:</label>
+      <div class="col-sm-6">
+          <ul style="list-style-type:none; padding-left:0px; margin-top:5px;">
+              {foreach name="icon" item="v"}
+                  <li style="margin-bottom:10px; margin-right:15px; float:left;">
+                      <input type="checkbox" name="icon[]" {if condition="strpos(','.$goods_icon['icon_id'].',',','.$v['id'].',') !== false" } checked="checked" {/if} value="{$v.id}">
+                      {switch name="v.type"}
+                          {case value="1"}<b>左上</b>{/case}
+                          {case value="2"}<b>左下</b>{/case}
+                          {case value="3"}<b>右上</b>{/case}
+                          {case value="4"}<b>右下</b>{/case}
+                          {case value="5"}<b>标题前</b>{/case}
+                          {case value="6"}<b>价格前</b>{/case}
+                          {case value="7"}<b>价格后</b>{/case}
+                      {/switch}
+                  </li>
+              {/foreach}
+          </ul>
+      </div>
+  </div>
+  <div class="hr-line-dashed"></div>-->
+</div>
+
+<script>
+  $(function() {
+    $("#free-delivery-rule").click(function () {
+      layer.open({
+        type: 1,
+        title: '{:lang("配送规则")}',
+        area: ['300px', '300px'],
+        content: '<div style="padding:20px;">Nếu bạn áp dụng chính sách miễn phí vận chuyển theo từng sản phẩm, khách hàng sẽ được miễn phí vận chuyển cho tất cả SKU của sản phẩm đó khi tổng giá trị các SKU này trong đơn hàng đạt mức tối thiểu quy định. Trong trường hợp này, phí vận chuyển cũng sẽ do bạn chịu trách nhiệm thanh toán.</div>'
+      })
+    });
+  });
+</script>
+
+
+
+<script>
+  $(function () {
+    {foreach name="langs" item="v"}
+    if({$key|htmlspecialchars} == 0){
+      $('#goods_name_'+{$v.id|htmlspecialchars}).show();
+    }else{
+      $('#goods_name_'+{$v.id|htmlspecialchars}).hide();
+    }
+    {/foreach}
+    });
+
+    function set_lang(langId){
+      $('#goods_name_'+langId).show();
+      {foreach name="langs" item="v"}
+      if(langId != {$v.id|htmlspecialchars}){
+        $('#goods_name_'+{$v.id|htmlspecialchars}).hide();
+      }
+      {/foreach}
+      }
+</script>
+

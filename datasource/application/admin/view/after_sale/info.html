@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/double-date.css" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/double-date.js"></script>
+</head>
+
+<style>
+    .table1 .xinxiinfo1 {
+        width: 20%;
+        height: 50px;
+        text-align: right;
+        background-color: #F5F5F6;
+    }
+
+    .table1 .xinxiinfo2 {
+        width: 80%;
+        height: 50px;
+        text-align: left;
+    }
+</style>
+
+<body class="gray-bg">
+
+<div class="wrapper wrapper-content" style="padding-bottom:0px;">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{:lang('售后商品信息')}</h5>
+                </div>
+                <div class="ibox-content">
+                    <table class="table table-hover table-bordered">
+                        <thead>
+                        <tr>
+                            <th style="width:15%">{:lang('缩略图')}</th>
+                            <th style="width:20%">{:lang('商品名称')}</th>
+                            <th style="width:15%">{:lang('商品属性')}</th>
+                            <th style="width:10%">{:lang('商品单价')}</th>
+                            <th style="width:10%">{:lang('退换数量')}</th>
+                            <th style="width:10%">{:lang('状态')}</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        <tr>
+                            <td><img src="{$order_goods.thumb_url|htmlspecialchars}" width="125px" /></td>
+                            <td>{$order_goods.goods_name|htmlspecialchars}</td>
+                            <td>{$order_goods.goods_attr_str|htmlspecialchars}</td>
+                            <td>{:display_currency_html($order_goods.price)}</td>
+                            <td>{$afterSale.goods_quantity|htmlspecialchars}</td>
+                            <td><font style="color:#0e42c4;">{$afterSale['status_name']|lang|htmlspecialchars}</font></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="wrapper wrapper-content" style="padding-bottom:0px;">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{:lang('售后信息')}</h5>
+                </div>
+                <div class="ibox-content">
+                    <table class="table table-bordered table1">
+                        <tbody>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('售后流水号')}：</td>
+                            <td class="xinxiinfo2">{$afterSale.as_order_no|htmlspecialchars}</td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('退换种类')}：</td>
+                            <td class="xinxiinfo2">
+                                {switch name="afterSale.type"}
+                                {case value="1"}{:lang('仅退款')}{/case}
+                                {case value="2"}{:lang('退货退款')}{/case}
+                                {/switch}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('状态')}：</td>
+                            <td class="xinxiinfo2">{$afterSale['status_name']|lang|htmlspecialchars}</td>
+                        </tr>
+                        {switch name="afterSale.status"}
+                        {case value="0"}
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('申请时间')}：</td>
+                            <td class="xinxiinfo2">{$afterSale['created_at']|htmlspecialchars}</td>
+                        </tr>
+                        {/case}
+                        {case value="1"}
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('申请时间')}：</td>
+                            <td class="xinxiinfo2">{$afterSale['created_at']|htmlspecialchars}</td>
+                        </tr>
+                        {/case}
+                        {case value="2"}
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('同意时间')}：</td>
+                            <td class="xinxiinfo2">{$afterSale['updated_at']|htmlspecialchars}</td>
+                        </tr>
+                        {/case}
+                        {case value="3"}
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('拒绝时间')}：</td>
+                            <td class="xinxiinfo2">{$afterSale['updated_at']|htmlspecialchars}</td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('拒绝原因')}：</td>
+                            <td class="xinxiinfo2">{$afterSale['reason']|htmlspecialchars}</td>
+                        </tr>
+                        {/case}
+                        {case value="6"}
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('完成时间')}：</td>
+                            <td class="xinxiinfo2">{$afterSale['completed_at']|htmlspecialchars}</td>
+                        </tr>
+                        {/case}
+                        {case value="7"}
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('撤销时间')}：</td>
+                            <td class="xinxiinfo2">{$afterSale['updated_at']|htmlspecialchars}</td>
+                        </tr>
+                        {/case}
+                        {/switch}
+
+                        {if condition="$tuiwulius != null"}
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('寄回时间')}：</td>
+                            <td class="xinxiinfo2">{$tuiwulius['created_at']|htmlspecialchars}</td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('寄回物流')}：</td>
+                            <td class="xinxiinfo2">{$tuiwulius['ps_name']|htmlspecialchars}</td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('寄回单号')}：</td>
+                            <td class="xinxiinfo2">{$tuiwulius['ps_num']|htmlspecialchars}</td>
+                        </tr>
+                        {/if}
+
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('会员昵称')}：</td>
+                            <td class="xinxiinfo2">{if
+                                condition="$afterSale['user_name']"}{$afterSale.user_name|htmlspecialchars}{else/}/{/if}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('手机号')}：</td>
+                            <td class="xinxiinfo2">{$afterSale.phone|htmlspecialchars}</td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('退款金额')}：</td>
+                            <td class="xinxiinfo2">{:display_currency_html($afterSale.refund_amount)}</td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('退款原因')}：</td>
+                            <td class="xinxiinfo2">{$afterSale.reason|htmlspecialchars}</td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('退款说明')}：</td>
+                            <td class="xinxiinfo2">{$afterSale.desc|htmlspecialchars}</td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('凭证图片')}：</td>
+                            <td class="xinxiinfo2">
+                                {foreach name="afterSale.images" item="v"}
+                                <div style="float:left; margin-right:10px; margin-bottom:10px;">
+                                    <img src="{$v|htmlspecialchars}" width="180px"/>
+                                </div>
+                                {/foreach}
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="wrapper wrapper-content" style="padding-bottom:0px;">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{:lang('囤货库存退回明细')}</h5>
+                </div>
+                <div class="ibox-content">
+                    {if condition="count($stock_log) == 0"}
+                    <table class="table table-hover table-bordered" >
+                        <thead>
+                        <tr><th style="text-align: center;">{:lang('无库存抵扣信息')}</th></tr>
+                        </thead>
+                    </table>
+                    {else}
+                    <div id="stockTable">
+                        <table class="table table-hover table-bordered">
+                            <tr>
+                                <th>{:lang('商品名称')}</th>
+                                <th>SKU</th>
+                                <th>{:lang('抵扣数量')}</th>
+                                <th>{:lang('抵扣金额')}</th>
+                            </tr>
+                            {php}
+                                $total = 0;
+                            {/php}
+                            {foreach name="stock_log" item="item"}
+                            <tr>
+                                <td>{$item.goods_name|htmlspecialchars}</td>
+                                <td>{$item.sku|htmlspecialchars}</td>
+                                <td>{$item.num|htmlspecialchars}</td>
+                            </tr>
+                            {php}
+                                $total += $item['num'];
+                            {/php}
+                            {/foreach}
+                            <tr>
+                                <td colspan="2" align="center" style="background:#f5f5f6;">{:lang('合计数量')}</td>
+                                <td>{$total|htmlspecialchars}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    {/if}
+                </div>
+
+                <div class="ibox-title">
+                    <h5>{:lang('货款退回明细')}</h5>
+                </div>
+                <div  class="ibox-content">
+                    <table class="layui-table" style="text-align: center;">
+                        <tr class="total-row">
+                            <td  style="background-color: lightgray;">{:lang('商品采购退回')}</td>
+                            <td>{:display_currency_html($afterSale.total_price)}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="wrapper wrapper-content" style="padding-bottom:0px;">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{:lang('订单基本信息')}</h5>
+                </div>
+                <div class="ibox-content">
+                    <table class="table table-bordered table1">
+                        <tbody>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('订单号')}：</td>
+                            <td class="xinxiinfo2">{$orders.ordernumber|htmlspecialchars}</td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('总价')}：</td>
+                            <td class="xinxiinfo2">{:display_currency_html($orders.total_price)}</td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('订单提交时间')}：</td>
+                            <td class="xinxiinfo2">{:date('Y-m-d H:i:s',$orders['addtime'])}</td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('会员昵称')}：</td>
+                            <td class="xinxiinfo2">{if
+                                condition="$orders['user_name']"}{$orders.user_name|htmlspecialchars}{else/}/{/if}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('会员手机')}：</td>
+                            <td class="xinxiinfo2">{$orders.phone|htmlspecialchars}</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<input type="hidden" name="order_id" value="{$orders.id|htmlspecialchars}">
+<input type="hidden" name="id" value="{$afterSale.id|htmlspecialchars}">
+
+
+<div id="logs-container" style="margin-left: 25px;"></div>
+
+
+{if condition="$afterSale.is_admin_operable == true"}
+<div class="wrapper wrapper-content" style="padding-bottom:0px;">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{:lang('操作')}</h5>
+                </div>
+                <div class="ibox-content">
+                    <table class="table table-bordered table1">
+                        <tbody>
+
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('是否同意申请')}：</td>
+                            <td class="xinxiinfo2">
+                                <div id="atype">
+                                    <label class="radio-inline"><input checked type="radio" name="apply_status" value="1">{:lang('同意')}</label>
+                                </div>
+                            </td>
+                        </tr>
+
+
+                        <tr class="agree">
+                            <td class="layui-form-label xinxiinfo1">{:lang('数量')}：</td>
+                            <td class="xinxiinfo2 layui-input-inline" style="width: 100px;">
+                                <input value="{$afterSale.goods_quantity|htmlspecialchars}" type="number" name="goods_quantity" placeholder="" autocomplete="off" class="layui-input" max="{$order_goods.goods_num|htmlspecialchars}" min="1" step="1" lay-affix="number">
+                            </td>
+                        </tr>
+                        <tr class="agree">
+                            <td class="layui-form-label xinxiinfo1">{:lang('是否退运费')}：</td>
+                            <td class="xinxiinfo2">
+                                <div id="isBackFreight">
+                                    <label class="radio-inline"><input type="radio" name="is_refund_fee" {if condition="$afterSale['is_refund_fee'] eq 1"} checked {/if} value="1">{:lang('是')}</label>
+                                    <label class="radio-inline"><input type="radio" name="is_refund_fee" {if condition="$afterSale['is_refund_fee'] eq 2"} checked {/if} value="2">{:lang('否')}</label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="agree">
+                            <td class="layui-form-label xinxiinfo1">{:lang('退款金额')}：</td>
+                            <td class="xinxiinfo2 layui-input-inline" style="width: 100px;">
+                                <div class="layui-form" id="refundAmount">{:display_currency_html($afterSale.refund_amount)}</div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <input type="hidden" name="id" value="{$afterSale.id|htmlspecialchars}">
+                            <td colspan="2" style="text-align:center; font-size:14px;">
+                                <button class="btn btn-primary" type="button" id="doSubmit" style="margin-right:50px;">{:lang('保存信息')}</button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{/if}
+{if condition="in_array($afterSale.status, [1,5]) && $afterSale.is_admin_operable == false"}
+<div class="wrapper wrapper-content" style="padding-bottom:0px;">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{:lang('操作')}</h5>
+                </div>
+                <div class="ibox-content">
+                    <table class="table table-bordered table1">
+                        <tbody>
+                        {if condition="$afterSale['filter'] eq 0"}
+                        <tr>
+                            <td class="xinxiinfo1">{:lang('是否同意申请')}：</td>
+                            <td class="xinxiinfo2">
+                                <div id="atype">
+                                    <label class="radio-inline"><input type="radio" name="apply_status" value="1">{:lang('同意')}</label>
+                                    <label class="radio-inline"><input type="radio" name="apply_status" value="2">{:lang('拒绝')}</label>
+                                </div>
+                            </td>
+                        </tr>
+
+
+                        <tr class="agree" style="display:none;">
+                            <td class="layui-form-label xinxiinfo1">{:lang('数量')}：</td>
+                            <td class="xinxiinfo2 layui-input-inline" style="width: 100px;">
+                                <input value="{$afterSale.goods_quantity|htmlspecialchars}" type="number" name="goods_quantity" placeholder="" autocomplete="off" class="layui-input" max="{$order_goods.goods_num|htmlspecialchars}" min="1" step="1" lay-affix="number">
+                            </td>
+                        </tr>
+                        <tr class="agree" style="display:none;">
+                            <td class="layui-form-label xinxiinfo1">{:lang('是否退运费')}：</td>
+                            <td class="xinxiinfo2">
+                                <div id="isBackFreight">
+                                    <label class="radio-inline"><input type="radio" name="is_refund_fee" {if condition="$afterSale['is_refund_fee'] eq 1"} checked {/if} value="1">{:lang('是')}</label>
+                                    <label class="radio-inline"><input type="radio" name="is_refund_fee" {if condition="$afterSale['is_refund_fee'] eq 2"} checked {/if} value="2">{:lang('否')}</label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="agree" style="display:none;">
+                            <td class="layui-form-label xinxiinfo1">{:lang('退款金额')}：</td>
+                            <td class="xinxiinfo2 layui-input-inline" style="width: 100px;">
+                                <div class="layui-form" id="refundAmount">
+                                    {:display_currency_html($afterSale.refund_amount)}
+                                </div>
+                            </td>
+                        </tr>
+                        {if condition="$afterSale.status == 1"}
+                        <tr class="agree" style="display:none;">
+                            <td class="layui-form-label xinxiinfo1">{:lang('退款类型')}：</td>
+                            <td class="xinxiinfo2">
+                                <div id="refundType">
+                                    <label class="radio-inline"><input type="radio" name="refund_type" {if condition="$afterSale['type'] eq 1"} checked {/if} value="1">{:lang('仅退款')}</label>
+                                    <label class="radio-inline"><input type="radio" name="refund_type" {if condition="$afterSale['type'] eq 2"} checked {/if} value="2">{:lang('退货退款')}</label>
+                                </div>
+                            </td>
+                        </tr>
+                        {/if}
+
+
+                        <tr class="adurl" style="display:none;">
+                            <td class="xinxiinfo1">{:lang('拒绝原因')}：</td>
+                            <td class="xinxiinfo2">
+                                <textarea name="refuse_reason" id="refuse_reason" class="form-control"></textarea>
+                            </td>
+                        </tr>
+                        <tr class="adurl" style="display:none;">
+                            <td class="xinxiinfo1">{:lang('拒绝凭证')}：</td>
+                            <td class="xinxiinfo2">
+                                <div class="form-group">
+                                    <div class="col-sm-6">
+                                        <div style="margin-bottom:7px; margin-top:5px;">
+                                            <img id="imageinfo" src="__PUBLIC__/admin/img/nopic.jpg" width="180" border="0" />
+                                            <br/><button type="button" class="btn btn-danger btn-xs del" style="display:none;">{:lang('删除')}</button>
+                                        </div>
+                                        <div id="uploaderInput"></div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <input type="hidden" name="id" value="{$afterSale.id|htmlspecialchars}">
+                            <td colspan="2" style="text-align:center; font-size:14px;">
+                                <button class="btn btn-primary" type="button" id="doSubmit"
+                                        style="margin-right:50px;">{:lang('保存信息')}
+                                </button>
+                            </td>
+                        </tr>
+
+                        {/if}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{/if}
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<script type="text/javascript" src="__PUBLIC__/admin/Huploadify/jquery.Huploadify.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+<script>
+    $(function () {
+        renderLogs()
+
+
+        let goods_quantity = $('input[name="goods_quantity"]').val()
+        let is_refund_fee = $('input[name="is_refund_fee"]').val()
+        let refund_amount = $('#refundAmount').text();
+        let id = $('input[name="id"]').val()
+        let current_status = "{$afterSale.status|htmlspecialchars}"
+        $('input[name="goods_quantity"]').change(function (){
+            goods_quantity = $(this).val()
+            get_refund_amount()
+        })
+        $('input[name="is_refund_fee"]').change(function (){
+            is_refund_fee = $(this).val()
+            get_refund_amount()
+        })
+        function get_refund_amount(){
+            $.ajax({
+                url: "{:url('after_sale/getRefundAmount')}",
+                type: 'POST',
+                data: {id: id, goods_quantity: goods_quantity, is_refund_fee: is_refund_fee},
+                dataType: 'json',
+                success: function (data) {
+                     $('#refundAmount').text("₫"+data.data)
+                },
+                error: function () {
+                    layer.closeAll('loading');
+                    layer.msg("{:lang('操作失败，请重试')}", {icon: 2, time: 2000});
+                }
+            });
+        }
+
+        let image_url = '';
+        $('#atype .radio-inline').click(function () {
+            let i = $(this).index();
+            if(i === 1){
+                $('.agree').hide();
+                $('.adurl').show();
+            }else{
+                $('.agree').show();
+                $('.adurl').hide();
+            }
+        });
+
+        $('#atype1 .radio-inline').click(function () {
+            let i = $(this).index();
+            if(i === 1){
+                $('.agree').hide();
+                $('.adurl').show();
+            }else{
+                $('.agree').show();
+                $('.adurl').hide();
+            }
+        });
+
+        $('#doSubmit').click(function () {
+            let apply_status = $('input:radio[name=apply_status]:checked').val();
+            if (apply_status == null) {
+                layer.msg("{:lang('请选择同意或拒绝')}", {icon: 2, time: 1000});
+                return false;
+            }
+
+            if ('1,2'.indexOf(apply_status) == -1) {
+                layer.msg("{:lang('参数错误')}", {icon: 2, time: 1000});
+                return false;
+            }
+
+            let reason = $('#refuse_reason').val();
+
+            let id = $('input[name=id]').val();
+
+            if (!id) {
+                layer.msg("{:lang('缺少退换申请信息参数')}", {icon: 2, time: 2000});
+                return false;
+            }
+
+            if (apply_status == 1) {
+                var shuoming = "{:lang('确定同意么？不可撤销')}";
+            }else{
+                var shuoming = "{:lang('确定操作？不可撤销')}";
+            }
+
+
+            let agree_action = "{:url('after_sale/sellerAgree')}"
+            let reject_action = "{:url('after_sale/sellerReject')}"
+            let refund_action = "{:url('after_sale/sellerRefund')}"
+
+            layer.confirm(shuoming, {
+                skin: 'layui-layer-molv',
+                closeBtn: 0,
+                shadeClose: true,
+                btn: ["{:lang('确定')}", "{:lang('取消')}"] //按钮
+            }, function () {
+                layer.load(2);
+                let url = ''
+                if (apply_status == 2){
+                    url = reject_action
+                }else if(current_status == 1){
+                    url = agree_action
+                }else{
+                    url = refund_action
+                }
+                refund_type = $('input[name="refund_type"]:checked').val()
+                $.ajax({
+                    url: url,
+                    type: 'POST',
+                    data: {refuse_reason: reason, id: id, images: image_url, goods_quantity: goods_quantity, is_refund_fee: is_refund_fee, refund_type: refund_type},
+                    dataType: 'json',
+                    success: function (data) {
+                        if (data.status == 200) {
+                            layer.closeAll('loading');
+                            layer.msg(data.mess, {icon: 1, time: 1000}, function () {
+                                location.reload();
+                            });
+                        } else {
+                            layer.closeAll('loading');
+                            layer.msg(data.mess, {icon: 2, time: 2000});
+                        }
+                    },
+                    error: function () {
+                        layer.closeAll('loading');
+                        layer.msg("{:lang('操作失败，请重试')}", {icon: 2, time: 2000});
+                    }
+                });
+            });
+        });
+
+        //上传缩略图
+        $('#uploaderInput').Huploadify({
+            uploader : '{:url("Common/Upload/uploadPic")}',
+            method:'post',
+            formData: {name:'temp'},//发送给服务端的参数，格式：{key1:value1,key2:value2}
+            buttonText : "{:lang('上传图像')}",
+            removeTimeout: 2000,
+            fileTypeDesc:'*.jpg;*.jpeg;*.gif;*.png;*.JPG;*.JPEG;*.GIF;*.PNG;',
+            fileTypeExts:'*.jpg;*.jpeg;*.gif;*.png;*.JPG;*.JPEG;*.GIF;*.PNG;',
+            fileObjName: 'file', //上传附件$_FILE标识
+            fileSizeLimit : 2048,
+            //showUploadedPercent:false,//是否实时显示上传的百分比，如20%
+            auto : true, //开启,自动上传
+            multi : false, //开启,多选文件
+            //开始上传
+            onUploadStart:function(file){
+                layer.load(2);
+            },
+            onUploadSuccess : function(file, data, response) {
+                //解析成json对象
+                eval('var data='+data);
+                if(data.status == 200){
+                    image_url = data.data.path;
+                    $('#imageinfo').attr('src', image_url);
+                    $('.del').show();
+                }else{
+                    layer.msg(data.mess, {icon: 2,time: 2000});
+                }
+            },
+            //上传完成后执行的操作
+            onUploadComplete:function(file){
+                layer.closeAll('loading');
+            },
+            //上传错误
+            onUploadError : function(file, errorCode, errorMsg, errorString) {
+                layer.msg("{:lang('文件')}" + file.name + "{:lang('上传失败')}:" + errorString, {icon: 2,time: 2000});
+            }
+        });
+        $('.del').click(function(){
+            $('input[name=img]').val('');
+            $('#imageinfo').attr('src','__PUBLIC__/admin/img/nopic.jpg');
+            $('.del').hide();
+        });
+    });
+
+
+
+    function renderLogs() {
+        const container = document.getElementById("logs-container");
+        container.innerHTML = ""; // 清空容器以避免重复渲染
+        const id = $('input[name=id]').val();
+        $.ajax({
+            url: "{:url('after_sale/getLogs')}",
+            type: 'POST',
+            data: {id: id},
+            dataType: 'json',
+            success: function (data) {
+                const afterSaleOrderInfo = data.data
+                data.data.forEach((log, index) => {
+                    // 创建一个容器用于存放当前 log 的内容
+                    const logHtml = `
+                <div class="flex-align" style="display: flex; margin-bottom: 16px;">
+                     <div class="detail-label">
+                        <div class="label-point"
+                            style="width: 6px; height: 6px; background: #9232d1; border-radius: 50%; margin: 3px auto 0;">
+                        </div>
+                    </div>
+                    <div class="detail-content" style="margin-left: 16px;">
+                        <div class="log-item" style="margin-bottom: 20px;">
+                        <div class="log-header" style="font-size: 13px; font-weight: 400; color: #111111; line-height: 15px;">
+                            ${log.details}
+                         </div>
+                        <div class="log-time" style="font-size: 13px; font-weight: 400; color: #999999; line-height: 15px; margin-top: 4px;">
+                          ${log.created_at}
+                         </div>
+                     <div class="log-images" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
+                     </div>
+                    </div>
+                    </div>
+                    </div>
+    `;
+                    // 插入 log 的容器
+                    container.insertAdjacentHTML("beforeend", logHtml);
+
+                    // 选择刚刚插入的 log-images 容器
+                    const logImagesContainer = container
+                        .querySelectorAll(".log-item")
+                        [index].querySelector(".log-images");
+
+                    // 如果 log 中有图片，则循环插入
+                    if (log.images && log.images.length > 0) {
+                        log.images.forEach((image, imgIndex) => {
+                            const imageHtml = `
+                <img src="${image}"
+                     alt="Log Image"
+                     class="img-item"
+                     style="border: 1px solid #ddd; border-radius: 4px; object-fit: cover;"
+                     height="120"
+                     width="120"
+                     data-index="${index}"
+                     data-img-index="${imgIndex}" />
+            `;
+                            logImagesContainer.insertAdjacentHTML("beforeend", imageHtml);
+                        });
+                    }
+                });
+
+                addImageItem(afterSaleOrderInfo)
+            },
+        });
+
+
+    }
+
+    function addImageItem(afterSaleOrderInfo){
+        // 为所有图片添加点击事件监听器
+        document.querySelectorAll(".img-item").forEach((img) => {
+            img.addEventListener("click", (event) => {
+                const logIndex = event.target.getAttribute("data-index");
+                const imgIndex = event.target.getAttribute("data-img-index");
+
+
+                const log = afterSaleOrderInfo[logIndex];
+                console.log('log',log)
+                const photosData = log.images.map((src, idx) => ({
+                    alt: `图片 ${idx + 1}`,
+                    pid: idx,
+                    src,
+                }));
+                console.log('photosData',photosData)
+                layer.photos({
+                    photos: {
+                        title: "图片预览",
+                        start: parseInt(imgIndex, 10), // 从点击的图片开始预览
+                        data: photosData,
+                    },
+                    anim: 5, // 0-6 的动画类型
+                });
+                // previewImage(event.target.src);
+            });
+        });
+    }
+
+    // 图片预览函数
+    function previewImage(url) {
+        layui.use(function () {
+            let layer = layui.layer;
+            layer.photos({
+                photos: {
+                    data: [
+                        {
+                            alt: "图片预览",
+                            pid: 1,
+                            src: url,
+                        },
+                    ],
+                },
+                anim: 5, // 0-6的选择，指定弹出图片动画类型，默认随机
+            });
+        });
+    }
+</script>
+
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+</head>
+
+<body class="gray-bg">
+<style>
+    input.error{
+        border:1px solid red;
+    }
+    span.error{
+        padding-top:10px;
+        color: #f00;
+        font-size:12px;
+    }
+    .custom-select {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+    }
+
+    .select-input {
+        width: 254px;
+        height: 26px;
+        margin-right: 20px;
+        border: 1px solid #e5e6e7;
+        padding: 15px 17px;
+    }
+
+    .select-box {
+        width: 260px;
+        min-height: 32px;
+        max-height: 200px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        border: 1px solid #e5e6e7;
+        border-radius: 5px;
+    }
+
+    .select-result-label {
+        display: block;
+        height: 32px;
+        line-height: 32px;
+        width: 190px;
+    }
+
+    .select-list {
+        position: absolute;
+        left: 0;
+        top: 40px;
+        z-index: 999;
+        background-color: #fff;
+    }
+
+    .select-list div {
+        padding: 2px 4px;
+        box-sizing: border-box;
+    }
+
+    .select-list div:hover {
+        background-color: #eee;
+        cursor: pointer;
+    }
+
+    .selected {
+        color: blue;
+    }
+
+    .select-result {
+        display: flex;
+        flex-wrap: wrap;
+        box-sizing: border-box;
+        width: 810px;
+    }
+
+    .select-result div {
+        height: 26px;
+        border: 1px solid #e5e6e7;
+        border-radius: 5px;
+        padding: 3px;
+        margin: 3px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+    }
+
+    .select-result div span:last-of-type {
+        display: inline-block;
+        border: 1px solid #e5e6e7;
+        height: 8px;
+        width: 8px;
+        border-radius: 100%;
+        padding: 2px;
+        line-height: 7px;
+        text-align: center;
+        font-size: 12px;
+        margin-left: 3px;
+        cursor: pointer;
+    }
+    input[type=text][format=currency]{
+        display: inline;
+        width: calc(100% - 14px);
+    }
+</style>
+<div class="wrapper wrapper-content">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{:lang('添加配送国家')}</h5>
+                </div>
+                <div class="ibox-content">
+                    <form  method="post"  class="form-horizontal" id="form">
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">{:lang('国家')}:</label>
+                            <div class="col-sm-6">
+                                <select class="form-control m-b" name="cid">
+                                    <option value="">{:lang('请选择')}</option>
+                                    {foreach name="country" item="v"}
+                                    <option value="{$v.id|htmlspecialchars}">{$v['country_bname']|htmlspecialchars}</option>
+                                    {/foreach}
+                                </select>
+                            </div>
+                            <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">{:lang('所属省份')}:</label>
+                            <div class="col-sm-6">
+                                <div class="custom-select">
+                                    <input type="text" class="select-input" placeholder="{:lang('请选择')}">
+                                    <input type="text" class="select-input"  name="pid" id="pro_name" style="display: none;">
+                                    <div class="select-list select-box " style="display: none;"></div>
+                                    <span class="select-result-label">{:lang('选中结果')}：</span>
+                                    <div class="select-result select-box "></div>
+                                </div>
+                            </div>
+                            <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                        </div>
+
+<!--                        <div class="form-group">-->
+<!--                            <label class="col-sm-2 control-label">{:lang('所属平台一级分类')}:</label>-->
+<!--                            <div class="col-sm-6">-->
+<!--                                <select class="form-control m-b" name="cate_id" id="cate_id">-->
+<!--                                    <option value="">{:lang('请选择')}</option>-->
+<!--                                    {foreach name="cateres" item="v"}-->
+<!--                                    <option value="{$v.id}">{:str_repeat('&nbsp;&nbsp;&nbsp;&nbsp;', $v['level'])}{if condition='$v["level"] gt 0'}|{/if}{$v.html}{$v.cate_name}</option>-->
+<!--                                    {/foreach}-->
+<!--                                </select>-->
+<!--                            </div>-->
+<!--                            <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>-->
+<!--                        </div>-->
+
+<!--                        <div class="form-group">-->
+<!--                            <label class="col-sm-2 control-label">{:lang('所属平台二级分类')}:</label>-->
+<!--                            <div class="col-sm-6">-->
+<!--                                <select class="form-control m-b" name="second_cate_id" id="second_cate_id">-->
+<!--                                    <option value="">{:lang('请选择')}</option>-->
+<!--                                    {foreach name="secondCateres" item="v"}-->
+<!--                                    <option value="{$v.id}">{:str_repeat('&nbsp;&nbsp;&nbsp;&nbsp;', $v['level'])}{if condition='$v["level"] gt 0'}|{/if}{$v.html}{$v.cate_name}</option>-->
+<!--                                    {/foreach}-->
+<!--                                </select>-->
+<!--                            </div>-->
+<!--                        </div>-->
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">{:lang('分类')}:</label>
+                            <div class="col-sm-6">
+                                <select style="height:30px; line-height:30px; border:1px solid #e5e6e7;"
+                                        name="cate">
+                                    <option value="0" {if condition="isset($cate_id) && $cate_id eq 0" }selected="selected" {/if}>{:lang('所有分类')}</option>
+                                    {foreach name="shopCate" item="v"}
+                                    <option value="{$v.id|htmlspecialchars}" >{:str_repeat('&nbsp;&nbsp;&nbsp;&nbsp;', $v['level'])}
+                                        {if condition='$v["level"] gt 0'}|{/if}{$v.html|htmlspecialchars}{$v.cate_name|htmlspecialchars}
+                                    </option>
+                                    {/foreach}
+                                </select>
+                            </div>
+                            <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                        </div>
+
+
+<!--                        <div class="form-group">-->
+<!--                            <label class="col-sm-2 control-label">{:lang('配送价格')}:</label>-->
+<!--                            <div class="col-sm-6">-->
+<!--                                <div class="input-group">-->
+<!--                                    <div class="input-group-addon">₫</div>-->
+<!--                                <input type="text" name="price" class="form-control" format="currency">-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                            <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>-->
+<!--                        </div>-->
+
+<!--                        <div class="form-group">-->
+<!--                            <label class="col-sm-2 control-label">{:lang('多个递增价格')}:</label>-->
+<!--                            <div class="col-sm-6">-->
+<!--                                <div class="input-group">-->
+<!--                                    <div class="input-group-addon">₫</div>-->
+<!--                                <input type="text" name="multiple" value="{$info.multiple}" class="form-control" format="currency">-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                            <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>-->
+<!--                        </div>-->
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">{:lang('首重3kg价格')}:</label>
+                            <div class="col-sm-6">
+                                <div class="input-group">
+                                    <div class="input-group-addon">₫</div>
+                                    <input type="text" name="first_price" class="form-control">
+                                </div>
+                            </div>
+                            <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">{:lang('续重每kg价格')}:</label>
+                            <div class="col-sm-6">
+                                <div class="input-group">
+                                    <div class="input-group-addon">₫</div>
+                                    <input type="text" name="next_price" class="form-control">
+                                </div>
+                            </div>
+                            <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit" id="doSubmit">{:lang('保存内容')}</button>
+                                <button class="btn btn-primary" type="button" onclick="cl();">{:lang('返回')}</button>
+                                <button type="reset" class="btn btn-default">{:lang('重置')}</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<!-- 自定义js -->
+<script src="__PUBLIC__/admin/Huploadify/jquery.Huploadify.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--    let lang = translate.language.getCurrent();-->
+<!--</script>-->
+
+<script type="text/javascript">
+    var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+    $('#form').validate({
+        errorElement : 'span',
+        debug: true,//只验证不提交表单
+        //layer ajax提交表单
+        submitHandler:function(){
+            // 序列化 表单数据 后提交 ，太简洁了
+            post("{:url('delivery/add')}",'POST',$('#form').serialize(),1);
+            return false;
+        },//这是关键的语句，配置这个参数后表单不会自动提交，验证通过之后会去调用的方法
+
+        rules:{
+            cid:{required:true},
+             first_price:{required:true},
+             next_price:{required:true},
+        },
+
+        messages:{
+            cid:{required:icon+"{:lang('必填')}"},
+             first_price:{required:icon+"{:lang('必填')}"},
+             next_price:{required:icon+"{:lang('必填')}"},
+        }
+    });
+
+    $('select[name=cid]').change(function(){
+        var cid = $(this).val();
+        if(cid != ''){
+            $.ajax({
+                url:"{:url('delivery/get_province_list')}",
+                type:'POST',
+                data:{'cid':cid},
+                dataType:'json',
+                success:function(data){
+                    if (Array.isArray(data)) {
+                        const options = data.map(v => ({ label: v.pro_name, value: v.id }))
+                        init(options)
+                    }
+                }
+            });
+        }
+    });
+
+    $('select[name=cate_id]').change(function(){
+        var cate_id = $(this).val();
+        if(cate_id != ''){
+            $.ajax({
+                url:"{:url('delivery/getSecondCategory')}",
+                type:'POST',
+                data:{'cate_id':cate_id},
+                dataType:'json',
+                success:function(data){
+                    if(data){
+                        var html='<option value="">'+"{:lang('请选择')}"+'</option>';
+                        $.each(data,function(i,v){
+                            html+='<option value="'+v.id+'">'+v.cate_name+'</option>';
+                            $('#second_cate_id').html(html);
+                        });
+                    }else{
+                        var html='<option value="">'+"{:lang('请选择')}"+'</option>';
+                        $('#second_cate_id').html(html);
+                    }
+                }
+            });
+        }else{
+            var html='<option value="">'+"{:lang('请选择')}"+'</option>';
+            $('#pro_name').html(html);
+        }
+    });
+
+    function cl(){
+        location.href = "{:url('delivery/lst')}";
+    }
+
+    const selectInput = document.querySelector('.custom-select .select-input')
+    const selectList = document.querySelector('.custom-select .select-list')
+    const selectResult = document.querySelector('.custom-select .select-result')
+
+    let selectInputBlurTimes = null
+    let selectDataHit = []
+    let selectDataAll = []
+
+    // 事件绑定
+    selectInput.addEventListener('input', () => {
+        const elList = Array.from(selectList.querySelectorAll('div'))
+        selectList.style.display = (!selectInput.value || elList.findIndex(item => item.textContent.includes(selectInput.value)) !== -1) ? 'block' : 'none'
+        Array.from(selectList.querySelectorAll('div')).forEach(item => {
+            item.style.display = (!selectInput.value || item.textContent.includes(selectInput.value)) ? 'block' : 'none'
+        })
+    })
+    document.addEventListener('click', e => {
+        selectList.style.display = e.target.className.includes('select-input') || e.target.className.includes('select-list') || e.target.className.includes('select-result-close') || (e.target.offsetParent && e.target.offsetParent.className.includes('select-list')) ? 'block' : 'none'
+    })
+
+    // 生成下拉列表
+    const createSelectList = (content) => {
+        const div = document.createElement('div')
+        div.addEventListener('click', () => {
+            if (selectDataHit.includes(content.value)) {
+                selectDataHit.splice(selectDataHit.indexOf(content.value), 1)
+                Array.from(selectResult.querySelectorAll('div span')).find(item => item.textContent === content.label).parentNode.remove()
+                div.classList.remove('selected')
+            } else {
+                selectDataHit.push(content.value)
+                createSelectResult(content)
+                div.classList.add('selected')
+            }
+            console.log('selectDataHit',selectDataHit)
+            $('input[name=pid]').val(selectDataHit.join(','))
+        })
+        div.textContent = content.label
+        selectList.append(div)
+    }
+
+    // 生成选中列表
+    const createSelectResult = (content) => {
+        const div = document.createElement('div')
+        const span = document.createElement('span')
+        span.textContent = "x"
+        span.className = 'select-result-close'
+        span.addEventListener('click', () => {
+            selectDataHit.splice(selectDataHit.indexOf(content.value), 1)
+            selectList.querySelectorAll('div')[selectDataAll.findIndex(item => item.value === content.value)].classList.remove('selected')
+            div.remove()
+            console.log('selectDataHit',selectDataHit)
+            $('input[name=pid]').val(selectDataHit.join(','))
+        })
+
+        div.innerHTML = `
+				<span>${content.label}</span>
+			`
+        div.append(span)
+        selectResult.append(div)
+    }
+    // 初始化
+    const init = (data) => {
+        selectList.innerHTML = ''
+        selectDataHit = []
+        selectResult.innerHTML = ''
+        $('input[name=pid]').val('')
+
+        selectDataAll = data
+        selectDataAll.forEach(item => {
+            createSelectList(item)
+        })
+
+        // 全部选择
+        selectList.querySelectorAll('div').forEach(select => {
+            select.click()
+        })
+    }
+    // let init_arr = [{ label: "{:lang('请选择')}", value: '' }]
+    // init(init_arr)
+
+</script>
+
+</body></html>

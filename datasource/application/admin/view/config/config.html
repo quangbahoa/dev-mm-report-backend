@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico"> 
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+	<link rel="stylesheet" type="text/css" href="__PUBLIC__/admin/Huploadify/Huploadify.css"/>
+</head>
+
+<script>
+var addUrl = "{:url('config/config')}";
+</script>
+
+<body class="gray-bg">
+<style>
+input.error{
+	border:1px solid red;
+}
+span.error{
+	padding-top:10px;
+	color: #f00;
+	font-size:12px;
+}
+</style>
+
+    <div class="wrapper wrapper-content">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-title">
+                       <h5>{:lang('系统配置')}</h5>
+                    </div>
+                    <div class="ibox-content">
+                    <div class="tabs-container">
+                    <ul class="nav nav-tabs">
+                    {foreach name="cationres" item="v" key="k"}
+                        <li {if condition="$k eq 0"}class="active"{/if}><a data-toggle="tab" href="#tab-{$k+1}" {if condition="$k eq 0"}aria-expanded="true"{else/}aria-expanded="false"{/if}>{$v['ca_name']|htmlspecialchars}</a></li>
+                    {/foreach}
+                    </ul>
+                    <div class="tab-content">
+                    {foreach name="cationres" item="v" key="k"}
+                    <div id="tab-{$k+1}" {if condition="$k eq 0"}class="tab-pane active"{else/}class="tab-pane"{/if}>
+                    <div class="panel-body">
+                        <form method="post" class="form-horizontal" id="form{$k+1}"> 
+                        {foreach name="v['configres']" item="val"}
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">{$val['cname']|lang|htmlspecialchars}: </label>
+                                <div class="col-sm-6">
+                                    {switch name="val.type"}
+                                    {case value="0"}
+                                       {switch name="val.ename"}
+                                        {case value="shop_fine_min|shop_fine_max|default_freight|balance_withdraw_max_money|min_retail|max_retail|shopmaxtixian|shopmintixian"}
+                                         <div class='input-group'>
+                                             <div class="input-group-addon">₫</div>
+                                             <input type="text" name="{$val.ename|htmlspecialchars}" {if condition="$val.is_disables == 1"} readonly="readonly"{/if} value="{$val.value|htmlspecialchars}" class="form-control">
+                                         </div>
+                                        {/case}
+                                        {default /}
+                                        <input type="text" name="{$val.ename|htmlspecialchars}" {if condition="$val.is_disables == 1"} readonly="readonly"{/if} value="{$val.value|htmlspecialchars}" class="form-control">
+                                       {/switch}
+                                    {/case}
+                                    {case value="1"}
+                                    <textarea name="{$val.ename|htmlspecialchars}" class="form-control">{$val.value|htmlspecialchars}</textarea>
+                                    {/case}
+                                    {case value="2"}
+                                    <?php $values = explode(',',$val['values']); foreach($values as $v2): ?>
+                                    <label class="radio-inline">
+                                        <input type="radio" name="<?php echo $val['ename']; ?>" 
+                                        <?php $value = explode(':',$v2); if($val['value'] == $value[0]): ?>checked="checked"<?php endif; ?> value="<?php echo $value[0]; ?>"><?php echo $value[1]; ?></label>
+                                    <?php endforeach; ?>                                    
+                                    {/case}
+                                    {case value="3"}
+                                    <?php $values = explode(',',$val['values']); foreach($values as $v2): ?>
+                                    <input type="checkbox" name="<?php echo $val['ename']; ?>" <?php if($val['value'] == $v2): ?>checked="checked"<?php endif; ?> value="<?php echo $v2 ?>"><?php echo $v2; ?>&nbsp;&nbsp;&nbsp;
+                                    <?php endforeach; ?>
+                                    {/case} 
+                                    {case value="4"}
+                                    <select class="form-control m-b" name="{$val.ename|htmlspecialchars}">
+                                    <?php $values = explode(',',$val['values']); foreach($values as $v2): ?>
+                                         <option value="<?php echo $v2 ?>" <?php if($val['value'] == $v2): ?>selected="selected"<?php endif; ?>><?php echo $v2; ?></option> 
+                                    <?php endforeach; ?>                                                                                                                    
+                                    </select>
+                                    {/case} 
+									{case value="5"}
+									
+									<div style="margin-bottom:7px; margin-top:5px;">
+									<img id="imageinfo" {if condition="$val.value"}src="{$val.value|htmlspecialchars}"{/if} width="180" height="" border="0" onerror="this.src='__PUBLIC__/admin/img/nopic.jpg'"/>
+									<br/><button type="button" class="btn btn-danger btn-xs del" style="display:none;">{:lang('删除')}</button>
+									</div>
+									<div id="uploaderInput"></div>
+									<input type="hidden" name="{$val.ename|htmlspecialchars}" id="pic" value="{$val.value|htmlspecialchars}" >
+									{/case}
+
+                                    {case value="6"}
+
+                                    <div style="margin-bottom:7px; margin-top:5px;">
+                                        <img id="applyImg" {if condition="$val.value"}src="{$val.value|htmlspecialchars}"{/if} width="180" height="" border="0" onerror="this.src='__PUBLIC__/admin/img/nopic.jpg'"/>
+                                        <br/><button type="button" class="btn btn-danger btn-xs del" style="display:none;">{:lang('删除')}</button>
+                                    </div>
+                                    <div id="uploaderApply"></div>
+                                    <input type="hidden" name="{$val.ename|htmlspecialchars}" id="apply" value="{$val.value|htmlspecialchars}" >
+                                    {/case}
+									 
+                                    {/switch}
+                                    <label style="margin-top: 10px;color: #7C8994;font-size: 12px">{$val.remarks|htmlspecialchars}</label>
+                                </div>
+
+                            </div>
+                            <div class="hr-line-dashed"></div>
+                        {/foreach}  
+                        
+                        <input type="hidden" name="ca_id" value="{$v.id|htmlspecialchars}"/>
+
+                            <div class="form-group">
+                                <div class="col-sm-4 col-sm-offset-2">
+                                    <button class="btn btn-primary" type="button" id="doSubmit{$k+1}" style="margin-right:100px;">{:lang('保存')}</button>
+                                    <button type="reset" class="btn btn-default">{:lang('重置')}</button>
+                                </div>
+                            </div>
+                        </form>
+                        </div>
+                        </div>
+                 {/foreach}
+                        
+                 </div>
+                </div>                
+                </div>
+                        
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <!-- 自定义js -->
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>	
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>    
+	
+	<!-- 上传图片js --> 
+	<script type="text/javascript" src="__PUBLIC__/admin/Huploadify/jquery.Huploadify.js"></script>
+    
+	<script>
+    	$(function(){ 	                                    
+            {foreach name="cationres" item="v" key="k"}
+        	$('#doSubmit{$k+1}').click(function(){
+            	post(addUrl,'POST',$('#form{$k+1}').serialize(),1);
+                return false;
+        	});
+        	{/foreach}
+      });    
+
+	  function cl(){
+	     location.reload();
+	  }
+	  
+        $(function(){
+            //上传图片
+            $('#uploaderInput').Huploadify({
+                uploader : '{:url("Common/Upload/uploadPic")}',
+                method:'post',
+                formData: {name:'config'},//发送给服务端的参数，格式：{key1:value1,key2:value2}
+                buttonText : "{:lang('上传图像')}",
+                removeTimeout: 2000,
+                fileTypeDesc:'*.jpg;*.jpeg;*.gif;*.png;*.JPG;*.JPEG;*.GIF;*.PNG;',  
+                fileTypeExts:'*.jpg;*.jpeg;*.gif;*.png;*.JPG;*.JPEG;*.GIF;*.PNG;', 
+                fileObjName: 'file', //上传附件$_FILE标识
+                fileSizeLimit : 2048,
+                //showUploadedPercent:false,//是否实时显示上传的百分比，如20%
+                auto : true, //开启,自动上传
+                multi : false, //开启,多选文件
+                //开始上传
+                onUploadStart:function(file){
+                        layer.load(2);
+                },
+                onUploadSuccess : function(file, data, response) {
+                    eval('var data='+data);
+                    //解析成json对象
+                    if(data.status == 200){
+                        var picpath = data.data.path;
+                        $('#imageinfo').attr('src', picpath);
+                        //$('.del').show();
+                        $('#pic').val(picpath);
+                    }else{
+                        layer.msg(data.mess, {icon: 2,time: 2000});
+                    }
+                },
+                //上传完成后执行的操作
+                onUploadComplete:function(file){
+                    layer.closeAll('loading');
+                },
+                //上传错误  
+                onUploadError : function(file, errorCode, errorMsg, errorString) { 
+                    layer.msg('文件' + file.name + '上传失败:' + errorString, {icon: 2,time: 2000}); 
+                }
+            }); 
+	  	
+			$('.del').click(function(){
+                $('#pic').val('');
+                $('#imageinfo').attr('src','__PUBLIC__/admin/img/nopic.jpg');
+                $('.del').hide();
+			});
+
+
+            //上传图片
+            $('#uploaderApply').Huploadify({
+                uploader : '{:url("Common/Upload/uploadPic")}',
+                method:'post',
+                formData: {name:'config'},//发送给服务端的参数，格式：{key1:value1,key2:value2}
+                buttonText : "{:lang('上传图像')}",
+                removeTimeout: 2000,
+                fileTypeDesc:'*.jpg;*.jpeg;*.gif;*.png;*.JPG;*.JPEG;*.GIF;*.PNG;',
+                fileTypeExts:'*.jpg;*.jpeg;*.gif;*.png;*.JPG;*.JPEG;*.GIF;*.PNG;',
+                fileObjName: 'file', //上传附件$_FILE标识
+                fileSizeLimit : 2048,
+                //showUploadedPercent:false,//是否实时显示上传的百分比，如20%
+                auto : true, //开启,自动上传
+                multi : false, //开启,多选文件
+                //开始上传
+                onUploadStart:function(file){
+                    layer.load(2);
+                },
+                onUploadSuccess : function(file, data, response) {
+                    eval('var data='+data);
+                    //解析成json对象
+                    if(data.status == 200){
+                        var picpath = data.data.path;
+                        $('#applyImg').attr('src', picpath);
+                        //$('.del').show();
+                        $('#apply').val(picpath);
+                    }else{
+                        layer.msg(data.mess, {icon: 2,time: 2000});
+                    }
+                },
+                //上传完成后执行的操作
+                onUploadComplete:function(file){
+                    layer.closeAll('loading');
+                },
+                //上传错误
+                onUploadError : function(file, errorCode, errorMsg, errorString) {
+                    layer.msg('文件' + file.name + '上传失败:' + errorString, {icon: 2,time: 2000});
+                }
+            });
+
+            $('.del').click(function(){
+                $('#apply').val('');
+                $('#applyImg').attr('src','__PUBLIC__/admin/img/nopic.jpg');
+                $('.del').hide();
+            });
+		})
+		
+	  
+    </script>
+
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--    <script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--    </script>-->
+</body></html>

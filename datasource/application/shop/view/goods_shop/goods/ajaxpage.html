@@ -1,0 +1,112 @@
+<script>
+    var pnum = {$pnum|htmlspecialchars};
+
+    {if condition="(!isset($search)) OR (!$search)"}
+    var search = 0;
+    var goUrl = "/{$Request.module}/getgoods/lst.html?page="+pnum;
+    {else/}
+        var search = {$search|htmlspecialchars};
+        var goUrl = "/{$Request.module}/getgoods/search.html?page="+pnum;
+        {/if}
+            $(function(){
+                $("#checkAll").click(function () {
+                    $("input[class='text_id']:checkbox").prop("checked", this.checked);
+                });
+            });
+
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.languages = 'english,chinese_simplified,vietnamese';-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    translate.language.translateLanguagesRange = ['chinese_simplified'];-->
+<!--    translate.language.setLocal('chinese_simplified');-->
+<!--    // translate.changeLanguage('vietnamese');-->
+<!--    translate.language.setDefaultTo('vietnamese');-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+
+<table id="sort" class="table table-hover table-bordered">
+    <thead>
+    <tr>
+        <th style="width:3%"><input type="checkbox" id="checkAll"/></th>
+        <th style="width:6%">ID</th>
+        <th style="width:25%">{:lang('商品名称')}</th>
+        <th style="width:100px;">{:lang('缩略图')}</th>
+        <th style="width:8%">{:lang('所属分类')}</th>
+        <th style="width:10%">{:lang('市场价格')}</th>
+        <th style="width:10%">{:lang('销售价格')}</th>
+        <th style="width:10%">{:lang('最低售价')}</th>
+        <th style="width:10%">{:lang('最高售价')}</th>
+        <th style="width:7%">{:lang('操作')}</th>
+    </tr>
+    </thead>
+    <tbody id="goods_table">
+    {if condition="$list->isEmpty() == false"}
+    {foreach name="list" item="v"}
+    <tr>
+        <td><input type="checkbox" class="text_id" name="goods_id[]" value="{$v.id|htmlspecialchars}" /></td>
+        <td>{$v.id|htmlspecialchars}</td>
+        <td>{$v.goods_name|htmlspecialchars}</td>
+        <td style="width: 100px;overflow: hidden;"><img src="{$v.thumb_url|htmlspecialchars}" width="100px" height="100px" onerror="this.src='__PUBLIC__/admin/img/nopic.jpg'" /></td>
+        <td>{$v.cate_name|htmlspecialchars}</td>
+        <td>{:display_currency_html($v.market_price)}</td>
+        <td>{:display_currency_html($v.shop_price)}</td>
+        <td>{:display_currency_html($v.min_price)}</td>
+        <td>{:display_currency_html($v.max_price)}</td>
+        <td>
+            <button type="button" class="btn btn-primary btn-xs" onclick="add({$v.id|htmlspecialchars})"><i class="fa fa-plus"></i>{:lang('添加')}</button>
+        </td>
+    </tr>
+    {/foreach}
+    {else/}
+    <tr><td colspan="10" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+    {/if}
+    </tbody>
+</table>
+<div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>
+
+<script>
+    $(function () {
+        $('#scale').show();
+        $('#regular').hide();
+    });
+    function set_type(e){
+        if(e.value == 1){
+            $('#scale').show();
+            $('#regular').hide();
+        }else if(e.value == 0){
+            $('#scale').hide();
+            $('#regular').show();
+        }
+    }
+
+    function add(id){
+        $.ajax({
+            url: "{:url('goods_shop/add')}",
+            type: 'POST',
+            data: {'id': id},
+            dataType: 'json',
+            success: function (data) {
+                if (data.code == 1) {
+                    layer.msg(data.msg,{icon:1,time:2000},function (){
+                        let index = parent.layer.getFrameIndex(window.name);
+                        if (index !== undefined) {
+                            parent.layer.close(index);
+                            parent.location.href = "{:url('goods_shop/lst')}";
+                        } else {
+                            location.reload();
+                        }
+                    });
+                }else if(data.code == 0){
+                    layer.msg(data.msg, {icon: 2,time: 2000});
+                }
+            },
+            error: function () {
+                layer.closeAll('loading');
+            }
+        });
+    }
+</script>

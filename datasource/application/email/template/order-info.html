@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product order confirmation</title>
+</head>
+<body style="font-family: Helvetica Neue, Arial, sans-serif; background-color: #f6f6f6; margin: 0; padding: 0;">
+<div class="container" style="max-width: 1280px; margin: 40px auto; background-color: #ffffff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); border: 1px solid #e6e6e6;">
+    <div class="cs-invoice cs-style1">
+        <div class="cs-invoice_in" id="download_section">
+            <div class="cs-invoice_head cs-type1 cs-mb25"
+                 style="display: flex; justify-content: space-between; padding-bottom: 25px; border-bottom: 1px solid #eaeaea;">
+                <div class="cs-invoice_left" style="max-width: 55%;">
+                    <p class="cs-invoice_number cs-primary_color cs-mb5 cs-f16"
+                       style="margin-bottom: 5px; font-size: 16px; color: #bf05df;">
+                        <b class="cs-primary_color" style="color: #bf05df;">Order ID:</b> #{$order.ordernumber}
+                    </p>
+                    <p class="cs-invoice_date cs-primary_color cs-m0" style="margin: 0; color: #bf05df;">
+                        <b class="cs-primary_color" style="color: #bf05df;">Date:</b> {:date('d.m.Y', $order.addtime)}
+                    </p>
+                </div>
+                <div class="cs-invoice_right cs-text_right" style="text-align: right;">
+                    <div class="cs-logo cs-mb5" style="margin-bottom: 5px;margin-right: 26px;">
+                        <a href="https://www.muamau.com"><img src="https://s3.ap-southeast-1.amazonaws.com/global-shop/uploads/news/20240815/472fcba2569f3555e6fd1ededacc7a32.jpg"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="cs-invoice_head cs-mb10" style="margin-bottom: 10px;">
+                <div class="cs-invoice_left" style="max-width: 55%;">
+                    <b class="cs-primary_color" style="color: #bf05df;">Receiving information:</b>
+                    <p style="color: #878787;">
+                        Name: {$order.contacts} <br>
+                        Phone: {$order.telephone}<br>
+                        Address: {$order['address']}, {$order['area']}, {$order['city']}, {$order['province']}, {$order['country']}
+                    </p>
+                </div>
+            </div>
+            <div class="cs-round_border" style="border: 1px solid #eaeaea; overflow: hidden; border-radius: 6px;">
+                <div class="cs-table_responsive" style="overflow-x: auto;">
+                    <table style="min-width: 600px; width: 100%; border-collapse: collapse;">
+                        <thead>
+                        <tr>
+                            <th class="cs-width_3 cs-semi_bold cs-primary_color cs-focus_bg" style="padding: 10px 15px; background: #f6f6f6; color: #bf05df;">Item</th>
+                            <th class="cs-width_2 cs-semi_bold cs-primary_color cs-focus_bg" style="padding: 10px 15px; background: #f6f6f6; color: #bf05df;">Qty</th>
+                            <th class="cs-width_1 cs-semi_bold cs-primary_color cs-focus_bg" style="padding: 10px 15px; background: #f6f6f6; color: #bf05df;">Price</th>
+                            <th class="cs-width_2 cs-semi_bold cs-primary_color cs-focus_bg cs-text_right" style="padding: 10px 15px; background: #f6f6f6; color: #bf05df; text-align: right;">Total</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {foreach name="goods" item="item"}
+                            <tr>
+                                <td class="cs-width_3" style="padding: 10px 15px; border-top: 1px solid #eaeaea; color: #878787;">{$item.goods_name}</td>
+                                <td class="cs-width_2" style="padding: 10px 15px; border-top: 1px solid #eaeaea; color: #878787; text-align: center;">{$item.goods_num}</td>
+                                <td class="cs-width_1" style="padding: 10px 15px; border-top: 1px solid #eaeaea; color: #878787; text-align: center;">{:number_format($item.price)}</td>
+                                <td class="cs-width_2 cs-text_right" style="padding: 10px 15px; border-top: 1px solid #eaeaea; text-align: right; color: #878787;">{:number_format($item.price * $item.goods_num)}</td>
+                            </tr>
+                        {/foreach}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="cs-invoice_footer cs-border_top" style="display: flex; border-top: 1px solid #eaeaea;">
+                    <div class="cs-left_footer cs-mobile_hide" style="width: 55%; padding: 10px 15px; width: 125%;">
+                        <p class="cs-mb0" style="margin-bottom: 0;"><b class="cs-primary_color" style="color: #bf05df;">Additional Information:</b></p>
+                        <p class="cs-m0" style="margin: 0;">{if condition="$order.beizhu"} {$order.beizhu} {else} No information {/if}</p>
+                    </div>
+                    <div class="cs-right_footer" style="width: 100%;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tbody>
+                            <tr class="cs-border_left" style="border-left: 1px solid #eaeaea;">
+                                <td class="cs-width_3 cs-semi_bold cs-primary_color cs-focus_bg" style="padding: 10px 15px; background: #f6f6f6; color: #bf05df;">Subtotal</td>
+                                <td class="cs-width_3 cs-semi_bold cs-focus_bg cs-primary_color cs-text_right" style="padding: 10px 15px; background: #f6f6f6; color: #bf05df; text-align: right;">{$order.total_price}</td>
+                            </tr>
+                            <tr class="cs-border_left" style="border-left: 1px solid #eaeaea;">
+                                <td class="cs-width_3 cs-semi_bold cs-primary_color cs-focus_bg" style="padding: 10px 15px; background: #f6f6f6; color: #bf05df;">Tax</td>
+                                <td class="cs-width_3 cs-semi_bold cs-focus_bg cs-primary_color cs-text_right" style="padding: 10px 15px; background: #f6f6f6; color: #bf05df; text-align: right;">{$order.tax_price}</td>
+                            </tr>
+                            <tr class="cs-border_left" style="border-left: 1px solid #eaeaea;">
+                                <td class="cs-width_3 cs-semi_bold cs-primary_color cs-focus_bg" style="padding: 10px 15px; background: #f6f6f6; color: #bf05df;">Shipping Fee</td>
+                                <td class="cs-width_3 cs-semi_bold cs-focus_bg cs-primary_color cs-text_right" style="padding: 10px 15px; background: #f6f6f6; color: #bf05df; text-align: right;">{$order.freight}</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="cs-note" style="margin-top: 40px;">
+                <div class="cs-note_right">
+                    <p class="cs-m0" style="margin: 0;">Thank you for your business. Should you have any questions or concerns, please don't hesitate to contact us.</p>
+                </div>
+            </div>
+        </div>
+        <div class="cs-invoice_btns cs-hide_print" style="display: flex; justify-content: center; margin-top: 30px;">
+            <a href="https://www.muamau.com" class="cs-invoice_btn cs-color2" style="display: inline-flex; align-items: center; border: none; font-weight: 600; padding: 8px 20px; cursor: pointer; color: #fff; background: #bf05df; border-radius: 5px; text-decoration: none;">Go to our website</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

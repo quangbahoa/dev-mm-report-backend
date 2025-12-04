@@ -1,0 +1,61 @@
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+
+<table class="table table-hover table-bordered">
+    <thead>
+        <tr>
+            <th width="5%">ID</th>
+            <th>插件名称</th>
+            <th>分类</th>
+            <th>标题</th>
+            <th width="10%">价格</th>
+            <th width="10%">说明</th>
+            <th>作者</th>
+            <th>版本</th>
+            <th width="15%">{:lang('状态')}</th>
+            <th width="10%">{:lang('是否开启')}</th>
+            <th width="15%">{:lang('操作')}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {if condition="!empty($plugins)"}
+        {foreach name="plugins" item="v"}
+        <tr>
+            <td>{$v.id|htmlspecialchars}</td>
+            <td>{$v.name|htmlspecialchars}</td>
+            <td>{if condition="$v.category_id eq 0"}免费{else}付费{/if}</td>
+            <td>{$v.title|htmlspecialchars}</td>
+            <td>{$v.intro|htmlspecialchars}</td>
+            <td>本插件全开源无加密，一次购买终身使用</td>
+            <td>{$v.author|htmlspecialchars}</td>
+            <td>{$v.version|htmlspecialchars}</td>
+            <td>{if condition="$v.status eq 0"}未安装{else}已安装{/if}</td>
+            <td>
+                {switch name="v.isclose"}
+                {case value="1"}
+                <button class="btn btn-primary btn-xs" type="button" onclick="changeTableVal({$v.id|htmlspecialchars}, {$v.isclose|htmlspecialchars});"><i class="fa fa-check"></i></button>
+                {/case}
+                {case value="0"}
+                <button class="btn btn-danger btn-xs" type="button" onclick="changeTableVal({$v.id|htmlspecialchars}, {$v.isclose|htmlspecialchars});"><i class="fa fa-times"></i></button>
+                {/case}
+                {/switch}
+            </td>
+            <td>
+                <button type="button"  {if condition="$v.status eq 1"} class="btn btn-danger  btn-xs" {else} class="btn btn-primary btn-xs"  onclick="install({$v.id|htmlspecialchars}, this);" {/if} ><i class="fa fa-pencil"></i>&nbsp;{if condition="$v.status eq 0"}安装{else}已安装{/if}</button>&nbsp;
+
+                <button type="button" class="btn {if condition="$v.status eq 1"} btn-primary {else}btn-danger{/if} btn-xs" onclick="uninstall({$v.id|htmlspecialchars}, this);"><i class="fa fa-close"></i>&nbsp;卸载</button>
+                <button type="button" class="btn  btn-danger  btn-xs" {if condition="$v.status eq 0"} onclick="delone({$v.id|htmlspecialchars}, this){/if};"><i class="fa fa-close"></i>&nbsp;{:lang('删除')}</button>
+            </td>
+        </tr>
+        {/foreach}
+        {else/}
+        <tr><td colspan="8" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+        {/if}
+    </tbody>
+</table>
+<div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>

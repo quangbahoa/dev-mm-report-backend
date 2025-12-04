@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+	<link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/page.css" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/double-date.css" rel="stylesheet">
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <script src="__PUBLIC__/admin/js/double-date.js"></script>
+</head>
+
+<body class="gray-bg" >
+<style>
+.qiehuan{
+width:120px; height:40px; line-height:40px; font-size:14px; font-weight:bold; color:#333; background-color:#F5F5F6; float:left; margin-right:10px; text-align:center; cursor:pointer;
+}
+
+</style>
+
+    <div class="wrapper wrapper-content" id="server">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox float-e-margins">
+                    <div class="ibox-content">
+                        <div id="ajaxpagetest">
+                            <table class="table table-hover table-bordered">
+                                <thead>
+                                <tr>
+                                    <th>Tên người bán</th>
+                                    <th>Email</th>
+                                    <th>ID người bán</th>
+                                    <th>Danh mục kinh doanh</th>
+<!--                                    <th>Hình ảnh giấy phép</th>-->
+                                    <th>Ngày gửi</th>
+                                    <th>Người xử lí</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {if condition="$list->isEmpty() == false"}
+                                {foreach name="list" item="v"}
+                                <tr>
+                                    <td>{$v.name|htmlspecialchars}</td>
+                                    <td>{$v.email|htmlspecialchars}</td>
+                                    <td>{$v.shop_id|htmlspecialchars}</td>
+                                    <td>{$v.category|htmlspecialchars}</td>
+<!--                                    <td><a href="{$v.file|htmlspecialchars}" target="_blank"><img src="{$v.file|htmlspecialchars}" width="80" alt=""></a></td>-->
+                                    <td>{:date('Y-m-d H:i:s', $v['create_time'])}</td>
+                                    <td>{$v.admin|htmlspecialchars}</td>
+                                    <td {if condition="$v['status']=='Đã duyệt'"} style="color: #3AEA06FF" {else} style="color: red" {/if}>{$v.status|htmlspecialchars}</td>
+                                    <td>
+                                        <button type="button" class="btn btn-primary btn-xs" onclick="lookTable({$v.id|htmlspecialchars},this);">Kiểm tra</button>
+                                        <button type="button" class="btn btn-danger btn-xs" onclick="destroy({$v.id|htmlspecialchars},this);"><i class="fa fa-trash-o"></i> Xóa</button>
+                                    </td>
+                                </tr>
+                                {/foreach}
+                                {else/}
+                                <tr><td colspan="10" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+                                {/if}
+                                </tbody>
+                            </table>
+                            <div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全局js -->
+    <script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+    <script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+    <script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+    <!-- iCheck -->
+    <script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+    <script src="__PUBLIC__/admin/js/common/admin.js"></script>
+    <script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+
+<!-- 引入多语言切换的js -->
+<!--    <script src="https://res.zvo.cn/translate/translate.js"></script>-->
+    <script>
+    // translate.setUseVersion2(); //设置使用v2.x 版本
+    // translate.selectLanguageTag.show = false;
+    // //translate.execute();//进行翻译
+    function lookTable(id){
+        layer.open({
+            type: 1,
+            title: "Hình ảnh giấy phép",
+            shadeClose: true,
+            shade: 0.3,
+            area: ["46%", "36%"],
+            content: '<div id="ajaxpagetest">\n' +
+                '                            <table class="table table-hover table-bordered" style="text-align: center">\n' +
+                '                                <thead>\n' +
+                '                                <tr>\n' +
+                '                                    <th>Hình ảnh giấy phép</th>\n' +
+                '                                    <th>Thao tác</th>\n' +
+                '                                </tr>\n' +
+                '                                </thead>\n' +
+                '                                <tbody>\n' +
+
+                '                                <tr>\n' +
+                '                                    <td>001.pdf</td>\n' +
+                '                                    <td>\n' +
+                '                                        <button type="button" class="btn btn-primary btn-xs"><a style="color: white" target="_blank" href="https://global-shop.s3.ap-southeast-1.amazonaws.com/uploads/temp/20241112140200.pdf">Xem</a></button>\n' +
+                '                                    </td>\n' +
+                '                                </tr>\n' +
+                '                                <tr>\n' +
+                '                                    <td>002.pdf</td>\n' +
+                '                                    <td>\n' +
+                '                                        <button type="button" class="btn btn-primary btn-xs"><a style="color: white" target="_blank" href="https://global-shop.s3.ap-southeast-1.amazonaws.com/uploads/temp/20241112140200.pdf">Xem</a></button>\n' +
+                '                                    </td>\n' +
+                '                                </tr>\n' +
+
+                '                                </tbody>\n' +
+                '                            </table>\n' +
+
+                // '                            <div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>\n' +
+                '                        </div> \n' +
+            '<div class="layui-form" style="text-align: center;height: 24px;line-height: 24px;align-content: center">\n' +
+                '  <label><input type="radio" name="status" value="1"  style="margin: 0 auto; vertical-align: middle;"  checked></input>Duyệt Thành Công</label>&nbsp;&nbsp;&nbsp;&nbsp;\n' +
+                '  <label><input style="margin: 0 auto; vertical-align: middle;" type="radio" name="status" value="2" style="margin:0 auto;" >Duyệt Bị Từ Chối</input></label> \n' +
+                '</div>',
+            btn: ["{:lang('确定')}"],
+            btn1: function(index, layero, that) {
+                let status = $("input[name=status]:checked").val()
+                $.ajax({
+                    url: "{:url('shops/shopFileCheck')}",
+                    type: 'POST',
+                    data: {id: id, status: status},
+                    dataType: 'json',
+                    success: function (data) {
+                        layer.msg(data.mess, {icon: 1, time: 1000});
+                        window.location.reload()
+                    },
+                    error: function () {
+                        layer.msg('error', {icon: 2, time: 2000});
+                    }
+                });
+            }
+        });
+    }
+
+    function destroy(id){
+        var delTxt = "{:lang('确定操作吗?')}";
+
+        layer.confirm(
+            delTxt,
+            {
+                skin: "layui-layer-molv",
+                closeBtn: 0,
+                shadeClose: true,
+                btn: ["{:lang('确定')}", "{:lang('取消')}"], //按钮
+            },
+            function () {
+                layer.load(2); // 显示加载动画
+                $.ajax({
+                    url:"{:url('word/delete')}",
+                    type:'POST',
+                    data:{id: id},
+                    dataType:'json',
+                    success:function(data){
+                        if(data.status == 1){
+                            layer.closeAll('loading');
+                            layer.msg(data.mess, {icon: 1,time: 1000});
+                        }else if(data.status == 0){
+                            layer.closeAll('loading');
+                            layer.msg(data.mess, {icon: 2,time: 1000});
+                        }
+                        window.location.reload()
+                    },
+                    error:function() {
+
+                    }
+                });
+            }
+        );
+    }
+    </script>
+</body></html>

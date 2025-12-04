@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="__PUBLIC__/admin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="__PUBLIC__/admin/css/style.css?v=4.1.0" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="__PUBLIC__/admin/Huploadify/Huploadify.css"/>
+    <script src="__PUBLIC__/admin/js/jquery.min.js?v=2.1.4"></script>
+    <style>
+
+        /*main*/
+        tr {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+        tbody {
+            display: block; /*必需！若不写，height无效*/
+            height: 300px;
+            overflow: auto;   /*必需！若不写，则父元素有滚动条，tbody滚动失效*/
+            -webkit-overflow-scrolling: touch; /*滑动顺畅*/
+        }
+
+        tbody::-webkit-scrollbar {
+            /*display: none; !*隐藏滚动条*!*/
+        }
+
+
+    </style>
+</head>
+
+<script>
+    var sendUrl = "{:url('Order/buy_send_list')}";
+</script>
+
+<body class="gray-bg">
+
+<div class="wrapper wrapper-content">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="ibox float-e-margins">
+
+                <div class="ibox-content">
+                    <form method="post" class="form-horizontal" id="form">
+                    <div class="wrapper wrapper-content" style="padding-bottom:0px;">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="ibox float-e-margins">
+                                    <div class="ibox-title">
+                                        <h5>{:lang('订单商品信息')}</h5>
+                                    </div>
+                                    <div class="ibox-content">
+                                        <table class="table table-hover table-bordered">
+                                            <thead>
+                                            <tr>
+                                                <th style="width:10%">{:lang('订单id')}</th>
+                                                <th style="width:20%">{:lang('订单号')}</th>
+                                                <th style="width:30%">{:lang('商品名称')}</th>
+                                                <th style="width:10%">{:lang('采购数量')}</th>
+                                                <th style="width:10%">{:lang('运费')}</th>
+                                                <th style="width:10%">{:lang('税费')}</th>
+                                                <th style="width:10%">{:lang('采购总价')}</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            {foreach name="orders" item="v"}
+                                            <tr>
+                                                <td style="width:10%">{$v.id|htmlspecialchars}<input type="hidden" name="order_id[]" value="{$v.id|htmlspecialchars}"></td>
+                                                <td style="width:20%">{$v.ordernumber|htmlspecialchars}</td>
+                                                <td style="width:30%">{$v.goods_name|htmlspecialchars}</td>
+                                                <td style="width:10%">{$v.goods_num|htmlspecialchars}</td>
+                                                <td style="width:10%">{:display_currency_html($v.freight)}</td>
+                                                <td style="width:10%">{:display_currency_html($v.tax_price)}</td>
+                                                <td style="width:10%">{:display_currency_html($v.total_price)}</td>
+                                            </tr>
+                                            {/foreach}
+                                            <tr>
+                                                <td colspan="3" style="width:60%">合计</td>
+                                                <td style="width:10%">{$all.goods_num|htmlspecialchars}</td>
+                                                <td style="width:10%">{:display_currency_html($all.freight)}</td>
+                                                <td style="width:10%">{:display_currency_html($all.tax_price)}</td>
+                                                <td style="width:10%">{:display_currency_html($all.total_price)}</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">{:lang('支付方式')}：</label>
+                        <div class="col-sm-6">
+                            <div>
+                                <label class="radio-inline"><input type="radio" name="type" value="1">{:lang('商家余额支付')}</label>
+                                <label class="radio-inline">{:lang('可用余额')}:{:display_currency_html($shop_balance)}</label>
+                            </div>
+                            <div>
+                                <label class="radio-inline"><input type="radio" name="type" value="2">{:lang('进货平台余额')}</label>
+                                <label class="radio-inline">{:lang('可用余额')}:{:display_currency_html($user_balance)}</label>
+                                <label class="radio-inline"><span class="btn btn-primary btn-sm" onclick="recharge()">{:lang('充值')}</span></label>
+                            </div>
+<!--                            <div>-->
+<!--                                <label class="radio-inline"><input type="radio" name="type" value="3">{:lang('在线支付')}</label>-->
+<!--                            </div>-->
+                        </div>
+                        <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                    </div>
+                    <div class="hr-line-dashed"></div>
+                    <div id="password" style="display: none">
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">{:lang('支付密码')}：</label>
+                            <div class="col-sm-6">
+                                <input type="password" name="password" class="form-control">
+                            </div>
+                            <label class="col-sm-1" style="padding-top:7px; color:#F00; font-size:16px;">*</label>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-sm-4 col-sm-offset-2">
+                            <button class="btn btn-primary" type="submit" id="doSubmit" style="margin-right:20px;">{:lang('提交')}</button>
+                        </div>
+                    </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 全局js -->
+<script src="__PUBLIC__/admin/js/bootstrap.min.js?v=3.3.6"></script>
+<!-- 自定义js -->
+<script type="text/javascript" src="__PUBLIC__/admin/Huploadify/jquery.Huploadify.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/layer/layer.min.js"></script>
+<script src="__PUBLIC__/admin/js/plugins/validate/jquery.validate.min.js"></script>
+<!-- iCheck -->
+<script src="__PUBLIC__/admin/js/plugins/iCheck/icheck.min.js"></script>
+<script src="__PUBLIC__/admin/js/common/ajax.js"></script>
+<script src="__PUBLIC__/admin/js/common/jquery.md5.js"></script>
+
+<script>
+
+    $(function(){
+        var icon = "<i class='fa fa-times-circle'></i>&nbsp;&nbsp;";
+        $('#form').validate({
+            errorElement : 'span',
+            debug: true,//只验证不提交表单
+            //layer ajax提交表单
+            submitHandler:function(){
+                // 序列化 表单数据 后提交 ，太简洁了
+                var type = $('#form input[name="type"]:checked').val();
+                var orderids=[];
+                var r = document.getElementsByName("order_id[]");
+                for (var i = 0; i < r.length; i++) {
+                        orderids[i]=r[i].value;
+                }
+                var password = $.md5($('#form input[name="password"]').val());
+                var data = {'type':type,'order_id':orderids.join(","),'password':password}
+                $.ajax({
+                    url:sendUrl,
+                    type:'POST',
+                    data: data,
+                    dataType: "json",
+                    success: function (data) {
+                        if (data.status == 1) {
+                            layer.msg(data.mess, {icon: 1,time: 1000}, function(){
+                                var index = parent.layer.getFrameIndex(window.name);
+                                parent.layer.close(index);
+                                parent.location.href = "{:url('order/lst')}";
+                            });
+                        } else if (data.status == 401) {  //余额不足
+                            layer.msg(data.mess, {icon: 1, time: 1000}, function () {
+                                var index = parent.layer.getFrameIndex(window.name);
+                                parent.layer.close(index);
+                                parent.location.href = "{:url('order/lst')}";
+                            });
+                        } else {
+                            $('#doSubmit').removeAttr('disabled');
+                            layer.msg(data.mess, {icon: 2, time: 2000});
+                        }
+                    }
+                });
+                return false;
+            },//这是关键的语句，配置这个参数后表单不会自动提交，验证通过之后会去调用的方法
+
+            rules:{
+                type:{required:true},
+            },
+
+            messages:{
+                type:{required:icon+"{:lang('必选')}"},
+            }
+        });
+
+        let pwdDom = $('#password');
+
+        $('input[name=type]').change(function () {
+            switch (Number($(this).val())) {
+                case 1: // 商家余额支付
+                    if (Number({$has_shop_pay_pwd|htmlspecialchars}) !== 1) {
+                        layer.confirm(
+                            "{:lang('商家支付密码未设置，立刻设置？')}",
+                            {
+                                skin: 'layui-layer-molv',
+                                closeBtn: 0,
+                                shadeClose : true,
+                                btn: ['{:lang("确定")}','{:lang("取消")}'] //按钮
+                            },
+                            function(){
+                                window.location.href = "{:url('/shop/shop_admin/paypwd')}";
+                            }
+                        );
+                        $(this).removeAttr('checked');
+                        return false;
+                    }
+                    pwdDom.find('input:password').attr('placeholder', "{:lang('商家支付密码')}");
+                    pwdDom.show();
+                    break;
+                case 2: // 进货平台余额
+                    if (Number({$has_user_pay_pwd|htmlspecialchars}) !== 1) {
+                        layer.msg("{:lang('未设置支付密码，即将跳转设置')}", {icon: 2, time: 2000});
+                        setTimeout(function () {
+                            location.href = "/shop/purchase/paypwd.html"
+                        }, 2000)
+                        $(this).removeAttr('checked');
+                        return false;
+                    }
+                    pwdDom.find('input:password').attr('placeholder', "{:lang('进货平台支付密码')}");
+                    pwdDom.show();
+                    break;
+                default:
+                    pwdDom.hide();
+            }
+        });
+    });
+
+    function recharge(){
+        var index = parent.layer.getFrameIndex(window.name);
+        parent.layer.close(index);
+        parent.location.href = "{:url('purchase/info')}";
+    }
+</script>
+</body>
+</html>

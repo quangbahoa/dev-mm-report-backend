@@ -1,0 +1,73 @@
+<script>
+	var pnum = {$pnum|htmlspecialchars};
+	var goods_id = {$goods_id|htmlspecialchars};
+	{if condition="(!isset($search)) OR (!$search)"}
+	var search = 0;
+	var goUrl = "/{$Request.module}/getgoods/lst/goods_id/"+goods_id+".html?page="+pnum;
+	{else/}
+	var search = {$search|htmlspecialchars};
+	var goUrl = "/{$Request.module}/getgoods/search.html?page="+pnum;
+	{/if}
+	
+</script>
+<!-- 引入多语言切换的js -->
+<!--<script src="https://res.zvo.cn/translate/translate.js"></script>-->
+<!--<script>-->
+<!--    translate.setUseVersion2(); //设置使用v2.x 版本-->
+<!--    translate.selectLanguageTag.show = false;-->
+<!--    //translate.execute();//进行翻译-->
+<!--</script>-->
+                  
+                        <table id="sort" class="table table-hover table-bordered">
+                            <thead>
+                                <tr>
+
+                                    <th style="width:35%">{:lang('商品名称')}</th>
+                                    <th style="width:45px;">Hình thu nhỏ</th>
+                                    <th style="width:20%">Danh mục</th>
+                                    <th style="width:15%">金额</th>
+                                    <th style="width:15%">{:lang('操作')}</th>
+                                </tr>
+                            </thead>
+                            <tbody id="goods_table">
+                            {if condition="$list->isEmpty() == false"}
+							{foreach name="list" item="v"}
+                                <tr id="goods_{$v.id|htmlspecialchars}">
+
+                                    <td>{$v.goods_name|htmlspecialchars}</td>
+                                    <td><img src="{$v.thumb_url|htmlspecialchars}" class="pop_goods_thumb" onerror="this.src='__PUBLIC__/admin/img/nopic.jpg'"/></td>
+                                    <td>{$v.cate_name|htmlspecialchars}</td>
+                                    <td>{$v.shop_price|htmlspecialchars}</td>
+                                    <td>
+                                        <button type="button" class="btn btn-primary  btn-xs select_goods" onclick="select_goods({$v.id|htmlspecialchars});" data-id="{$v.id|htmlspecialchars}">选择此商品</button>
+                                        <button type="button" class="btn btn-danger btn-xs" onclick="yichu(this);"><i class="fa fa-close"></i>&nbsp;移除</button>
+                                    </td>
+                                </tr>
+							{/foreach}
+							{else/}
+							<tr><td colspan="7" style="text-align:center; font-size:14px;">{:lang('没有找到相关数据')}</td></tr>
+							{/if}				
+                            </tbody>
+                        </table>
+                        <div class="row"><div class="pagination" style="float:right; margin-right:20px;">{$page}</div></div>
+
+ 
+ 
+                       
+<script>
+
+function select_goods(goodsId){
+    if(goodsId == ''){
+        layer.msg('商品ID参数错误', {icon: 2,time: 1000});
+        return false;
+    }
+
+    $('#goods_'+goodsId+' .select_goods').hide();
+    var html = $('#goods_'+goodsId).prop('outerHTML');
+    javascript:window.parent.call_backgoods(goodsId,html);
+}
+
+function yichu(obj){
+	$(obj).parent().parent().remove();
+}
+</script>                        
